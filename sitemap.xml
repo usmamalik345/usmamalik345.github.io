@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://osamamalik.me/</loc><lastmod>2026-11-25</lastmod><priority>1.0</priority></url>
-  <url><loc>https://osamamalik.me/bleedstop.html</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://osamamalik.me/portfolio-agent/case-study.html</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://osamamalik.me/open-source.html</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://osamamalik.me/bleedstop.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://osamamalik.me/portfolio-agent/case-study.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://osamamalik.me/open-source.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://osamamalik.me/hire/</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://osamamalik.me/blog/</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://osamamalik.me/blog/how-much-does-an-ai-agent-cost.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
@@ -14,7 +14,7 @@
   <url><loc>https://osamamalik.me/hire/langgraph-developer/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://osamamalik.me/hire/voice-ai-developer/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://osamamalik.me/hire/rag-developer/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://osamamalik.me/hire/ai-chatbot-developer/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://osamamalik.me/hire/ai-chatbot-developer/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://osamamalik.me/hire/dotnet-developer/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://osamamalik.me/hire/full-stack-developer/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://osamamalik.me/hire/ai-agent-engineer-usa/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
@@ -29,5 +29,6 @@
   <url><loc>https://osamamalik.me/projects/pos-inventory-platform/</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://osamamalik.me/projects/doctor-booking-platform/</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://osamamalik.me/projects/pipecat-5760-function-call-timeout/</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://osamamalik.me/projects/agent-receptionist/</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://osamamalik.me/projects/agent-receptionist/</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://osamamalik.me/projects/agent-evals-starter/</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
 </urlset>

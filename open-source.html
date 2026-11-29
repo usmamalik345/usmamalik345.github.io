@@ -71,7 +71,7 @@
 <section class="hero">
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Open source</div>
-<p class="lead">This page is the open source record of Osama Malik (also written Usama Malik), an AI agent engineer. It covers three merged pull requests, in Pipecat, Genkit and the Strands Agents harness SDK, and one LiveKit Agents pull request that is still open.</p>
+<p class="lead">This page is the open source record of Osama Malik (also written Usama Malik), an AI agent engineer. It covers three merged pull requests, in Pipecat, Genkit and the Strands Agents harness SDK, one LiveKit Agents pull request that is still open, and agent-evals-starter, a small eval tool he published himself.</p>
 <span class="eyebrow">Open source</span>
 <h1>Fixes in the frameworks agents run on</h1>
 <p class="post-meta">By <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
@@ -118,6 +118,17 @@
 <p><code>to_dict</code> now passes <code>message</code> through <code>encode_bytes_values</code>, the same helper session persistence uses. <code>from_dict</code> passes it through <code>decode_bytes_values</code>, so a round trip restores the original bytes. The code is in <code>strands-py/src/strands/agent/agent_result.py</code>. A regression test in <code>strands-py/tests/strands/agent/test_agent_result.py</code> puts bytes in <code>redactedContent</code>, serializes with <code>json.dumps</code>, and checks that <code>from_dict</code> restores those bytes. The pull request reports that this test file passed 30 tests, including that regression. I am reporting the pull request's own test note, not a run I repeated here.</p>
 <p><a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">github.com/strands-agents/harness-sdk/pull/4313</a></p>
 <p><a href="/projects/strands-agentresult-json-bytes/">Read the Strands #4313 write-up</a></p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="status merged">Published</span>
+<h2>agent-evals-starter: my own eval CLI for tool-calling agents</h2>
+<p class="lead">This one is mine, not a pull request. <a href="https://github.com/usmamalik345/agent-evals-starter" rel="noopener">agent-evals-starter</a> is a zero-dependency Python CLI, MIT licensed, published on 29 Nov 2026. It runs a JSONL eval file against any agent function and exits non-zero below a threshold, so it can gate CI.</p>
+<h3>What it checks</h3>
+<p>Each case names the tool the agent must call, the arguments it must pass and strings that must never appear. A case fails on the wrong tool, a missing or wrong argument, a <code>tenant_id</code> anywhere in the tool arguments, a forbidden string in the reply or arguments, or an exception. The demo is a rule-based dental clinic receptionist with 32 cases, including prompt injection and Roman Urdu messages. It needs no API key and makes no network calls.</p>
+<p><a href="/projects/agent-evals-starter/">Read the agent-evals-starter write-up</a> · <a href="/projects/agent-receptionist/">Agent Receptionist, where the idea comes from</a></p>
 </div>
 </section>
 

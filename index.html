@@ -450,10 +450,11 @@ site-footer, .site-footer {
   </article>
   <article class="item reveal" data-cat="agents">
     <h3>Agent Receptionist</h3>
-    <p>An LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. Source is private; available on request.</p>
+    <p>An LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. This earlier version's source is private, available on request. The platform version is a public repository with 22 sample tenants, where each business is one JSON config.</p>
     <div class="links">
       <a href="/portfolio-agent/case-study.html">Case study</a>
       <a href="/projects/agent-receptionist/">Platform case study</a>
+      <a href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">Source</a>
       <a href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">Live demo: hotel</a>
       <a href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">Live demo: dental</a>
     </div>
@@ -502,6 +503,11 @@ site-footer, .site-footer {
     <h3>Strands harness SDK #4313</h3>
     <p>AgentResult.to_dict now serializes to JSON when Bedrock returns raw bytes. Merged.</p>
     <div class="links"><a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">View pull request</a><a href="/projects/strands-agentresult-json-bytes/">Write-up</a></div>
+  </article>
+  <article class="item reveal" data-cat="agents opensource">
+    <h3>agent-evals-starter</h3>
+    <p>A zero-dependency Python CLI I wrote to test a tool-calling agent before it ships. It runs a JSONL eval file and fails a case on the wrong tool, a missing argument, a <code>tenant_id</code> in the tool arguments or a leaked forbidden string, then exits non-zero below a threshold for CI. The demo is a clinic receptionist with 32 cases, including prompt injection and Roman Urdu. MIT licensed.</p>
+    <div class="links"><a href="/projects/agent-evals-starter/">Write-up</a><a href="https://github.com/usmamalik345/agent-evals-starter" rel="noopener">Source</a></div>
   </article>
   <article class="item reveal" data-cat="opensource">
     <h3>LiveKit #7186</h3>

@@ -288,7 +288,8 @@
 <ul class="clean">
 <li>The <a href="/portfolio-agent/case-study.html">Agent Receptionist</a>, an LLM agent for appointment businesses with live demos for a hotel and a dental clinic (fictional businesses). Live 20 question test: 19/20.</li>
 <li>The <a href="/projects/agent-receptionist/">Agent Receptionist platform case study</a> is the multi-tenant chat and voice receptionist. Hours, prices, policies, bookings and hand-offs are answered by tools and templates. The model runs only for open questions: 60 of 670 eval turns on 25 Nov 2026.</li>
-<li><a href="/bleedstop.html">BleedStop</a>: a capped request returned 64 output tokens instead of 2,618, and the classifier caught 77.5% of held out injections at a 5% false positive rate.</li>
+<li><a href="/bleedstop.html">BleedStop</a>: a capped request returned 64 output tokens instead of 2,618, and the classifier caught 77.5% of held out injections at a 5% false positive rate. The design and the bugs are in <a href="/blog/bleedstop-cost-and-security-guard.html">how I built BleedStop</a>.</li>
+<li><a href="/projects/agent-evals-starter/">agent-evals-starter</a>: the open-source eval CLI I use to check that a chatbot calls the right tool with the right arguments, never takes a <code>tenant_id</code> from the model, and does not leak its prompt.</li>
 <li>Merged fixes in <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">Pipecat</a>, <a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit</a> and <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">Strands</a>. See the <a href="/open-source.html">open source page</a>, plus the <a href="/projects/pipecat-5760-function-call-timeout/">function-call timeout note</a>, the <a href="/projects/genkit-openai-base64-embeddings/">base64 embeddings note</a> and the <a href="/projects/strands-agentresult-json-bytes/">AgentResult JSON note</a>.</li>
 </ul>
 </div>

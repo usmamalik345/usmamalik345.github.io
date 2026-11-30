@@ -4,7 +4,7 @@
 
 ## About
 - [Home](https://osamamalik.me/): who Osama Malik is, his experience, skills and selected work
-- [Hire Osama Malik](https://osamamalik.me/hire/): services and how to work with him
+- [Hire Osama Malik, AI agent developer in Pakistan](https://osamamalik.me/hire/): services and how to work with him
 - [Open source](https://osamamalik.me/open-source.html): merged pull requests in Pipecat, Genkit and Strands Agents, plus his own eval tool agent-evals-starter
 
 ## Projects and case studies
@@ -20,7 +20,7 @@
 
 ## Blog
 - [How much does an AI agent cost to build and run? Real numbers from BleedStop](https://osamamalik.me/blog/how-much-does-an-ai-agent-cost.html)
-- [Hiring an AI agent developer from Pakistan: what to check](https://osamamalik.me/blog/hire-ai-agent-developer-pakistan.html): checklist updated 27 Nov 2026, with the Agent Receptionist 25 Nov 2026 release gate (270/270 cases, 670/670 turns), merged Pipecat, Genkit and Strands fixes, and PKT overlap with the UK, Europe, the US, the Gulf and Australia
+- [Hiring an AI agent developer in Pakistan: what to check](https://osamamalik.me/blog/hire-ai-agent-developer-pakistan.html): checklist updated 30 Nov 2026, with the Agent Receptionist 25 Nov 2026 release gate (270/270 cases, 670/670 turns), merged Pipecat, Genkit and Strands fixes, and PKT overlap with the UK, Europe, the US, the Gulf and Australia
 - [BleedStop: how I built an LLM cost and security guard](https://osamamalik.me/blog/bleedstop-cost-and-security-guard.html)
 - [Fixing function call timeouts in Pipecat (PR 5760)](https://osamamalik.me/blog/pipecat-5760-function-call-timeout.html)
 - [Prompt injection defense layers for AI agents](https://osamamalik.me/blog/prompt-injection-defence.html)
@@ -29,7 +29,7 @@
 ## Regions
 - [Hire an AI agent engineer in the US](https://osamamalik.me/hire/ai-agent-engineer-usa/): remote work with US startups from Islamabad, including PKT overlap with Eastern and Pacific hours
 - [Hire an AI agent engineer in the UK](https://osamamalik.me/hire/ai-agent-engineer-uk/): large overlap with GMT and BST, and GDPR-aware data handling as a practice
-- [Hire an AI agent engineer in Australia](https://osamamalik.me/hire/ai-agent-engineer-australia/): the overlap is your afternoon and my morning; 9:00 PKT is 14:00 AEST or 15:00 AEDT in Sydney
+- [Hire an AI agent engineer in Australia](https://osamamalik.me/hire/ai-agent-engineer-australia/): Sydney is five hours ahead of PKT in winter (AEST) and six in summer (AEDT), so the overlap is your afternoon and my morning; 9:00 PKT is 14:00 AEST or 15:00 AEDT
 - [Hire an AI agent engineer in the UAE and Saudi Arabia](https://osamamalik.me/hire/ai-agent-engineer-uae-saudi/): PKT is one or two hours ahead of the Gulf, so the working day almost fully overlaps
 - [Hire an AI agent engineer in Europe](https://osamamalik.me/hire/ai-agent-engineer-europe/): PKT is three or four hours ahead of CET and CEST, so most of the European afternoon overlaps
 - [Hire an AI agent engineer in Germany](https://osamamalik.me/hire/ai-agent-engineer-germany/): DACH teams in Germany, Austria and Switzerland, with process-driven delivery

@@ -38,7 +38,7 @@
       "url": "https://osamamalik.me/projects/pipecat-5760-function-call-timeout/",
       "mainEntityOfPage": "https://osamamalik.me/projects/pipecat-5760-function-call-timeout/",
       "datePublished": "2026-11-25T12:00:00+05:00",
-      "dateModified": "2026-11-28T12:00:00+05:00",
+      "dateModified": "2026-12-03T12:00:00+05:00",
       "author": {
         "@type": "Person",
         "@id": "https://osamamalik.me/#person",
@@ -133,7 +133,7 @@
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/open-source.html">Open source</a> / Pipecat #5760</div>
 <span class="status merged">Merged</span>
-<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, fixed Pipecat so a tool's progress update cannot disarm its function-call timeout; pull request 5760 was merged on 15 Sep 2026, and only a final result clears the deadline. Pipecat pull request 5760 keeps a function call timeout armed when a tool reports an intermediate result. I wrote it, and it was merged on 15 Sep 2026. Only a final result clears the deadline.</p>
+<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, fixed Pipecat so a tool's progress update cannot disarm its function-call timeout; pull request 5760 was merged on 15 Sep 2026, and only a final result clears the deadline. Pipecat pull request 5760 keeps a function call timeout armed when a tool reports an intermediate result. I wrote it, and it was merged on 15 Sep 2026. Only a final result clears the deadline.</p>
 <p class="post-meta"><time datetime="2026-11-25">25 Nov 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>Fixing function call timeouts in Pipecat</h1>
 <p class="muted">The pull request is <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">pipecat-ai/pipecat #5760</a>, titled <code>fix(llm): keep function-call timeout armed across intermediate results</code>. It closes issue <a href="https://github.com/pipecat-ai/pipecat/issues/5481" rel="noopener">#5481</a>. A shorter blog note is also on <a href="/blog/pipecat-5760-function-call-timeout.html">the blog</a>.</p>
@@ -182,7 +182,7 @@
 <li>I work on the timeout path of a voice-agent framework, not only on prompts. A tool that reports progress and then hangs is a production failure, not an edge case you can ignore.</li>
 <li>The fix is small and explicit: only a final result clears the deadline. The deadline is not reset by a progress update.</li>
 <li>The tests cover both sides of the contract: a progress update must not disarm the timeout, and a tool that never reports still times out.</li>
-<li>If you need a voice agent built, see <a href="/hire/voice-ai-developer/">hire a voice AI developer</a> or <a href="/hire/">all services</a>.</li>
+<li>If you need a voice agent built, hire a <a href="/hire/voice-ai-developer/">voice AI developer in Pakistan</a>, or see <a href="/hire/">all services</a>.</li>
 </ul>
 <p>I did not start Pipecat and I am not a maintainer. This is one merged fix. The other merged fixes are on the <a href="/open-source.html">open source page</a>, including <a href="/projects/genkit-openai-base64-embeddings/">Genkit #6346</a> and <a href="/projects/strands-agentresult-json-bytes/">Strands #4313</a>. My LiveKit Agents pull request, <a href="https://github.com/livekit/agents/pull/7186" rel="noopener">#7186</a>, is a different timeout, on <code>EndCallTool</code>, and it is still open.</p>
 <div class="cta">

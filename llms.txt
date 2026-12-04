@@ -4,7 +4,7 @@
 
 ## About
 - [Home](https://osamamalik.me/): who Osama Malik is, his experience, skills and selected work
-- [Hire Osama Malik, AI agent developer in Pakistan](https://osamamalik.me/hire/): services and how to work with him
+- [Hire an AI Agent Engineer in Islamabad, Pakistan](https://osamamalik.me/hire/): services, key facts and how to work with him
 - [Open source](https://osamamalik.me/open-source.html): merged pull requests in Pipecat, Genkit and Strands Agents, plus his own eval tool agent-evals-starter
 
 ## Projects and case studies
@@ -28,7 +28,7 @@
 
 ## Regions
 - [Hire an AI agent engineer in the US](https://osamamalik.me/hire/ai-agent-engineer-usa/): remote work with US startups from Islamabad, including PKT overlap with Eastern and Pacific hours
-- [Hire an AI agent engineer in the UK](https://osamamalik.me/hire/ai-agent-engineer-uk/): large overlap with GMT and BST, and GDPR-aware data handling as a practice
+- [Hire an AI agent engineer in the UK](https://osamamalik.me/hire/ai-agent-engineer-uk/): on GMT (late October to late March) 9:00 London is 14:00 PKT, on BST 13:00 PKT; GDPR-aware data handling as a practice
 - [Hire an AI agent engineer in Australia](https://osamamalik.me/hire/ai-agent-engineer-australia/): Sydney is five hours ahead of PKT in winter (AEST) and six in summer (AEDT), so the overlap is your afternoon and my morning; 9:00 PKT is 14:00 AEST or 15:00 AEDT
 - [Hire an AI agent engineer in the UAE and Saudi Arabia](https://osamamalik.me/hire/ai-agent-engineer-uae-saudi/): PKT is one or two hours ahead of the Gulf, so the working day almost fully overlaps
 - [Hire an AI agent engineer in Europe](https://osamamalik.me/hire/ai-agent-engineer-europe/): PKT is three or four hours ahead of CET and CEST, so most of the European afternoon overlaps
@@ -37,9 +37,9 @@
 
 ## Services
 - [Voice AI developer, Pipecat and LiveKit](https://osamamalik.me/hire/voice-ai-developer/)
-- [RAG developer and consultant](https://osamamalik.me/hire/rag-developer/)
+- [RAG developer in Islamabad, Pakistan](https://osamamalik.me/hire/rag-developer/)
 - [LangGraph developer](https://osamamalik.me/hire/langgraph-developer/)
-- [AI chatbot developer](https://osamamalik.me/hire/ai-chatbot-developer/)
+- [AI chatbot developer in Islamabad, Pakistan](https://osamamalik.me/hire/ai-chatbot-developer/)
 - [Full stack AI developer, Python and Node](https://osamamalik.me/hire/full-stack-developer/)
 - [.NET and ASP.NET Core developer](https://osamamalik.me/hire/dotnet-developer/)
 

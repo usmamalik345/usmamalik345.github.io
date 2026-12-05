@@ -114,7 +114,7 @@
 <div class="wrap">
 <h2>The decision is still not the model</h2>
 <p>A detector score does not spend money. <code>POST /decide</code> still returns ALLOW, LIMIT, CHALLENGE or DENY from the rules, and Redis still enforces the budget. The golden set on the case study is a different measurement from the injection table: 12,140 labeled requests, precision 100%, benign false positive rate 0.0%, recall 48.0%. The golden set and the rules share an author, so I do not call that a field result.</p>
-<p>On the MCP path, the README says every <code>tools/call</code> goes through, in order: a definition pin (trust on first use, sha256 over name, description, inputSchema and annotations), a tool description poisoning scan, a per tenant Cedar policy in <code>config/mcp-policy.cedar</code>, the agent injection guard on the arguments, then the normal budget decision. Tool results are scanned for indirect injection. <code>MCP_GATEWAY_MODE=shadow</code> logs without blocking. The threat mapping is in <code>docs/THREAT-MODEL.md</code>.</p>
+<p>On the MCP path (the full write-up with method and reproduction steps is the <a href="/projects/bleedstop-mcp-security-gateway/">MCP security gateway case study</a>), the README says every <code>tools/call</code> goes through, in order: a definition pin (trust on first use, sha256 over name, description, inputSchema and annotations), a tool description poisoning scan, a per tenant Cedar policy in <code>config/mcp-policy.cedar</code>, the agent injection guard on the arguments, then the normal budget decision. Tool results are scanned for indirect injection. <code>MCP_GATEWAY_MODE=shadow</code> logs without blocking. The threat mapping is in <code>docs/THREAT-MODEL.md</code>.</p>
 <p>For <code>npm run evals:mcp</code>, 70 hand written tool definitions, the README reports poisoning scan precision 100%, recall 80% (20 of 25), false positive rate 0% (0 of 45). Rug pull detection caught 180 of 180 mutations, with 0 false alarms on 45 unchanged lists. Added latency per <code>tools/call</code> over HTTP, n=2000, was p50 2.21 ms, p95 2.84 ms, p99 3.89 ms. The misses are the 5 of 25 poisonings the README calls subtle and polite, with no trigger phrase. I wrote that eval set, so I treat the recall as optimistic. The README says the same.</p>
 </div>
 </section>
@@ -132,6 +132,7 @@
 <div class="cta">
 <a class="btn primary" href="https://github.com/usmamalik345/bleedstop" rel="noopener">BleedStop repo</a>
 <a class="btn" href="/bleedstop.html">Case study</a>
+<a class="btn" href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a>
 <a class="btn" href="/blog/bleedstop-cost-and-security-guard.html">Cost guard deep dive</a>
 <a class="btn" href="/hire/">Hire me</a>
 </div>

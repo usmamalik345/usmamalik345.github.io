@@ -254,7 +254,7 @@
 <ul class="clean">
 <li>Osama Malik (also written Usama Malik) is an AI Agent Engineer with 3+ years of experience who builds custom AI agents for businesses: agents that answer from your data, call your tools and hand over to a person.</li>
 <li>His worked example is the <a href="/projects/agent-receptionist/">Agent Receptionist</a>: triage, FAQ, booking and human hand-off agents with a guard on every reply. Its 25 Nov 2026 release gate passed 270 of 270 cases and 670 of 670 turns with 0 writes without confirmation.</li>
-<li>He adds the controls most demos skip: tool timeouts, prompt injection checks, spend caps and evals. See <a href="/bleedstop.html">BleedStop</a> and <a href="/projects/agent-evals-starter/">agent-evals-starter</a>.</li>
+<li>He adds the controls most demos skip: tool timeouts, prompt injection checks, spend caps and evals. See <a href="/bleedstop.html">BleedStop</a>, its <a href="/projects/bleedstop-mcp-security-gateway/">MCP security gateway case study</a> and <a href="/projects/agent-evals-starter/">agent-evals-starter</a>.</li>
 <li>He has merged fixes in Pipecat (#5760), Genkit (#6346) and Strands (#4313). A LiveKit Agents pull request (#7186) is still open.</li>
 <li>He has been an AI Agent Engineer at Onlinx Solutions since July 2024, works remotely, and is open to contracts and full time remote roles. He does not publish rates: contact for a quote.</li>
 </ul>
@@ -321,6 +321,7 @@
 <li>The <a href="/projects/agent-receptionist/">Agent Receptionist</a> serves 22 sample tenants from one codebase, takes the tenant from the call context, rejects any tenant_id argument, and writes a booking only after a confirmed yes. On 25 Nov 2026 the release gate passed 270 of 270 cases and 670 of 670 turns, with 0 safety failures.</li>
 <li>The <a href="/portfolio-agent/case-study.html">Agent Receptionist case study</a>: a tool calling agent with cited RAG answers and a guard on every sentence. Deterministic eval 44/44, live Groq eval 43/44 and a live 20 question test of 19/20, on fictional hotel and dental businesses.</li>
 <li><a href="/bleedstop.html">BleedStop</a>, an LLM cost and security guard. A capped request returned 64 output tokens instead of 2,618. A Docker Compose stack with 3 API replicas handled 5,433 decisions per second at p99 36.2 ms on one 8 vCPU machine.</li>
+<li>The <a href="/projects/bleedstop-mcp-security-gateway/">BleedStop MCP security gateway case study</a>: a gateway that pins tool definitions, scans for tool poisoning and applies policy before a tool runs. 20 of 25 poisoned definitions caught, 0 of 45 false positives, 180 of 180 rug pulls caught, with the misses and limits listed.</li>
 <li>Merged fixes in the frameworks agents run on: <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">Pipecat #5760</a>, <a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit #6346</a> and <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">Strands #4313</a>.</li>
 </ul>
 </div>

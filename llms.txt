@@ -9,6 +9,7 @@
 
 ## Projects and case studies
 - [BleedStop, LLM cost guard](https://osamamalik.me/bleedstop.html): cost abuse control for LLM, SMS and payment APIs with Redis budgets and measured results
+- [BleedStop MCP security gateway case study](https://osamamalik.me/projects/bleedstop-mcp-security-gateway/): tool poisoning, rug pull pinning and Cedar policy in front of MCP servers, with dataset, results table, limits and reproduction steps
 - [Agent Receptionist case study](https://osamamalik.me/portfolio-agent/case-study.html): tool calling AI agent for appointment businesses, with cited RAG, policy routing and evals
 - [Agent Receptionist platform case study](https://osamamalik.me/projects/agent-receptionist/): multi-tenant voice and chat receptionist, 22 sample tenants, writes only after a confirmed yes, release gate 270/270 cases and 670/670 turns on 25 Nov 2026
 - [agent-evals-starter](https://osamamalik.me/projects/agent-evals-starter/): zero-dependency Python CLI that tests a tool-calling AI agent before shipping (wrong tool, missing args, tenant_id in args, prompt leaks) and fails CI below a threshold; MIT, source at github.com/usmamalik345/agent-evals-starter

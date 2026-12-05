@@ -44,6 +44,9 @@
 - [.NET and ASP.NET Core developer](https://osamamalik.me/hire/dotnet-developer/)
 - [Node.js developer, Express APIs and WebSockets](https://osamamalik.me/hire/nodejs-developer/)
 - [Python developer for AI agents, RAG and FastAPI](https://osamamalik.me/hire/python-developer/)
+- [AI agent development services for business](https://osamamalik.me/hire/ai-agent-development-services/): custom AI agents, support and front desk agents, voice, RAG, evals and guards
+- [Multi agent system developer](https://osamamalik.me/hire/multi-agent-system-developer/): router, narrow agents, guard agent, tenant isolation, evals
+- [MCP server developer](https://osamamalik.me/hire/mcp-server-developer/): MCP gateway with definition pins, poisoning scan and policy, measured
 
 ## Profiles
 - [GitHub](https://github.com/usmamalik345)

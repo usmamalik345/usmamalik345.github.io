@@ -29,22 +29,14 @@
 ## Regions
 - [Hire an AI agent engineer in the US](https://osamamalik.me/hire/ai-agent-engineer-usa/): remote work with US startups from Islamabad, including PKT overlap with Eastern and Pacific hours
 - [Hire an AI agent engineer in the UK](https://osamamalik.me/hire/ai-agent-engineer-uk/): on GMT (late October to late March) 9:00 London is 14:00 PKT, on BST 13:00 PKT; GDPR-aware data handling as a practice
-- [Hire an AI agent engineer in Australia](https://osamamalik.me/hire/ai-agent-engineer-australia/): Sydney is five hours ahead of PKT in winter (AEST) and six in summer (AEDT), so the overlap is your afternoon and my morning; 9:00 PKT is 14:00 AEST or 15:00 AEDT
-- [Hire an AI agent engineer in the UAE and Saudi Arabia](https://osamamalik.me/hire/ai-agent-engineer-uae-saudi/): PKT is one or two hours ahead of the Gulf, so the working day almost fully overlaps
-- [Hire an AI agent engineer in Europe](https://osamamalik.me/hire/ai-agent-engineer-europe/): PKT is three or four hours ahead of CET and CEST, so most of the European afternoon overlaps
-- [Hire an AI agent engineer in Germany](https://osamamalik.me/hire/ai-agent-engineer-germany/): DACH teams in Germany, Austria and Switzerland, with process-driven delivery
-- [Hire an AI agent engineer in the Netherlands](https://osamamalik.me/hire/ai-agent-engineer-netherlands/): Dutch and Benelux startups, with English-first collaboration
+- [Hire an AI agent engineer in Europe](https://osamamalik.me/hire/ai-agent-engineer-europe/): includes DACH and Benelux; PKT is three or four hours ahead of CET and CEST, so most of the European afternoon overlaps
 
 ## Services
 - [Voice AI Developer in Islamabad, Pakistan](https://osamamalik.me/hire/voice-ai-developer/): Pipecat and LiveKit, including a merged Pipecat fix
 - [RAG developer in Islamabad, Pakistan](https://osamamalik.me/hire/rag-developer/)
 - [LangGraph Developer in Islamabad, Pakistan](https://osamamalik.me/hire/langgraph-developer/)
-- [AI chatbot developer in Islamabad, Pakistan](https://osamamalik.me/hire/ai-chatbot-developer/)
-- [Full stack AI developer, Python and Node](https://osamamalik.me/hire/full-stack-developer/)
-- [.NET and ASP.NET Core developer](https://osamamalik.me/hire/dotnet-developer/)
-- [Node.js developer, Express APIs and WebSockets](https://osamamalik.me/hire/nodejs-developer/)
-- [Python developer for AI agents, RAG and FastAPI](https://osamamalik.me/hire/python-developer/)
-- [AI agent development services for business](https://osamamalik.me/hire/ai-agent-development-services/): custom AI agents, support and front desk agents, voice, RAG, evals and guards
+- [Full stack developer: .NET, Node.js, Python, Angular, React](https://osamamalik.me/hire/full-stack-developer/): by language sections for ASP.NET Core, Node.js and Python
+- [AI agent and chatbot development services for business](https://osamamalik.me/hire/ai-agent-development-services/): custom AI agents and chatbots, support and front desk agents, voice, RAG, evals and guards
 - [Multi agent system developer](https://osamamalik.me/hire/multi-agent-system-developer/): router, narrow agents, guard agent, tenant isolation, evals
 - [MCP server developer](https://osamamalik.me/hire/mcp-server-developer/): MCP gateway with definition pins, poisoning scan and policy, measured
 

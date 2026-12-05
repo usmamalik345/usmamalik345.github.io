@@ -42,8 +42,13 @@
 - [AI chatbot developer in Islamabad, Pakistan](https://osamamalik.me/hire/ai-chatbot-developer/)
 - [Full stack AI developer, Python and Node](https://osamamalik.me/hire/full-stack-developer/)
 - [.NET and ASP.NET Core developer](https://osamamalik.me/hire/dotnet-developer/)
+- [Node.js developer, Express APIs and WebSockets](https://osamamalik.me/hire/nodejs-developer/)
+- [Python developer for AI agents, RAG and FastAPI](https://osamamalik.me/hire/python-developer/)
 
 ## Profiles
 - [GitHub](https://github.com/usmamalik345)
 - [LinkedIn](https://www.linkedin.com/in/osamamalik346)
 - [X](https://x.com/Osa_ma346)
+- [dev.to](https://dev.to/osamamalik): articles, including [Pipecat vs LiveKit Agents](https://dev.to/osamamalik/pipecat-vs-livekit-agents-which-to-pick-for-a-voice-ai-agent-5b37)
+- [Upwork](https://upwork.com/freelancers/~01591b33693037aaec)
+- [Contra](https://contra.com/usama_malik_tyxcgdz5)

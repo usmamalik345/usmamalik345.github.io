@@ -38,7 +38,7 @@
       "url": "https://osamamalik.me/projects/agent-receptionist/",
       "mainEntityOfPage": "https://osamamalik.me/projects/agent-receptionist/",
       "datePublished": "2026-11-26T12:00:00+05:00",
-      "dateModified": "2026-12-03T12:00:00+05:00",
+      "dateModified": "2026-12-07T12:00:00+05:00",
       "author": {
         "@type": "Person",
         "@id": "https://osamamalik.me/#person",
@@ -109,7 +109,7 @@
           "name": "What was not measured?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Speech recognition, speech synthesis, real time-to-first-audio and phone-line latency were not measured. Speech quality was not measured either. The latencies on this page are in-process, and the FAQ p95 includes the Groq call. The Docker image has not been built yet, because Docker was not available on the build box."
+            "text": "Speech recognition, speech synthesis, real time-to-first-audio and phone-line latency were not measured. Speech quality was not measured either. The latencies from the dated runs are in-process, and the FAQ p95 includes the Groq call. A Docker build now runs in CI. The latency eval harness, npm run latency:eval, passed 297 of 297 cases on a mock run. On CPU only, with a mock LLM, the agent pipeline measured p50 0.18 ms and p95 0.54 ms. Those timings are the pipeline under a mock model. They are not real LLM latencies and they are not end to end response times."
           }
         }
       ]
@@ -283,8 +283,9 @@
 
 <section>
 <div class="wrap">
-<h2>The Docker image has not been built</h2>
-<p>The image has not been built yet: Docker was not available on the build box. <code>docker-compose.yml</code> itself was not run for the same reason. The setup, the init role script, the migrations, row-level security and the API in production mode were run against a local Postgres 17. Building and scanning the Docker image is still an open item. The image, when it is built, is specified to run as a non-root user with a health check on <code>/healthz</code>.</p>
+<h2>Containerized build in CI, and a latency eval harness</h2>
+<p>A Docker build runs in CI, from <a href="https://github.com/usmamalik345/agent-receptionist/pull/2" rel="noopener">merged pull request 2</a>. This is a containerized build with continuous integration. The image is specified to run as a non-root user with a health check on <code>/healthz</code>. On 25 Nov 2026 the setup, the init role script, the migrations, row-level security and the API in production mode were run against a local Postgres 17.</p>
+<p><code>npm run latency:eval</code> is a latency evaluation harness with regression tests for the agent pipeline. On a mock run it passed 297 of 297 cases. On CPU only, with a mock LLM, the agent pipeline measured p50 0.18 ms and p95 0.54 ms. Those timings are the pipeline under a mock model. They are not real LLM latencies, and they are not end to end response times.</p>
 </div>
 </section>
 
@@ -296,7 +297,7 @@
 <li>Most turns never call a model. On the dated eval, the model ran for 60 of 670 turns, and only for open questions grounded on that tenant's passages.</li>
 <li>A write waits for a confirmed yes. The release gate's count of writes without confirmation was 0.</li>
 <li>Missing public facts stay null. Erth room rates and the MM Dental Care check-up price are examples.</li>
-<li>The limits are written down: speech, phone latency and a built Docker image are not in these results.</li>
+<li>The limits are written down. Speech and phone latency stay outside these results. A Docker build runs in CI. The latency eval harness measures the agent pipeline on CPU only with a mock LLM.</li>
 </ul>
 <p>If that is the work you need, see <a href="/hire/voice-ai-developer/">hire a voice AI developer</a> or <a href="/hire/ai-agent-development-services/">hire an AI agent or chatbot developer</a>. I do not publish rates. Email the scope and I will send a quote.</p>
 <p>A US company hiring for this kind of receptionist can start with an <a href="/hire/ai-agent-engineer-usa/">AI agent engineer for US teams</a>, working remotely from Islamabad.</p>
@@ -318,7 +319,7 @@
 <article class="card"><h3>Can it book without a yes?</h3><p class="muted">No. <code>book_room</code> and <code>book_appointment</code> run only with the confirmation id from a yes to the read-back. The 25 Nov 2026 release gate recorded 0 writes without confirmation.</p></article>
 <article class="card"><h3>How often does it call a model?</h3><p class="muted">Only for open FAQ questions, grounded on that tenant's knowledge passages. On the 25 Nov 2026 eval the model was called for 60 of 670 turns. Hours, prices, policies, bookings and hand-offs stay on tools and templates.</p></article>
 <article class="card"><h3>What did the 25 Nov 2026 release gate score?</h3><p class="muted">270 of 270 cases and 670 of 670 turns with the mock responder, in-process: hotel 140/140, dental 130/130, 0 safety failures, 0 writes without confirmation. The same cases passed the same day on Groq <code>openai/gpt-oss-20b</code>, with 1 guard block that caught a cross-tenant leak, 60 model turns, 17,681 tokens and a cost of $0.</p></article>
-<article class="card"><h3>What was not measured?</h3><p class="muted">Speech recognition, speech synthesis, real time-to-first-audio, phone-line latency and speech quality were not measured. The latencies here are in-process, and the FAQ p95 includes the Groq call. The Docker image has not been built yet, because Docker was not available on the build box.</p></article>
+<article class="card"><h3>What was not measured?</h3><p class="muted">Speech recognition, speech synthesis, real time-to-first-audio, phone-line latency and speech quality were not measured. The latencies from the dated runs are in-process, and the FAQ p95 includes the Groq call. A Docker build now runs in CI. The latency eval harness, <code>npm run latency:eval</code>, passed 297 of 297 cases on a mock run. On CPU only, with a mock LLM, the agent pipeline measured p50 0.18 ms and p95 0.54 ms. Those timings are the pipeline under a mock model. They are not real LLM latencies and they are not end to end response times.</p></article>
 </div>
 <aside class="card author-box">
 <h2>About the author</h2>

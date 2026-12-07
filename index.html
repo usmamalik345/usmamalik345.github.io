@@ -597,7 +597,7 @@ site-footer, .site-footer {
 
   <article class="item reveal" data-cat="agents infra">
     <h3>BleedStop</h3>
-    <p>A control plane that sits in front of LLM, SMS and payment APIs. Apps ask before they spend, and get back ALLOW, LIMIT, CHALLENGE or DENY from deterministic rules. 5,433 decisions per second, p99 36.2 ms. 97.6% fewer output tokens on a capped request (64 instead of 2,618). 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart. Packaged as a Docker Compose stack, with a Helm chart for Kubernetes.</p>
+    <p>A control plane that sits in front of LLM, SMS and payment APIs. Apps ask before they spend, and get back ALLOW, LIMIT, CHALLENGE or DENY from deterministic rules. 5,433 decisions per second, p99 36.2 ms. 97.6% fewer output tokens on a capped request (64 instead of 2,618). 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart. Packaged as a Docker Compose stack, with a Helm chart for Kubernetes. A held out prompt injection test set targets its own attack categories. Recall moved from 9 of 40 to 39 of 40, with precision 39 of 39 and 0 of 40 false positives on benign prompts. The repository has 9 CI checks. On the public deepset prompt injection set the same check scores 2 of 60.</p>
     <div class="links">
       <a href="/bleedstop.html">Case study</a>
       <a href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a>
@@ -609,7 +609,7 @@ site-footer, .site-footer {
   </article>
   <article class="item reveal" data-cat="agents">
     <h3>Agent Receptionist</h3>
-    <p>An LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. This earlier version's source is private, available on request. The platform version is a public repository with 22 sample tenants, where each business is one JSON config.</p>
+    <p>An LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. This earlier version's source is private, available on request. The platform version is a public repository with 22 sample tenants, where each business is one JSON config. It has a containerized Docker build that runs in CI, and a latency eval harness (<code>npm run latency:eval</code>) with regression tests. A mock run passed 297 of 297 cases, at p50 0.18 ms and p95 0.54 ms for the agent pipeline on CPU only with a mock LLM. Those timings are pipeline measurements under a mock model.</p>
     <div class="links">
       <a href="/portfolio-agent/case-study.html">Case study</a>
       <a href="/projects/agent-receptionist/">Platform case study</a>

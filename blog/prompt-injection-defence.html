@@ -38,7 +38,7 @@
       "url": "https://osamamalik.me/blog/prompt-injection-defence.html",
       "mainEntityOfPage": "https://osamamalik.me/blog/prompt-injection-defence.html",
       "datePublished": "2026-11-17T12:00:00+05:00",
-      "dateModified": "2026-12-04T12:00:00+05:00",
+      "dateModified": "2026-12-07T12:00:00+05:00",
       "author": { "@id": "https://osamamalik.me/#person" },
       "about": { "@id": "https://osamamalik.me/bleedstop.html#code" },
       "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
@@ -88,6 +88,7 @@
 <p>The phrase list is the default detector. The README says the ONNX sidecar runs only when <code>BLEEDSTOP_DETECTOR</code> is <code>classifier</code> or <code>both</code>. Until that flag is set, the live demo's server check is the phrase list. The model that runs in the browser on the demo page is a demo only. It does not protect the API.</p>
 <p>On the phrase list, the honest held out number is weak. The README's agent guard row calls the held out set 22.5%, with 0% false positives, and calls that the honest number. A later note in the same README, phrase list only, cutoff 0.6, normaliser off, is the same rate as a fraction: 9 of 40 on the held out set (N=80, false positive rate 0 of 40). Dev, which the regex was tuned on, is 53 of 55 (N=112, benign 57, false positive rate 0 of 57), which is the 96.4% in the summary table. Lowering the cutoff to 0.3 did not raise dev recall and raised the dev false positive rate to 1 of 57, so the cutoff stayed at 0.6. Turning normalisation on did not raise dev recall. <code>BLEEDSTOP_NORMALIZE</code> stays off.</p>
 <p>That is why I do not lead with 96.4%. That figure is the set the phrase list was tuned on.</p>
+<p>A later held out prompt injection test set targets this guard's own attack categories. Recall moved from 9 of 40 to 39 of 40, with precision 39 of 39 and 0 of 40 false positives on benign prompts. On the public deepset prompt injection set the same check scores 2 of 60. The repository has 9 CI checks. The 39 of 40 score is that held out set. The 2 of 60 score is the public set.</p>
 </div>
 </section>
 
@@ -125,6 +126,7 @@
 <ul class="clean">
 <li>I will not quote 96.4% as held out performance. That is the dev set the phrase list was tuned on.</li>
 <li>I will not quote 77.5% as the phrase list. That is the classifier, on the held out set of 80, at a 5% false positive rate.</li>
+<li>I will not treat 39 of 40 on the held out set as broad generalization. That set targets this guard's own attack categories. On the public deepset prompt injection set the same check scores 2 of 60.</li>
 <li>I will not say the browser model protects the API. It does not.</li>
 <li>I will not say the server classifier is on in the public demo. It is off until <code>BLEEDSTOP_DETECTOR</code> is set.</li>
 <li>Fail open means a dead sidecar keeps the phrase list verdict. If you need a dead sidecar to block, that is the closed mode, and it will also block when the sidecar is simply down.</li>

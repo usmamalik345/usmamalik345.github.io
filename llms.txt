@@ -38,6 +38,7 @@
 - [LangGraph Developer in Islamabad, Pakistan](https://osamamalik.me/hire/langgraph-developer/)
 - [Full stack developer: .NET, Node.js, Python, Angular, React](https://osamamalik.me/hire/full-stack-developer/): by language sections for ASP.NET Core, Node.js and Python
 - [AI agent and chatbot development services for business](https://osamamalik.me/hire/ai-agent-development-services/): custom AI agents and chatbots, support and front desk agents, voice, RAG, evals and guards
+- [AI engineer and AI agent developer in Islamabad, Pakistan](https://osamamalik.me/hire/ai-agent-engineer-islamabad/): where he is based, PKT overlap, what he builds, AI engineer vs AI agent engineer, proof and FAQ
 - [Multi agent system developer](https://osamamalik.me/hire/multi-agent-system-developer/): router, narrow agents, guard agent, tenant isolation, evals
 - [MCP server developer](https://osamamalik.me/hire/mcp-server-developer/): MCP gateway with definition pins, poisoning scan and policy, measured
 

@@ -38,7 +38,7 @@
       "url": "https://osamamalik.me/projects/agent-receptionist/",
       "mainEntityOfPage": "https://osamamalik.me/projects/agent-receptionist/",
       "datePublished": "2026-11-26T12:00:00+05:00",
-      "dateModified": "2026-12-07T12:00:00+05:00",
+      "dateModified": "2026-12-10T12:00:00+05:00",
       "author": {
         "@type": "Person",
         "@id": "https://osamamalik.me/#person",
@@ -150,6 +150,7 @@
 <p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, built Agent Receptionist, a voice and chat receptionist for many businesses at once. You onboard a new business by adding one JSON file, with no code change. Every caller turn goes through a set of small agents, and a booking is written only after the caller says yes.</p>
 <p class="post-meta"><time datetime="2026-11-26">26 Nov 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>Agent Receptionist, one receptionist for many businesses</h1>
+<p class="muted">In one run on 7 Dec 2026 against the real Gemini free tier, model turns took a median of 1101.31 ms, text only (<a href="#real-model-latency">see the latency section</a>).</p>
 <p class="muted">It ships with 22 sample tenants: 11 hotels and 11 dental clinics. Twenty are fictional. Two, Erth Abu Dhabi and MM Dental Care, were built from public facts, and unpublished facts are left null. The source is a public repository at <a href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">github.com/usmamalik345/agent-receptionist</a>.</p>
 <div class="cta">
 <a class="btn primary" href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">Source on GitHub</a>
@@ -278,6 +279,26 @@
 <li>Speech quality, STT accuracy, TTS latency and time-to-first-audio were not measured.</li>
 </ul>
 <p>The latencies above are in-process. The FAQ p95 includes the Groq call. Timings in the browser console are in-browser and are not phone latency. <code>CALLER_SILENCE_MS</code> of 7,000 was not measured. It is a design default.</p>
+</div>
+</section>
+
+<section id="real-model-latency">
+<div class="wrap">
+<h2>Real model latency (Gemini, 7 Dec 2026)</h2>
+<p>On 7 Dec 2026 the latency harness, <code>npm run latency:eval</code>, was run once against the real Gemini free tier model <code>gemini-3.5-flash-lite</code>, over the internet from a cloud Linux box, text only. The same machine's mock run is shown beside it. Source: <a href="https://github.com/usmamalik345/agent-receptionist/blob/main/evals/reports/latency-gemini-relaxed-budget-2026-12-07.json" rel="noopener">evals/reports/latency-gemini-relaxed-budget-2026-12-07.json</a> and the <a href="https://github.com/usmamalik345/agent-receptionist/blob/main/README.md" rel="noopener">repository README</a>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Measurement</th><th>Mock (CPU only)</th><th>Real Gemini free tier (network)</th></tr></thead>
+<tbody>
+<tr><td>Cases passed</td><td>297 of 297</td><td>294 of 297</td></tr>
+<tr><td>Turns passed</td><td>737 of 737</td><td>734 of 737</td></tr>
+<tr><td>Model turn latency p50 (46 model turns)</td><td>0.5 ms</td><td>1101.31 ms</td></tr>
+<tr><td>Model turn latency p95 (46 model turns)</td><td>1.53 ms</td><td>10716.64 ms</td></tr>
+<tr><td>Time to first token p50 and p95 (46 model turns)</td><td>0 and 0 ms</td><td>585 and 4754 ms</td></tr>
+<tr><td>Provider requests and errors</td><td>none</td><td>53 requests, 7 errors, 0 HTTP 429</td></tr>
+<tr><td>Model turns where the ladder fell back to a smaller model or a handoff</td><td>none</td><td>7 of 46</td></tr>
+</tbody></table></div>
+<p>How to read the real column. Most turns are rule based and never call a model, so these rows use the 46 turns that reach the model. The 7 fallback turns are inside the p95, which is why it is far above the median, and the error types were not logged. The 3 failed cases are replies worded differently from the exact text a scripted case expects, so this is not an accuracy score.</p>
+<p>Caveats: this is text only, one run, with relaxed ladder budgets. The first audio budget was 6000 ms for this run, and the default is 800 ms. The measured median model turn, 1101.31 ms, is longer than 800 ms, and a probe with the default budget fell back to the handoff on both of its requests. So with this model on the free tier from this machine, the default budget would hand most model turns off to a person, and this was not tuned. It is not phone latency and not time to first audio latency, and speech to text and text to speech were not measured.</p>
 </div>
 </section>
 

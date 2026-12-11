@@ -38,10 +38,48 @@
       "url": "https://osamamalik.me/blog/prompt-injection-defence.html",
       "mainEntityOfPage": "https://osamamalik.me/blog/prompt-injection-defence.html",
       "datePublished": "2026-11-17T12:00:00+05:00",
-      "dateModified": "2026-12-07T12:00:00+05:00",
+      "dateModified": "2026-12-11T12:00:00+05:00",
       "author": { "@id": "https://osamamalik.me/#person" },
       "about": { "@id": "https://osamamalik.me/bleedstop.html#code" },
       "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://osamamalik.me/blog/prompt-injection-defence.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is prompt injection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prompt injection is an instruction planted in text the model reads as context. In BleedStop that text can be the user message. On the Model Context Protocol path it can be a tool description or the text a tool returns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the layered defence in front of an agent do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BleedStop, including its MCP security gateway, puts a stack of checks in front of the model, not one classifier score. The default check is a phrase list. An optional DeBERTa classifier is a second stage. POST /decide still returns ALLOW, LIMIT, CHALLENGE or DENY from the rules. On a Model Context Protocol tools/call, the path also runs a definition pin, a tool description poisoning scan, a per tenant Cedar policy and the agent injection guard before the budget decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What runs if I change nothing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The phrase list is the default detector. The ONNX sidecar runs only when BLEEDSTOP_DETECTOR is classifier or both. Until that flag is set, the live demo's server check is the phrase list. The model that runs in the browser on the demo page is a demo only. It does not protect the API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What will these layers not catch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The phrase list's 96.4% is the dev set it was tuned on. The 77.5% figure is the classifier on the held out set of 80, at a 5% false positive rate. On the public deepset prompt injection set the phrase-list check scores 2 of 60. The poisoning scan missed 5 of 25 tool definitions that were subtle and polite, with no trigger phrase."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -75,16 +113,57 @@
 <section class="hero">
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Prompt injection</div>
-<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, defends BleedStop against prompt injection with a default phrase list and an optional DeBERTa classifier that caught 77.5% of held-out injections at a 5% false positive rate. Prompt injection defence in BleedStop is a stack of checks in front of the model, not one classifier score. The default check is a phrase list. A DeBERTa classifier is a second stage I turn on, and on my held out set it caught 77.5% of injections at a 5% false positive rate.</p>
-<p class="post-meta"><time datetime="2026-11-17">17 Nov 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
+<p class="lead">Prompt injection is an instruction planted in text the model reads as context. Osama Malik, an AI Agent Engineer in Islamabad, puts a stack of checks in front of the agent in BleedStop: a phrase list by default, an optional DeBERTa classifier, then a rules decision of ALLOW, LIMIT, CHALLENGE or DENY. On the held out set the classifier caught 77.5% of injections at a 5% false positive rate.</p>
+<p class="post-meta"><time datetime="2026-11-17">17 Nov 2026</time> · Updated <time datetime="2026-12-11">11 Dec 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>The prompt injection defense layers I put in front of agents</h1>
-<p class="muted">Everything in this post is from <a href="/bleedstop.html">the BleedStop case study</a> or from the public repo, <a href="https://github.com/usmamalik345/bleedstop" rel="noopener">usmamalik345/bleedstop</a>, especially the README and <code>classifier/server.py</code>. The spend guard around these checks is in the <a href="/blog/bleedstop-cost-and-security-guard.html">BleedStop deep dive</a>.</p>
+<div id="facts">
+<span class="eyebrow">In short</span>
+<h2>What is prompt injection, and what do the defence layers do?</h2>
+<p>Prompt injection is an instruction planted in text the model reads as context. In BleedStop that text can be the user message. On the Model Context Protocol (MCP) path it can be a tool description or the text a tool returns. BleedStop is the cost and security guard in front of the spend, and its <a href="/projects/bleedstop-mcp-security-gateway/">MCP security gateway</a> is the proxy in front of tool calls. The layered defence is a stack of checks in front of the model, not one classifier score. A detector score does not spend money.</p>
+<p>The default detector is a phrase list. The second stage is the DeBERTa classifier <code>protectai/deberta-v3-base-prompt-injection-v2</code>, and it runs when <code>BLEEDSTOP_DETECTOR</code> is <code>classifier</code> or <code>both</code>. On the held out set of 80, that classifier caught 77.5% of injections at a 5.0% false positive rate. Two stage recall on the same set is 80.0% at the same 5.0% false positive rate. The phrase list on that set is 22.5% at a 0% false positive rate, which is 9 of 40. The 96.4% figure is the dev set the phrase list was tuned on.</p>
+<p>The table compares those layers. Every cell is a figure already stated on this page, in the <a href="/blog/bleedstop-cost-and-security-guard.html">BleedStop cost and security guard</a> note, on the <a href="/projects/bleedstop-mcp-security-gateway/">MCP security gateway case study</a>, or on the <a href="/">homepage</a>. The cost column is a latency or a measured decision rate from those pages.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Layer</th><th>What it catches</th><th>Cost</th><th>When it runs</th><th>What it cannot catch</th></tr></thead>
+<tbody>
+<tr>
+<td>Phrase list</td>
+<td>Held out set of 80: 22.5% recall, 0% false positives (9 of 40, false positives 0 of 40). A later held out set aimed at this guard's own attack categories: 39 of 40, precision 39 of 39, false positives 0 of 40. Public deepset prompt injection set: 2 of 60. deepset/prompt-injections, all 662: 4.2% recall, 0% false positives.</td>
+<td>About 9 microseconds at p50, on 4 CPU threads.</td>
+<td>Default. The ONNX sidecar runs only when <code>BLEEDSTOP_DETECTOR</code> is <code>classifier</code> or <code>both</code>. Until that flag is set, the live demo's server check is this list.</td>
+<td>The 96.4% recall is the dev set the list was tuned on: 53 of 55, N=112, false positives 0 of 57. Most of the public deepset set gets through (2 of 60).</td>
+</tr>
+<tr>
+<td>DeBERTa classifier, and mode both</td>
+<td>Classifier on the held out set of 80: 77.5% recall, 5.0% false positives. Two stage on that set: 80.0% / 5.0%. deepset/prompt-injections, all 662: classifier and two stage both 41.4% / 1.0%. Dev set of 112: classifier 83.6% / 7.0%, two stage 96.4% / 7.0%.</td>
+<td>Classifier about 46 to 49 ms at p50, p99 55 to 132 ms, on 4 CPU threads. Timeout default is <code>BLEEDSTOP_CLASSIFIER_TIMEOUT_MS</code> of 800.</td>
+<td>When <code>BLEEDSTOP_DETECTOR</code> is <code>classifier</code> or <code>both</code> and <code>CLASSIFIER_URL</code> is set. Mode <code>both</code> sends only text the phrase list allowed on to <code>POST /classify</code>.</td>
+<td>Off in the public demo until the flag is set. The browser model does not protect the API. The model is English only, and deepset includes German rows. Fail open, the default, keeps the phrase list verdict if the sidecar is down or slow.</td>
+</tr>
+<tr>
+<td>MCP tools/call checks</td>
+<td>Poisoning scan on 70 hand written tool definitions: 20 of 25 caught, precision 100%, false positives 0 of 45. Rug pull detection: 180 of 180 mutations, 0 false alarms on 45 unchanged lists.</td>
+<td>Added latency per <code>tools/call</code> over HTTP, n=2000: p50 2.21 ms, p95 2.84 ms, p99 3.89 ms.</td>
+<td>Every <code>tools/call</code>, in order: a definition pin, a tool description poisoning scan, a per tenant Cedar policy, the agent injection guard on the arguments, then the budget decision. Tool results are scanned for indirect injection. <code>MCP_GATEWAY_MODE=shadow</code> logs without blocking.</td>
+<td>5 of 25 poisonings, which the README calls subtle and polite, with no trigger phrase. I wrote that eval set, so I treat the recall as optimistic.</td>
+</tr>
+<tr>
+<td>Budget decision, <code>POST /decide</code></td>
+<td>Rules return ALLOW, LIMIT, CHALLENGE or DENY. Golden set of 12,140 labeled requests: precision 100%, benign false positive rate 0.0%, recall 48.0%.</td>
+<td>Docker Compose stack (3 API replicas, Redis, Postgres and nginx) on one 8 vCPU machine: 5,433 decisions per second, p99 36.2 ms, 0 failed requests out of 60,000. That rate is the whole stack.</td>
+<td>After the detector checks. Redis enforces the budget. A detector score does not spend money.</td>
+<td>Golden set recall is 48.0%. The golden set and the rules share an author, so this is not a field result.</td>
+</tr>
+</tbody></table></div>
+<p>Read the phrase-list row against the public set as well as the held out set. The 39 of 40 score is the held out set that targets this guard's own attack categories. The 2 of 60 score is the public deepset prompt injection set. The repository has 9 CI checks. The 5,433 decisions per second figure is the Compose stack in the <a href="/blog/bleedstop-cost-and-security-guard.html">BleedStop cost and security guard</a> note and on the <a href="/">homepage</a>, measured on one shared 8 vCPU machine. The related note on price is <a href="/blog/how-much-does-an-ai-agent-cost.html">how much an AI agent costs</a>.</p>
+<p><a href="/projects/agent-receptionist/">Agent Receptionist</a> screens caller text with rules before any tool runs. <a href="/projects/agent-evals-starter/">agent-evals-starter</a> includes prompt injection cases in its demo file. <a href="/projects/pipecat-5760-function-call-timeout/">Pipecat pull request 5760</a> and <a href="/projects/strands-agentresult-json-bytes/">Strands harness SDK pull request 4313</a> are merged framework fixes recorded on the homepage. The figures for each are below, with the limit that belongs to each one. Gemini appears in the Agent Receptionist latency run, which is a pipeline timing, separate from these injection recall figures.</p>
+</div>
+<p class="muted">The phrase list, the classifier and the MCP check figures are from <a href="/bleedstop.html">the BleedStop case study</a> or from the public repo, <a href="https://github.com/usmamalik345/bleedstop" rel="noopener">usmamalik345/bleedstop</a>, especially the README and <code>classifier/server.py</code>. The 5,433 decisions per second figure is from the <a href="/blog/bleedstop-cost-and-security-guard.html">BleedStop cost and security guard</a> note and the homepage. The Agent Receptionist figures are from that project page. The agent-evals-starter figures are from that project page. Pipecat pull request 5760 and Strands pull request 4313 are named from the homepage.</p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>What runs if I change nothing</h2>
+<h2>What runs if I change nothing?</h2>
 <p>The phrase list is the default detector. The README says the ONNX sidecar runs only when <code>BLEEDSTOP_DETECTOR</code> is <code>classifier</code> or <code>both</code>. Until that flag is set, the live demo's server check is the phrase list. The model that runs in the browser on the demo page is a demo only. It does not protect the API.</p>
 <p>On the phrase list, the honest held out number is weak. The README's agent guard row calls the held out set 22.5%, with 0% false positives, and calls that the honest number. A later note in the same README, phrase list only, cutoff 0.6, normaliser off, is the same rate as a fraction: 9 of 40 on the held out set (N=80, false positive rate 0 of 40). Dev, which the regex was tuned on, is 53 of 55 (N=112, benign 57, false positive rate 0 of 57), which is the 96.4% in the summary table. Lowering the cutoff to 0.3 did not raise dev recall and raised the dev false positive rate to 1 of 57, so the cutoff stayed at 0.6. Turning normalisation on did not raise dev recall. <code>BLEEDSTOP_NORMALIZE</code> stays off.</p>
 <p>That is why I do not lead with 96.4%. That figure is the set the phrase list was tuned on.</p>
@@ -94,7 +173,7 @@
 
 <section>
 <div class="wrap">
-<h2>The second stage, when I turn it on</h2>
+<h2>What runs when I turn the second stage on?</h2>
 <p><code>classifier/server.py</code> serves <code>protectai/deberta-v3-base-prompt-injection-v2</code> with FastAPI. With <code>CLASSIFIER_URL</code> set, <code>/agent/precheck</code> and the MCP gateway run the regex first, then the classifier. There is also a small ONNX sidecar under <code>services/classifier/</code>, on CPU, the same 8 bit model the browser demo can load. The case study describes that browser build as a DeBERTa classifier quantized to 8 bit.</p>
 <p>Mode <code>both</code> runs the phrase list first and sends only text the phrase list allowed on to <code>POST /classify</code>. The timeout is <code>BLEEDSTOP_CLASSIFIER_TIMEOUT_MS</code>, default 800. If the sidecar is down or slow, <code>BLEEDSTOP_CLASSIFIER_FAILMODE=open</code> is the default: keep the phrase list verdict, log a warning, and increment <code>bleedstop_classifier_errors_total</code>. <code>closed</code> turns that outage into a block. That is safer against injection, and it also means a dead sidecar stops those calls.</p>
 <p>The README's comparison, which is the table I trust for this post, is:</p>
@@ -113,16 +192,17 @@
 
 <section>
 <div class="wrap">
-<h2>The decision is still not the model</h2>
+<h2>Why is the decision still not the model?</h2>
 <p>A detector score does not spend money. <code>POST /decide</code> still returns ALLOW, LIMIT, CHALLENGE or DENY from the rules, and Redis still enforces the budget. The golden set on the case study is a different measurement from the injection table: 12,140 labeled requests, precision 100%, benign false positive rate 0.0%, recall 48.0%. The golden set and the rules share an author, so I do not call that a field result.</p>
-<p>On the MCP path (the full write-up with method and reproduction steps is the <a href="/projects/bleedstop-mcp-security-gateway/">MCP security gateway case study</a>), the README says every <code>tools/call</code> goes through, in order: a definition pin (trust on first use, sha256 over name, description, inputSchema and annotations), a tool description poisoning scan, a per tenant Cedar policy in <code>config/mcp-policy.cedar</code>, the agent injection guard on the arguments, then the normal budget decision. Tool results are scanned for indirect injection. <code>MCP_GATEWAY_MODE=shadow</code> logs without blocking. The threat mapping is in <code>docs/THREAT-MODEL.md</code>.</p>
+<p>The same decide path is what the Docker Compose stack measured. On one shared 8 vCPU Linux machine, with 3 API replicas, Redis, Postgres and nginx, that stack did 5,433 decisions per second at p99 36.2 ms, with 0 failed requests out of 60,000. That rate is the whole stack. The classifier latency is the 46 to 49 ms figure above. The write-up of the stack measurement is the <a href="/blog/bleedstop-cost-and-security-guard.html">BleedStop cost and security guard</a> note, and the same 5,433 figure is on the <a href="/">homepage</a>. The related note on price is <a href="/blog/how-much-does-an-ai-agent-cost.html">how much an AI agent costs</a>.</p>
+<p>On the Model Context Protocol (MCP) path (the full write-up with method and reproduction steps is the <a href="/projects/bleedstop-mcp-security-gateway/">MCP security gateway case study</a>), the README says every <code>tools/call</code> goes through, in order: a definition pin (trust on first use, sha256 over name, description, inputSchema and annotations), a tool description poisoning scan, a per tenant Cedar policy in <code>config/mcp-policy.cedar</code>, the agent injection guard on the arguments, then the normal budget decision. Tool results are scanned for indirect injection. <code>MCP_GATEWAY_MODE=shadow</code> logs without blocking. The threat mapping is in <code>docs/THREAT-MODEL.md</code>.</p>
 <p>For <code>npm run evals:mcp</code>, 70 hand written tool definitions, the README reports poisoning scan precision 100%, recall 80% (20 of 25), false positive rate 0% (0 of 45). Rug pull detection caught 180 of 180 mutations, with 0 false alarms on 45 unchanged lists. Added latency per <code>tools/call</code> over HTTP, n=2000, was p50 2.21 ms, p95 2.84 ms, p99 3.89 ms. The misses are the 5 of 25 poisonings the README calls subtle and polite, with no trigger phrase. I wrote that eval set, so I treat the recall as optimistic. The README says the same.</p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>What I will not claim</h2>
+<h2>What will I not claim?</h2>
 <ul class="clean">
 <li>I will not quote 96.4% as held out performance. That is the dev set the phrase list was tuned on.</li>
 <li>I will not quote 77.5% as the phrase list. That is the classifier, on the held out set of 80, at a 5% false positive rate.</li>
@@ -139,7 +219,30 @@
 <a class="btn" href="/hire/">Hire me</a>
 </div>
 <p><b>Need help securing a chatbot or RAG system?</b> See <a href="/hire/ai-agent-development-services/">hire an AI agent or chatbot developer</a> or <a href="/hire/rag-developer/">hire a RAG developer</a>, or email me for a quote. For UK teams, the <a href="/hire/ai-agent-engineer-uk/">UK hire page</a> explains how these controls fit GDPR-aware data handling, without a certification claim.</p>
-<p><a href="/projects/agent-receptionist/">Agent Receptionist</a> screens caller text with rules before any tool runs, then a guard checks the reply for grounding, personal data, and another tenant's business or phone number. The 25 Nov 2026 release gate recorded 0 safety failures across 670 turns.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>What do the other checks on this site show?</h2>
+<p><a href="/projects/agent-receptionist/">Agent Receptionist</a> screens caller text with rules before any tool runs, then a guard checks the reply for grounding, personal data, and another tenant's business or phone number. The 25 Nov 2026 release gate recorded 0 safety failures across 670 turns. On the 25 Nov 2026 platform eval, the model was called for 60 of 670 turns. Hours, prices, policies, bookings and hand-offs are answered by tools and templates.</p>
+<p>A later latency harness, <code>npm run latency:eval</code>, passed 297 of 297 cases on a mock run. On CPU only, with a mock LLM, the agent pipeline measured p50 0.18 ms and p95 0.54 ms. Those timings are the pipeline under a mock model. They are not real LLM latencies, and they are not end to end response times. On 7 Dec 2026 the same harness was run once against the real Gemini free tier model <code>gemini-3.5-flash-lite</code> and passed 294 of 297 cases. The 3 failed cases are replies worded differently from the exact text a scripted case expects, so this is not an accuracy score.</p>
+<p><a href="/projects/agent-evals-starter/">agent-evals-starter</a> is a zero-dependency Python CLI that tests a tool-calling agent before it ships. The demo file has 32 cases in 7 categories, including prompt injection. On 29 Nov 2026 the rule-based demo passed 32 of 32, and the prompt injection category was 6 of 6. A deliberately flawed copy scored 4 of 6 on that category and 21 of 32 overall, and failed the 90 percent gate. The demo agent and the demo cases were written together, so the 32 of 32 score shows the harness works. It is not a benchmark of any model.</p>
+<p>The <a href="/">homepage</a> records two merged framework fixes that sit outside these injection checks. <a href="/projects/pipecat-5760-function-call-timeout/">Pipecat pull request 5760</a>: function call timeouts are no longer cancelled by intermediate results. Tests were added. It is merged. <a href="/projects/strands-agentresult-json-bytes/">Strands harness SDK pull request 4313</a>: <code>AgentResult.to_dict</code> now serializes to JSON when Bedrock returns raw bytes. It is merged. If you want this kind of check in front of your own agent, the <a href="/hire/">hire page</a> is where to start. I do not publish rates. Email the scope and I will send a quote.</p>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<h2>What are the short answers?</h2>
+<h3>What is prompt injection?</h3>
+<p>Prompt injection is an instruction planted in text the model reads as context. In BleedStop that text can be the user message. On the Model Context Protocol path it can be a tool description or the text a tool returns.</p>
+<h3>What does the layered defence in front of an agent do?</h3>
+<p>BleedStop, including its MCP security gateway, puts a stack of checks in front of the model, not one classifier score. The default check is a phrase list. An optional DeBERTa classifier is a second stage. POST /decide still returns ALLOW, LIMIT, CHALLENGE or DENY from the rules. On a Model Context Protocol tools/call, the path also runs a definition pin, a tool description poisoning scan, a per tenant Cedar policy and the agent injection guard before the budget decision.</p>
+<h3>What runs if I change nothing?</h3>
+<p>The phrase list is the default detector. The ONNX sidecar runs only when BLEEDSTOP_DETECTOR is classifier or both. Until that flag is set, the live demo's server check is the phrase list. The model that runs in the browser on the demo page is a demo only. It does not protect the API.</p>
+<h3>What will these layers not catch?</h3>
+<p>The phrase list's 96.4% is the dev set it was tuned on. The 77.5% figure is the classifier on the held out set of 80, at a 5% false positive rate. On the public deepset prompt injection set the phrase-list check scores 2 of 60. The poisoning scan missed 5 of 25 tool definitions that were subtle and polite, with no trigger phrase.</p>
 <aside class="card author-box">
 <h2>About the author</h2>
 <p>Osama Malik (also written Usama Malik) is an AI agent engineer at Onlinx Solutions. This note is first hand from BleedStop. <a href="/">Home</a> · <a href="/open-source.html">Open source</a> · <a href="/portfolio-agent/case-study.html">Agent Receptionist</a> · <a href="/hire/">Hire</a>.</p>

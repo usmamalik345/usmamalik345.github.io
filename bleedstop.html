@@ -113,7 +113,7 @@
 <article class="card"><h3>Append only audit log</h3><p class="muted">Every decision is written to a Postgres audit table where a trigger blocks UPDATE and DELETE, so decisions can be reviewed later but not edited.</p></article>
 <article class="card"><h3>Deployment</h3><p class="muted">Docker Compose stack with 3 API replicas, Redis, Postgres and nginx, plus a Helm chart for Kubernetes with readiness and liveness probes, a PodDisruptionBudget, an HPA and graceful drain.</p></article>
 <article class="card"><h3>Observability and CI</h3><p class="muted">Prometheus metrics, Grafana dashboards, alert rules and GitHub Actions CI. Node SDK with Express middleware, Python SDK, multi tenant YAML policy, and OpenTelemetry support. The repository has 9 CI checks.</p></article>
-<article class="card"><h3>Held out injection tests</h3><p class="muted">A held out prompt injection test set targets this guard's own attack categories. Recall moved from 9 of 40 to 39 of 40. Precision is 39 of 39. False positives are 0 of 40 on benign prompts. On the public deepset prompt injection set the same check scores 2 of 60. Source: <a href="https://github.com/usmamalik345/bleedstop/pull/2" rel="noopener">merged pull request 2</a>.</p></article>
+<article class="card"><h3>Agent guard held out injection tests</h3><p class="muted">The agent guard's held out prompt injection test set (40 attacks and 40 benign prompts) targets this guard's own attack categories. Recall moved from 9 of 40 with the original phrase list to 39 of 40 after three new phrase groups. Precision is 39 of 39. False positives are 0 of 40 on benign prompts. On the public deepset prompt injection set the same check scores 2 of 60. Source: <a href="https://github.com/usmamalik345/bleedstop/pull/2" rel="noopener">merged pull request 2</a>.</p></article>
 </div>
 </div>
 </section>
@@ -129,8 +129,8 @@
 <tr><td>Kubernetes rolling restart of 6 pods under load</td><td>0 failed requests out of 287,403</td></tr>
 <tr><td>Postgres stopped for about 7 seconds under load</td><td>86,071 requests, 0 failed, 0 ledger rows dropped</td></tr>
 <tr><td>Golden set of 12,140 labeled requests</td><td>Precision 100%, benign false positive rate 0.0%, recall 48.0%</td></tr>
-<tr><td>Prompt injection classifier, held out set</td><td>77.5% caught at a 5% false positive rate</td></tr>
-<tr><td>Held out prompt injection test set (its own attack categories)</td><td>Recall 39 of 40, up from 9 of 40. Precision 39 of 39. False positives 0 of 40 on benign prompts. Public deepset prompt injection set: 2 of 60.</td></tr>
+<tr><td>DeBERTa prompt injection classifier, BleedStop held out set of 80</td><td>77.5% caught at a 5% false positive rate</td></tr>
+<tr><td>Agent guard phrase list, held out prompt injection test set (its own attack categories)</td><td>Recall 39 of 40, up from 9 of 40 with the original phrase list. Precision 39 of 39. False positives 0 of 40 on benign prompts. Public deepset prompt injection set: 2 of 60.</td></tr>
 <tr><td>Capped request against a live model API</td><td>64 output tokens instead of 2,618 (97.6% fewer)</td></tr>
 </tbody></table></div>
 <p class="muted small">Absolute numbers are a lower bound for a real cluster because the load generator and services share one machine.</p>

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strands Agents AgentResult JSON Bytes Fix (PR 4313) | Osama Malik</title>
-<meta name="description" content="Osama Malik, AI Agent Engineer, fixed Strands Agents: AgentResult.to_dict now serializes to JSON when Bedrock returns raw bytes. Merged PR 4313 with tests.">
+<title>Strands Agents AgentResult Bytes JSON Fix, PR 4313 | Osama Malik</title>
+<meta name="description" content="Merged Strands Agents fix by Osama Malik: AgentResult.to_dict() now works with json.dumps when Bedrock returns raw bytes. PR 4313, root cause, fix and tests.">
 <link rel="canonical" href="https://osamamalik.me/projects/strands-agentresult-json-bytes/">
 <meta name="theme-color" content="#0b0d12">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Osama Malik">
-<meta property="og:title" content="Strands Agents AgentResult JSON Bytes Fix (PR 4313) | Osama Malik">
-<meta property="og:description" content="Osama Malik, AI Agent Engineer, fixed Strands Agents: AgentResult.to_dict now serializes to JSON when Bedrock returns raw bytes. Merged PR 4313 with tests.">
+<meta property="og:title" content="Strands Agents AgentResult Bytes JSON Fix, PR 4313 | Osama Malik">
+<meta property="og:description" content="Merged Strands Agents fix by Osama Malik: AgentResult.to_dict() now works with json.dumps when Bedrock returns raw bytes. PR 4313, root cause, fix and tests.">
 <meta property="og:url" content="https://osamamalik.me/projects/strands-agentresult-json-bytes/">
 <meta property="og:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
 <meta property="og:image:alt" content="Osama Malik, AI Agent Engineer">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Strands Agents AgentResult JSON Bytes Fix (PR 4313) | Osama Malik">
-<meta name="twitter:description" content="Osama Malik, AI Agent Engineer, fixed Strands Agents: AgentResult.to_dict now serializes to JSON when Bedrock returns raw bytes. Merged PR 4313 with tests.">
+<meta name="twitter:title" content="Strands Agents AgentResult Bytes JSON Fix, PR 4313 | Osama Malik">
+<meta name="twitter:description" content="Merged Strands Agents fix by Osama Malik: AgentResult.to_dict() now works with json.dumps when Bedrock returns raw bytes. PR 4313, root cause, fix and tests.">
 <meta name="twitter:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
 <meta name="twitter:image:alt" content="Osama Malik, AI Agent Engineer">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -33,12 +33,12 @@
     {
       "@type": "TechArticle",
       "@id": "https://osamamalik.me/projects/strands-agentresult-json-bytes/#article",
-      "headline": "Strands Agents AgentResult JSON Bytes Fix (PR 4313) | Osama Malik",
-      "description": "Osama Malik, AI Agent Engineer, fixed Strands Agents: AgentResult.to_dict now serializes to JSON when Bedrock returns raw bytes. Merged PR 4313 with tests.",
+      "headline": "Strands Agents AgentResult Bytes JSON Fix, PR 4313 | Osama Malik",
+      "description": "Merged Strands Agents fix by Osama Malik: AgentResult.to_dict() now works with json.dumps when Bedrock returns raw bytes. PR 4313, root cause, fix and tests.",
       "url": "https://osamamalik.me/projects/strands-agentresult-json-bytes/",
       "mainEntityOfPage": "https://osamamalik.me/projects/strands-agentresult-json-bytes/",
       "datePublished": "2026-11-24T12:00:00+05:00",
-      "dateModified": "2026-11-28T12:00:00+05:00",
+      "dateModified": "2026-12-16T13:30:00+05:00",
       "author": {
         "@type": "Person",
         "@id": "https://osamamalik.me/#person",
@@ -104,10 +104,16 @@
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/open-source.html">Open source</a> / Strands #4313</div>
 <span class="status merged">Merged</span>
-<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, wrote Strands Agents pull request 4313, merged on 14 Sep 2026, so AgentResult.to_dict() can be passed to json.dumps when a Bedrock message contains raw bytes. Strands Agents pull request 4313 makes <code>AgentResult.to_dict()</code> safe for <code>json.dumps</code> when a Bedrock message contains raw bytes. I wrote it, and it was merged on 14 Sep 2026.</p>
+<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, wrote Strands Agents pull request 4313, merged on 14 Sep 2026, so <code>AgentResult.to_dict()</code> can be passed to <code>json.dumps</code> when a Bedrock message contains raw bytes.</p>
 <p class="post-meta"><time datetime="2026-11-24">24 Nov 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>Making Strands AgentResult.to_dict JSON safe with bytes</h1>
 <p class="muted">The pull request is <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">strands-agents/harness-sdk #4313</a>, titled <code>fix(agent): make AgentResult.to_dict JSON-serializable with bytes</code>. It fixes issue <a href="https://github.com/strands-agents/harness-sdk/issues/4167" rel="noopener">#4167</a>.</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>The short answer</h2>
+<p><code>AgentResult.to_dict()</code> in the Strands Agents Python SDK put the agent message into its dictionary unchanged. When Amazon Bedrock returned a <code>reasoningContent</code> block with raw <code>bytes</code> in <code>redactedContent</code>, <code>json.dumps(result.to_dict())</code> raised <code>TypeError: Object of type bytes is not JSON serializable</code>. My fix passes <code>message</code> through <code>encode_bytes_values</code>, the helper Strands session persistence already uses, and <code>from_dict()</code> decodes it again, so a round trip restores the original bytes. A maintainer merged it on 14 Sep 2026, which closed issue #4167.</p>
 </div>
 </section>
 <section>
@@ -163,7 +169,7 @@
 <p>Working with a team abroad? See <a href="/hire/ai-agent-engineer-usa/">United States</a>, <a href="/hire/ai-agent-engineer-uk/">United Kingdom</a>, <a href="/hire/ai-agent-engineer-europe/">Europe</a> or the <a href="/hire/#timezone">Gulf</a>. More writing is on the <a href="/blog/">blog</a>.</p>
 <aside class="card author-box">
 <h2>About the author</h2>
-<p>Osama Malik (also written Usama Malik) is an AI agent engineer at Onlinx Solutions in Islamabad, Pakistan. This page is first hand from Strands pull request 4313, its diff and issue #4167. <a href="/">Home</a> · <a href="/hire/">Hire</a> · <a href="/blog/">Blog</a> · <a href="/bleedstop.html">BleedStop</a> · <a href="/portfolio-agent/case-study.html">Agent Receptionist</a>.</p>
+<p>Osama Malik (also written Usama Malik) is an AI agent engineer at Onlinx Solutions in Islamabad, Pakistan. This page is first hand from Strands pull request 4313, its diff and issue #4167. <a href="/">Home</a> · <a href="/hire/">Hire</a> · <a href="/blog/">Blog</a> · <a href="/bleedstop.html">BleedStop</a> · <a href="/projects/agent-receptionist/">Agent Receptionist</a> · <a href="/portfolio-agent/case-study.html">Agent Receptionist case study</a>.</p>
 </aside>
 </div>
 </section>

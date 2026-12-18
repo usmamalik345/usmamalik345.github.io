@@ -5,7 +5,7 @@
 ## About
 - [Home](https://osamamalik.me/): who Osama Malik is, his experience, skills and selected work
 - [Hire an AI Agent Engineer in Islamabad, Pakistan](https://osamamalik.me/hire/): services, key facts and how to work with him
-- [Open source](https://osamamalik.me/open-source.html): merged pull requests in Pipecat, Genkit and Strands Agents, plus his own eval tool agent-evals-starter
+- [Open source](https://osamamalik.me/open-source.html): merged pull requests in Pipecat, Genkit and Strands Agents, plus agent-evals-starter and mcp-tool-latency-bench
 
 ## Projects and case studies
 - [BleedStop, LLM cost guard](https://osamamalik.me/bleedstop.html): cost abuse control for LLM, SMS and payment APIs with Redis budgets and measured results. Held out prompt injection recall moved from 9 of 40 to 39 of 40, precision 39 of 39, false positives 0 of 40 on benign prompts, with 9 CI checks. That held out set targets its own attack categories. On the public deepset prompt injection set the same check scores 2 of 60.
@@ -20,6 +20,7 @@
 - [Doctor booking platform](https://osamamalik.me/projects/doctor-booking-platform/): booking flows built at IT Pixelz for about 50 doctors across 20 clinics
 
 ## Blog
+- [MCP stdio tool latency benchmark](https://osamamalik.me/blog/mcp-tool-latency-benchmark.html): buffered echo p50 of 0.0196 ms at 32 bytes and 0.1138 ms at 16 KB on 13 Dec 2026; an unbuffered stdout client (bufsize=0) was 39.48x slower at 16 KB. Single runs on a shared machine, indicative.
 - [How much does an AI agent cost to build and run? Real numbers from BleedStop](https://osamamalik.me/blog/how-much-does-an-ai-agent-cost.html)
 - [Hiring an AI agent developer in Pakistan: what to check](https://osamamalik.me/blog/hire-ai-agent-developer-pakistan.html): checklist updated 30 Nov 2026, with the Agent Receptionist 25 Nov 2026 release gate (270/270 cases, 670/670 turns), merged Pipecat, Genkit and Strands fixes, and PKT overlap with the UK, Europe, the US, the Gulf and Australia
 - [BleedStop: how I built an LLM cost and security guard](https://osamamalik.me/blog/bleedstop-cost-and-security-guard.html)
@@ -40,7 +41,7 @@
 - [AI agent and chatbot development services for business](https://osamamalik.me/hire/ai-agent-development-services/): custom AI agents and chatbots, support and front desk agents, voice, RAG, evals and guards
 - [AI engineer and AI agent developer in Islamabad, Pakistan](https://osamamalik.me/hire/ai-agent-engineer-islamabad/): where he is based, PKT overlap, what he builds, AI engineer vs AI agent engineer, proof and FAQ
 - [Multi agent system developer](https://osamamalik.me/hire/multi-agent-system-developer/): router, narrow agents, guard agent, tenant isolation, evals
-- [MCP server developer](https://osamamalik.me/hire/mcp-server-developer/): MCP gateway with definition pins, poisoning scan and policy, measured
+- [MCP server developer](https://osamamalik.me/hire/mcp-server-developer/): MCP gateway with definition pins, poisoning scan and policy, measured, plus a stdio JSON-RPC latency benchmark
 
 ## Profiles
 - [GitHub](https://github.com/usmamalik345)

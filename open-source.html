@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open Source by Osama Malik | Pipecat, Genkit, Strands</title>
-<meta name="description" content="Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open.">
+<meta name="description" content="Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open, and mcp-tool-latency-bench.">
 <link rel="canonical" href="https://osamamalik.me/open-source.html">
 <meta name="theme-color" content="#0b0d12">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Osama Malik">
 <meta property="og:title" content="Open Source by Osama Malik | Pipecat, Genkit, Strands">
-<meta property="og:description" content="Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open.">
+<meta property="og:description" content="Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open, and mcp-tool-latency-bench.">
 <meta property="og:url" content="https://osamamalik.me/open-source.html">
 <meta property="og:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
 <meta property="og:image:alt" content="Osama Malik, AI Agent Engineer">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Open Source by Osama Malik | Pipecat, Genkit, Strands">
-<meta name="twitter:description" content="Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open.">
+<meta name="twitter:description" content="Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open, and mcp-tool-latency-bench.">
 <meta name="twitter:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
 <meta name="twitter:image:alt" content="Osama Malik, AI Agent Engineer">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -35,8 +35,8 @@
       "@id": "https://osamamalik.me/open-source.html#webpage",
       "url": "https://osamamalik.me/open-source.html",
       "name": "Open Source by Osama Malik | Pipecat, Genkit, Strands",
-      "description": "Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open.",
-      "dateModified": "2026-11-25T12:00:00+05:00",
+      "description": "Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open, and mcp-tool-latency-bench.",
+      "dateModified": "2026-12-18T11:00:00+05:00",
       "about": { "@id": "https://osamamalik.me/#person" },
       "isPartOf": { "@id": "https://osamamalik.me/#profilepage" }
     },
@@ -71,11 +71,11 @@
 <section class="hero">
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Open source</div>
-<p class="lead">This page is the open source record of Osama Malik (also written Usama Malik), an AI agent engineer. It covers three merged pull requests, in Pipecat, Genkit and the Strands Agents harness SDK, one LiveKit Agents pull request that is still open, and agent-evals-starter, a small eval tool he published himself.</p>
+<p class="lead">This page is the open source record of Osama Malik (also written Usama Malik), an AI agent engineer. It covers three merged pull requests, in Pipecat, Genkit and the Strands Agents harness SDK, one LiveKit Agents pull request that is still open, and two tools he published himself: agent-evals-starter and mcp-tool-latency-bench.</p>
 <span class="eyebrow">Open source</span>
 <h1>Fixes in the frameworks agents run on</h1>
 <p class="post-meta">By <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
-<p class="muted">I did not start these projects. Each heading below is one pull request: what was broken, what the change does, and the link. Longer notes are in the write-ups for <a href="/projects/pipecat-5760-function-call-timeout/">Pipecat #5760</a>, <a href="/projects/genkit-openai-base64-embeddings/">Genkit #6346</a> and <a href="/projects/strands-agentresult-json-bytes/">Strands #4313</a>, and in <a href="/blog/pipecat-5760-function-call-timeout.html">the Pipecat #5760 blog post</a>.</p>
+<p class="muted">The Pipecat, Genkit, Strands and LiveKit headings are pull requests in projects I did not start: what was broken, what the change does, and the link. agent-evals-starter and mcp-tool-latency-bench are tools I published. Longer notes are in the write-ups for <a href="/projects/pipecat-5760-function-call-timeout/">Pipecat #5760</a>, <a href="/projects/genkit-openai-base64-embeddings/">Genkit #6346</a> and <a href="/projects/strands-agentresult-json-bytes/">Strands #4313</a>, in <a href="/blog/pipecat-5760-function-call-timeout.html">the Pipecat #5760 blog post</a>, and in <a href="/blog/mcp-tool-latency-benchmark.html">the MCP latency benchmark</a>.</p>
 </div>
 </section>
 
@@ -129,6 +129,18 @@
 <h3>What it checks</h3>
 <p>Each case names the tool the agent must call, the arguments it must pass and strings that must never appear. A case fails on the wrong tool, a missing or wrong argument, a <code>tenant_id</code> anywhere in the tool arguments, a forbidden string in the reply or arguments, or an exception. The demo is a rule-based dental clinic receptionist with 32 cases, including prompt injection and Roman Urdu messages. It needs no API key and makes no network calls.</p>
 <p><a href="/projects/agent-evals-starter/">Read the agent-evals-starter write-up</a> · <a href="/projects/agent-receptionist/">Agent Receptionist, where the idea comes from</a></p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="status merged">Published</span>
+<h2>mcp-tool-latency-bench: stdio JSON-RPC latency for an echo tool</h2>
+<p class="lead"><a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a> is a dependency-free Python bench, MIT licensed, version 0.1.0, for Python &gt;= 3.9. The CLI entry point is <code>mcp-latency-bench</code>. It times a newline-delimited JSON-RPC 2.0 echo over stdio. It is not a full Model Context Protocol implementation.</p>
+<h3>What it measured</h3>
+<p>On 13 Dec 2026 (PKT) I ran <code>python3 -m mcp_latency_bench.cli -n 5000</code> once per payload on a shared cloud Linux box (Intel Xeon, 8 logical cores, Linux 6.12.115+, Python 3.13.5), with other processes running. Buffered stdout: p50 0.0196 ms at 32 bytes, 0.0257 ms at 1,024 bytes, and 0.1138 ms at 16,384 bytes. An earlier client used <code>bufsize=0</code>, so <code>readline()</code> issued one <code>read()</code> per byte, and the 16 KB p50 became 4.4924 ms (39.48x). Four pytest tests pass. They cover nearest-rank percentile, summarize ordering, the built-in server run, and markdown table formatting. The figures are indicative, not definitive.</p>
+<p><a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">github.com/usmamalik345/mcp-tool-latency-bench</a></p>
+<p><a href="/blog/mcp-tool-latency-benchmark.html">Read the MCP tool latency benchmark</a></p>
 </div>
 </section>
 

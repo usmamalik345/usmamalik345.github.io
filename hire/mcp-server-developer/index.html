@@ -37,7 +37,7 @@
       "name": "MCP Server Developer for AI Agents | Osama Malik",
       "description": "Hire an MCP server developer: tool design in TypeScript or Python, a security gateway with policy, poisoning scans and audit. Contact for quote.",
       "datePublished": "2026-12-06T14:00:00+05:00",
-      "dateModified": "2026-12-06T14:00:00+05:00",
+      "dateModified": "2026-12-18T11:00:00+05:00",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https:\/\/osamamalik.me\/#website"
@@ -216,6 +216,7 @@
 <li>His open source project <a href="/bleedstop.html">BleedStop</a> includes an MCP gateway. Per its README, every tools/call goes through a definition pin, a tool description poisoning scan, a per tenant Cedar policy, an agent injection guard on the arguments and then the budget decision. Tool results are scanned for indirect injection.</li>
 <li>He writes TypeScript, JavaScript and Python, the two languages MCP servers are usually built in, and has merged fixes in the agent frameworks Pipecat, Genkit and Strands.</li>
 <li>He has been an AI Agent Engineer at Onlinx Solutions since July 2024 and is open to contracts and full time remote roles. He does not publish rates: contact for a quote.</li>
+<li>His <a href="/blog/mcp-tool-latency-benchmark.html">stdio JSON-RPC latency benchmark</a> (<a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a>) measured a buffered echo at p50 0.0196 ms for 32 bytes and 0.1138 ms for 16 KB. An earlier unbuffered stdout read (bufsize=0) made that 16 KB p50 39.48x slower (4.4924 ms). One run each on a shared machine, indicative only.</li>
 </ul>
 </div>
 <p class="lead">Model Context Protocol (MCP) is the open standard that lets AI assistants and agents call tools and read data from other systems. An MCP server turns your API or database into a set of tools an agent can use. Osama Malik designs tool access for agents with the risks in mind: a tool description can carry a hidden instruction, a tool can change after you approved it, and an agent can spend or write more than you meant. Pair this page with <a href="/hire/ai-agent-development-services/">AI agent development services</a> if you also need the agent itself.</p>
@@ -266,6 +267,7 @@
 <li><a href="/bleedstop.html">BleedStop</a> on <a href="https://github.com/usmamalik345/bleedstop" rel="me noopener">GitHub</a>: Node and Python SDKs, Express middleware, a FastAPI dependency, Redis budgets and a Postgres audit log.</li>
 <li>Merged fixes in <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">Pipecat #5760</a>, <a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit #6346</a> and <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">Strands #4313</a>.</li>
 <li><a href="/projects/agent-evals-starter/">agent-evals-starter</a>, a Python CLI that tests tool calling agents for wrong tools, missing arguments and prompt leaks.</li>
+<li><a href="/blog/mcp-tool-latency-benchmark.html">MCP stdio tool latency benchmark</a> and <a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a>: buffered p50 from 0.0196 ms to 0.1138 ms across 32 byte to 16 KB payloads, and the 40x unbuffered stdout bug.</li>
 </ul>
 </div>
 </section>

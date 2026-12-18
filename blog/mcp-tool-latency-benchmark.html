@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP stdio Tool Latency Benchmark</title>
+<meta name="description" content="Buffered stdio MCP echo latency by Osama Malik: p50 0.0196 ms at 32 bytes to 0.1138 ms at 16 KB. Unbuffered stdout (bufsize=0) made 16 KB 39.48x slower.">
+<link rel="canonical" href="https://osamamalik.me/blog/mcp-tool-latency-benchmark.html">
+<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Osama Malik">
+<meta property="og:title" content="MCP stdio Tool Latency Benchmark">
+<meta property="og:description" content="Buffered stdio MCP echo latency by Osama Malik: p50 0.0196 ms at 32 bytes to 0.1138 ms at 16 KB. Unbuffered stdout (bufsize=0) made 16 KB 39.48x slower.">
+<meta property="og:url" content="https://osamamalik.me/blog/mcp-tool-latency-benchmark.html">
+<meta property="og:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
+<meta property="og:image:alt" content="Osama Malik, AI Agent Engineer">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP stdio Tool Latency Benchmark">
+<meta name="twitter:description" content="Buffered stdio MCP echo latency by Osama Malik: p50 0.0196 ms at 32 bytes to 0.1138 ms at 16 KB. Unbuffered stdout (bufsize=0) made 16 KB 39.48x slower.">
+<meta name="twitter:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
+<meta name="twitter:image:alt" content="Osama Malik, AI Agent Engineer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://osamamalik.me/blog/mcp-tool-latency-benchmark.html#article",
+      "headline": "MCP stdio Tool Latency Benchmark",
+      "description": "Buffered stdio MCP echo latency by Osama Malik: p50 0.0196 ms at 32 bytes to 0.1138 ms at 16 KB. Unbuffered stdout (bufsize=0) made 16 KB 39.48x slower.",
+      "url": "https://osamamalik.me/blog/mcp-tool-latency-benchmark.html",
+      "mainEntityOfPage": "https://osamamalik.me/blog/mcp-tool-latency-benchmark.html",
+      "datePublished": "2026-12-18T11:00:00+05:00",
+      "dateModified": "2026-12-18T11:00:00+05:00",
+      "author": { "@id": "https://osamamalik.me/#person" },
+      "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://osamamalik.me/blog/mcp-tool-latency-benchmark.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the buffered p50 latency of this stdio MCP echo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Buffered stdout on 13 Dec 2026 (PKT): 5,000 measured calls after 200 warmup calls gave p50 0.0196 ms at 32 bytes, 0.0257 ms at 1,024 bytes and 0.1138 ms at 16,384 bytes. p99 was 0.0387 ms, 0.0477 ms and 0.3514 ms. One run, shared Intel Xeon, 8 logical cores, Linux 6.12.115+, Python 3.13.5."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does unbuffered stdout inflate the latency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "bufsize=0 made readline() issue one read() syscall per byte. p50 moved from 0.0196 ms to 0.0502 ms at 32 bytes (2.56x), from 0.0257 ms to 0.3239 ms at 1,024 bytes (12.60x), and from 0.1138 ms to 4.4924 ms at 16,384 bytes (39.48x). Default buffered subprocess.Popen pipes fixed it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the built-in server implement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A minimal echo server over newline-delimited JSON-RPC 2.0 on stdio. It implements initialize with protocolVersion 2024-11-05, tools/list, and tools/call for echo. It is not a full Model Context Protocol implementation or a conformance test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the benchmark leave out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HTTP and SSE transport, LLM inference time, real database or external API work inside a tool, and full MCP spec conformance. The figures are one run per configuration on a shared cloud Linux box, so they are indicative."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I benchmark my own stdio server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run python3 -m mcp_latency_bench.cli -n 5000, or pass --payloads 32,1024,16384. Use --server \"node my_server.js\" when the process answers tools/call echo. MIT, dependency-free, Python >= 3.9, version 0.1.0, CLI entry point mcp-latency-bench: https://github.com/usmamalik345/mcp-tool-latency-bench."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who ran the benchmark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Osama Malik (also written Usama Malik), an AI Agent Engineer at Onlinx Solutions in Islamabad, Pakistan. Measured 13 Dec 2026 (PKT) with mcp-tool-latency-bench 0.1.0 and written up on 18 Dec 2026."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://osamamalik.me/blog/mcp-tool-latency-benchmark.html#breadcrumbs",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://osamamalik.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://osamamalik.me/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "MCP tool latency benchmark", "item": "https://osamamalik.me/blog/mcp-tool-latency-benchmark.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30" style="display:block;border-radius:8px">Osama Malik</a>
+<nav aria-label="Main"><ul>
+<li><a href="/#about">About</a></li>
+<li><a href="/#skills">Skills</a></li>
+<li><a href="/#experience">Experience</a></li>
+<li><a href="/#work">Work</a></li>
+<li><a href="/open-source.html">Open source</a></li>
+<li><a href="/blog/" aria-current="page">Blog</a></li>
+<li><a href="/hire/">Hire</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / MCP tool latency</div>
+<p class="lead">A buffered stdio echo in mcp-tool-latency-bench took 0.0196 ms at p50 for 32 bytes, 0.0257 ms for 1,024 bytes, and 0.1138 ms for 16,384 bytes. p99 on those sizes was 0.0387 ms, 0.0477 ms and 0.3514 ms. An earlier client opened stdout with bufsize=0, so readline() issued one read() per byte, and the 16 KB p50 became 4.4924 ms, a 39.48x slowdown. I measured this once per configuration on 13 Dec 2026 (PKT). It is indicative, not definitive.</p>
+<p class="post-meta"><time datetime="2026-12-18">18 Dec 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
+<h1>The per-call latency of a stdio MCP echo</h1>
+<div id="facts">
+<span class="eyebrow">In short</span>
+<h2>What is the real per-call latency of a stdio MCP tool server?</h2>
+<p>On this box, with buffered reads, that per-call latency is the table below. I am Osama Malik (also written Usama Malik), an AI Agent Engineer at Onlinx Solutions in Islamabad, Pakistan. The bench is <a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a> 0.1.0, run as <code>python3 -m mcp_latency_bench.cli -n 5000</code>: 200 warmup calls, then 5,000 measured calls. Each call is one newline-delimited JSON-RPC 2.0 echo, timed with <code>time.perf_counter()</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Payload</th><th>p50 (ms)</th><th>p95 (ms)</th><th>p99 (ms)</th><th>Mean (ms)</th><th>Min (ms)</th><th>Max (ms)</th></tr></thead>
+<tbody>
+<tr><td>32 B (32 bytes)</td><td>0.0196</td><td>0.0238</td><td>0.0387</td><td>0.0214</td><td>0.0188</td><td>0.5246</td></tr>
+<tr><td>1 KB (1,024 bytes)</td><td>0.0257</td><td>0.0299</td><td>0.0477</td><td>0.0267</td><td>0.0172</td><td>0.5374</td></tr>
+<tr><td>16 KB (16,384 bytes)</td><td>0.1138</td><td>0.1666</td><td>0.3514</td><td>0.1232</td><td>0.1003</td><td>0.6752</td></tr>
+</tbody></table></div>
+<p>Buffered stdout, 13 Dec 2026 (PKT). One run per payload. Machine: Intel(R) Xeon(R) Processor, 8 logical cores, Linux 6.12.115+, Python 3.13.5. A shared cloud Linux box, with other processes running.</p>
+<p>An early client opened stdout with <code>bufsize=0</code>. <code>readline()</code> then issued one <code>read()</code> syscall per byte on the pipe. The p50 ratios are in the next table: 2.56x at 32 bytes (0.0502 ms), 12.60x at 1 KB (0.3239 ms), and 39.48x at 16 KB, where 0.1138 ms became 4.4924 ms. The fix is the default <code>subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE)</code>. Client-side I/O buffering can dominate what engineers blame on MCP tool latency.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Payload</th><th>Buffered p50</th><th>Buffered p95</th><th>Buffered p99</th><th>Unbuffered p50</th><th>Unbuffered p95</th><th>Unbuffered p99</th><th>p50 slowdown</th></tr></thead>
+<tbody>
+<tr><td>32 B (32 bytes)</td><td>0.0196</td><td>0.0238</td><td>0.0387</td><td>0.0502</td><td>0.0644</td><td>0.1304</td><td>2.56x (~2.6x / ~3x)</td></tr>
+<tr><td>1 KB (1,024 bytes)</td><td>0.0257</td><td>0.0299</td><td>0.0477</td><td>0.3239</td><td>0.5458</td><td>0.7314</td><td>12.60x (~12.6x / ~12x)</td></tr>
+<tr><td>16 KB (16,384 bytes)</td><td>0.1138</td><td>0.1666</td><td>0.3514</td><td>4.4924</td><td>5.2714</td><td>6.6195</td><td>39.48x (~39.5x / ~40x)</td></tr>
+</tbody></table></div>
+<p>Milliseconds. The slowdown column is the unbuffered p50 over the buffered p50. Each rounded pair states that same ratio: about 2.6x and roughly 3x, about 12.6x and about 12x, about 39.5x and about 40x. The unbuffered run published p50, p95 and p99 only. One run each. The server implements <code>initialize</code> (protocolVersion 2024-11-05), <code>tools/list</code> and <code>tools/call</code> for echo on newline-delimited JSON-RPC 2.0. It is not a full MCP implementation or a conformance test.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>How does unbuffered stdout inflate MCP tool latency by up to 40x?</h2>
+<p>The inflation is in the client read. <code>subprocess.Popen</code> with <code>bufsize=0</code> makes <code>readline()</code> issue one <code>read()</code> syscall per byte on the OS pipe. <code>time.perf_counter()</code> includes those calls. The message stayed one newline-delimited JSON-RPC 2.0 request and one response line, and the tool stayed echo.</p>
+<p>At 16 KB the unbuffered p50 is 4.4924 ms against 0.1138 ms buffered (39.48x, about 40x), with p95 5.2714 ms and p99 6.6195 ms. The 32 byte and 1 KB p50 ratios are 2.56x (0.0502 ms) and 12.60x (0.3239 ms). The other tails are in the table above: unbuffered p95 and p99 of 0.0644 ms and 0.1304 ms at 32 bytes, and 0.5458 ms and 0.7314 ms at 1 KB.</p>
+<p>The fix opens the child with <code>subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE)</code>, so <code>readline()</code> fills a buffer. A 4.4924 ms p50 was hiding a 0.1138 ms server. If latency climbs with the tool result, check <code>bufsize</code> before rewriting the server.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>How was mcp-tool-latency-bench built and measured?</h2>
+<p><a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a> is MIT licensed, dependency-free, version 0.1.0, and it requires Python &gt;= 3.9. The CLI entry point is <code>mcp-latency-bench</code>. This run used Python 3.13.5 and <code>python3 -m mcp_latency_bench.cli -n 5000</code>. Payloads are 32, 1024 and 16384 bytes, or <code>--payloads 32,1024,16384</code>. I list the project on the <a href="/open-source.html">open source</a> page.</p>
+<p>The built-in server speaks newline-delimited JSON-RPC 2.0 on stdio and implements <code>initialize</code> with protocolVersion 2024-11-05, <code>tools/list</code>, and <code>tools/call</code> for echo. The timed call asserts the response id and the echoed text, so the sample is <code>tools/call</code>.</p>
+<p>One measured call writes a JSON line, flushes stdin, reads one stdout line with <code>readline()</code>, parses JSON, and checks the id and the echo. <code>time.perf_counter()</code> starts before the write and stops after the check. Warmup is 200 calls per payload. The summary is the next 5,000. Nearest rank is <code>k = max(1, math.ceil(q / 100 * len(sorted_vals)))</code>: the percentile is an observed sample.</p>
+<p>Four pytest tests pass: nearest-rank percentile, summarize ordering, a built-in server run, and markdown table formatting. They do not re-run the 13 Dec 2026 sample. <code>--server "node my_server.js"</code> times another process when it answers <code>tools/call</code> echo, and that tool's own work stays inside the number. Re-run on the machine that will host the agent before you quote the table as yours.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>What do the 32 B, 1 KB, and 16 KB numbers mean for production AI agents?</h2>
+<p>Buffered p50 moves from 0.0196 ms at 32 bytes to 0.0257 ms at 1 KB and 0.1138 ms at 16 KB. The means, 0.0214 ms, 0.0267 ms and 0.1232 ms, sit near those medians. The minima are 0.0188 ms, 0.0172 ms and 0.1003 ms. The maxima, 0.5246 ms, 0.5374 ms and 0.6752 ms, sit above the p99 values of 0.0387 ms, 0.0477 ms and 0.3514 ms. Each size was one run on a shared box, so I leave that tail unexplained.</p>
+<p>A database query or an external API is outside these rows. Unbuffered 16 KB is p50 4.4924 ms, p95 5.2714 ms, p99 6.6195 ms, about 40x on a large tool result. The repair was buffered <code>Popen</code>. <a href="/projects/bleedstop-mcp-security-gateway/">BleedStop</a> is the security gateway in front of <code>tools/call</code>, and the <a href="/blog/prompt-injection-defence.html">prompt injection defence</a> note covers what a tool result is allowed to say. A server for your own API is <a href="/hire/mcp-server-developer/">MCP server developer</a> work. The <a href="/hire/">hire page</a> is where the scope goes. If your p50 sits near the unbuffered column, inspect <code>readline()</code> before you change the server.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>What does this benchmark not measure?</h2>
+<p>Network transport is outside the clock. There is no HTTP and no server-sent events. The child is local, and the bytes cross an OS pipe. LLM inference is outside the clock. <code>time.perf_counter()</code> wraps one echo <code>tools/call</code>, so the model that chose the tool is not in the sample. Real database work and external API work are outside it too. The tool is echo. Point <code>--server</code> at a real tool and that work mixes into the same timer. Full MCP spec conformance is outside it. <code>initialize</code>, <code>tools/list</code> and <code>tools/call</code> on newline-delimited JSON-RPC 2.0 are the bench protocol, not a conformance suite.</p>
+<p>One run per configuration, on 13 Dec 2026 (PKT), on that shared Intel Xeon box. A quiet second run can move the tail, so quote the buffered p50 with that limit attached.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>How can you benchmark your own MCP stdio server?</h2>
+<p>From a checkout of <a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a> (MIT, dependency-free, Python &gt;= 3.9, version 0.1.0), the run that matches this page is:</p>
+<pre><code>python3 -m mcp_latency_bench.cli -n 5000</code></pre>
+<p>Name the payloads, or point the same client at your process. The console script is <code>mcp-latency-bench</code>.</p>
+<pre><code>python3 -m mcp_latency_bench.cli -n 5000 --payloads 32,1024,16384
+python3 -m mcp_latency_bench.cli -n 5000 --server "node my_server.js"</code></pre>
+<p>The process must answer <code>tools/call</code> for echo on newline-delimited JSON-RPC 2.0, or the assert fails and there is no table. Open the pipe with <code>subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE)</code> and do not pass <code>bufsize=0</code>. Nearest rank is <code>k = max(1, math.ceil(q / 100 * len(sorted_vals)))</code>. Re-run on the agent host, and run the four pytest tests before you trust a fork.</p>
+<div class="cta">
+<a class="btn primary" href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench repo</a>
+<a class="btn" href="/open-source.html">Open source</a>
+<a class="btn" href="/projects/bleedstop-mcp-security-gateway/">BleedStop MCP gateway</a>
+<a class="btn" href="/hire/mcp-server-developer/">MCP server developer</a>
+<a class="btn" href="/hire/">Hire me</a>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<h2>Frequently asked questions</h2>
+<h3>What is the buffered p50 latency of this stdio MCP echo?</h3>
+<p>Buffered stdout on 13 Dec 2026 (PKT): 5,000 measured calls after 200 warmup calls gave p50 0.0196 ms at 32 bytes, 0.0257 ms at 1,024 bytes and 0.1138 ms at 16,384 bytes. p99 was 0.0387 ms, 0.0477 ms and 0.3514 ms. One run, shared Intel Xeon, 8 logical cores, Linux 6.12.115+, Python 3.13.5.</p>
+<h3>How does unbuffered stdout inflate the latency?</h3>
+<p>bufsize=0 made readline() issue one read() syscall per byte. p50 moved from 0.0196 ms to 0.0502 ms at 32 bytes (2.56x), from 0.0257 ms to 0.3239 ms at 1,024 bytes (12.60x), and from 0.1138 ms to 4.4924 ms at 16,384 bytes (39.48x). Default buffered subprocess.Popen pipes fixed it.</p>
+<h3>What does the built-in server implement?</h3>
+<p>A minimal echo server over newline-delimited JSON-RPC 2.0 on stdio. It implements initialize with protocolVersion 2024-11-05, tools/list, and tools/call for echo. It is not a full Model Context Protocol implementation or a conformance test.</p>
+<h3>What does the benchmark leave out?</h3>
+<p>HTTP and SSE transport, LLM inference time, real database or external API work inside a tool, and full MCP spec conformance. The figures are one run per configuration on a shared cloud Linux box, so they are indicative.</p>
+<h3>How do I benchmark my own stdio server?</h3>
+<p>Run python3 -m mcp_latency_bench.cli -n 5000, or pass --payloads 32,1024,16384. Use --server "node my_server.js" when the process answers tools/call echo. MIT, dependency-free, Python &gt;= 3.9, version 0.1.0, CLI entry point mcp-latency-bench: https://github.com/usmamalik345/mcp-tool-latency-bench.</p>
+<h3>Who ran the benchmark?</h3>
+<p>Osama Malik (also written Usama Malik), an AI Agent Engineer at Onlinx Solutions in Islamabad, Pakistan. Measured 13 Dec 2026 (PKT) with mcp-tool-latency-bench 0.1.0 and written up on 18 Dec 2026.</p>
+<aside class="card author-box">
+<h2>About the author</h2>
+<p>Osama Malik (also written Usama Malik) is an AI Agent Engineer at Onlinx Solutions in Islamabad, Pakistan. This note is first hand from mcp-tool-latency-bench. <a href="/">Home</a> · <a href="/open-source.html">Open source</a> · <a href="/projects/bleedstop-mcp-security-gateway/">BleedStop MCP gateway</a> · <a href="/blog/prompt-injection-defence.html">Prompt injection defence</a> · <a href="/hire/mcp-server-developer/">MCP server developer</a> · <a href="/hire/">Hire</a>.</p>
+</aside>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<div>Osama Malik. AI agent engineer and full stack developer. Remote.</div>
+<div><a href="/blog/">Blog</a> · <a href="/hire/">Hire</a> · <a href="mailto:usmamalik344@gmail.com">usmamalik344@gmail.com</a> · <a href="https://github.com/usmamalik345" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/in/osamamalik346" rel="me noopener">LinkedIn</a> · <a href="https://x.com/Osa_ma346" rel="me noopener">X</a></div>
+</div></footer>
+</body>
+</html>

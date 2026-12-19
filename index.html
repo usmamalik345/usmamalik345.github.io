@@ -762,6 +762,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
     </div>
   </article>
   <article class="item reveal featured" data-cat="agents infra">
+    <a class="thumb" href="/bleedstop.html" tabindex="-1" aria-hidden="true"><img src="/assets/bleedstop-demo-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a>
     <p class="tag">AI agent security · MCP</p>
     <h3>BleedStop</h3>
     <p>A control plane that sits in front of LLM, SMS and payment APIs. Apps ask before they spend, and get back ALLOW, LIMIT, CHALLENGE or DENY from deterministic rules. 5,433 decisions per second, p99 36.2 ms. 97.6% fewer output tokens on a capped request (64 instead of 2,618). 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart. Packaged as a Docker Compose stack, with a Helm chart for Kubernetes. A held out prompt injection test set targets its own attack categories. Recall moved from 9 of 40 to 39 of 40, with precision 39 of 39 and 0 of 40 false positives on benign prompts. The repository has 9 CI checks. On the public deepset prompt injection set the same check scores 2 of 60.</p>
@@ -776,7 +777,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
   </article>
   <article class="item reveal featured" data-cat="agents">
     <p class="tag">Python · FastAPI · LangGraph · pgvector · MCP</p>
-    <h3>FirmOps Agent v2</h3>
+    <h3>FirmOps Agent</h3>
     <p>A multi role practice management AI agent for a synthetic 12 person accounting and tax firm, Northwharf Ledger LLP. It is a synthetic demo with no real client. Four roles use signed bearer tokens and role based access control, backed by Postgres row level security. It offers scoped hybrid RAG document search (dense and sparse, fused with RRF), a read only SQL analytics specialist and consultation booking. Sensitive actions wait in a human approval queue that sends signed HMAC webhooks to n8n. It also has PII redaction, a prompt injection check, a groundedness check, an append only audit trace, OpenTelemetry tracing, and MCP over HTTP and stdio. Built with Python 3.12, FastAPI, LangGraph, SQLAlchemy, PostgreSQL 16 and pgvector, packaged with Docker and tested with pytest and evals.</p>
   </article>
   <article class="item reveal featured" data-cat="infra">

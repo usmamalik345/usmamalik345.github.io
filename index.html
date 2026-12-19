@@ -106,7 +106,16 @@
       "Voice agents",
       "RAG",
       "Python",
-      "FastAPI"
+      "FastAPI",
+      "LangGraph",
+      "PostgreSQL",
+      "pgvector",
+      "Supabase",
+      "OpenTelemetry",
+      "n8n",
+      "MCP",
+      "NestJS",
+      "TypeScript"
     ],
     "sameAs": [
       "https:\/\/github.com\/usmamalik345",
@@ -530,6 +539,14 @@ site-footer, .site-footer {
 .arch-cap { margin-top: 8px; text-align: center; font-size: 12.5px; color: var(--muted); }
 
 section.proof { padding-top: 8px; padding-bottom: 8px; }
+.stack { margin-top: 14px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 6px 18px; }
+.stack-row { display: grid; grid-template-columns: 210px 1fr; gap: 6px 16px; align-items: center; padding: 10px 0; }
+.stack-row + .stack-row { border-top: 1px solid var(--line); }
+.stack-k { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.stack-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.stack-tags li { font-size: 13px; line-height: 1.3; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg, inherit); }
+@media (max-width: 700px) { .stack-row { grid-template-columns: 1fr; } }
+
 .proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .pcard { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .pk { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -620,7 +637,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
     <div class="hero-copy">
       <p class="hero-kicker">AI Agent Engineer · Full Stack Developer · Applied AI</p>
       <h1>Osama Malik · <em>AI Agent</em> &amp; <em>Full Stack</em> Engineer</h1>
-      <p class="hero-lead">I build production AI agents, voice and RAG systems, and full stack web applications in React, Node.js, .NET, Python and AWS.</p>
+      <p class="hero-lead">I build production AI agents, voice and RAG systems, and full stack web applications in React, Angular, Node.js, NestJS, .NET, Python and AWS.</p>
       <p class="hero-cred">AI Agent Engineer at Onlinx Solutions · Islamabad, Pakistan · Open to full time remote roles and contracts</p>
       <p class="hero-aka">Osama Malik, also written Usama Malik</p>
       <div class="cta">
@@ -647,7 +664,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
         <a href="/hire/full-stack-developer/" aria-label="Web and voice client, full stack developer">
           <rect x="40" y="50" width="340" height="68" rx="10" class="arch-node arch-node-fs"/>
           <text x="210" y="78" class="arch-h">Web &amp; Voice Client</text>
-          <text x="210" y="101" class="arch-s">React · Node.js · .NET 8</text>
+          <text x="210" y="101" class="arch-s">React · Angular · Node.js · NestJS · .NET 8</text>
         </a>
         <a href="/projects/agent-receptionist/" aria-label="AI agent and voice, AI receptionist project">
           <rect x="40" y="156" width="340" height="68" rx="10" class="arch-node"/>
@@ -659,10 +676,10 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
           <text x="210" y="290" class="arch-h">BleedStop MCP Guard</text>
           <text x="210" y="313" class="arch-s arch-mono">ALLOW · LIMIT · CHALLENGE · DENY</text>
         </a>
-        <a href="/projects/strands-agentresult-json-bytes/" aria-label="Cloud and evals, Strands write up">
+        <a href="/projects/strands-agentresult-json-bytes/" aria-label="Cloud, data and evals, Strands write up">
           <rect x="40" y="368" width="340" height="68" rx="10" class="arch-node arch-node-fs"/>
           <text x="210" y="396" class="arch-h">Cloud &amp; Evals</text>
-          <text x="210" y="419" class="arch-s">AWS · Docker · MySQL · Release Gate</text>
+          <text x="210" y="419" class="arch-s">AWS · Docker · PostgreSQL · MySQL</text>
         </a>
         <circle r="5" class="arch-dot" cx="392" cy="84"/>
       </svg>
@@ -696,9 +713,15 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
     <article class="pcard">
       <p class="pk">Full stack engineering</p>
       <p class="pv">React + Node.js + .NET</p>
-      <p class="pd">Production web apps and APIs across React, Node.js, Python and .NET 8, including the jewelry retail operations platform I build and maintain at Onlinx Solutions on MySQL, SignalR, AWS and Docker.</p>
+      <p class="pd">Production web apps and APIs across React, Angular, Node.js, NestJS, Python and .NET 8, with PostgreSQL, Supabase, MySQL and MongoDB, including the jewelry retail operations platform I build and maintain at Onlinx Solutions on AWS and Docker.</p>
       <div class="plinks"><a href="/projects/pos-inventory-platform/">Platform write up</a><a href="/hire/full-stack-developer/">Full stack developer</a></div>
     </article>
+  </div>
+
+  <div class="stack reveal" id="stack" aria-label="Core tech stack">
+  <div class="stack-row"><p class="stack-k">AI Agents &amp; Orchestration</p><ul class="stack-tags"><li>LangGraph</li><li>Pipecat</li><li>LiveKit</li><li>Genkit</li><li>Strands</li><li>RAG</li><li>MCP</li><li>OpenTelemetry</li><li>n8n</li></ul></div>
+  <div class="stack-row"><p class="stack-k">Full Stack &amp; APIs</p><ul class="stack-tags"><li>React</li><li>Angular</li><li>Node.js</li><li>NestJS</li><li>TypeScript</li><li>.NET 8</li><li>Python</li><li>FastAPI</li></ul></div>
+  <div class="stack-row"><p class="stack-k">Data &amp; Cloud</p><ul class="stack-tags"><li>PostgreSQL</li><li>pgvector</li><li>Supabase</li><li>MySQL</li><li>MongoDB</li><li>AWS</li><li>Docker</li></ul></div>
   </div>
 </section>
 
@@ -710,7 +733,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
   <p class="reveal">I am an AI agent engineer at Onlinx Solutions, and I work remotely with teams in the US, UK, Europe, Australia and the Gulf. Open to full time remote roles and contracts.</p>
   <p class="reveal">In short: Osama Malik (also spelled Usama Malik) has 3+ years of experience and has been an AI Agent Engineer at Onlinx Solutions, as an employee, since July 2024, in Islamabad, Pakistan. The multi tenant AI receptionist he built, for voice and chat, passed its 25 Nov 2026 release gate at 270 of 270 cases (<a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to write up</a>). His merged open source pull requests are <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">Pipecat #5760</a>, <a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit #6346</a> and <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">Strands #4313</a>. <a href="https://github.com/livekit/agents/pull/7186" rel="noopener">LiveKit #7186</a> is open, not merged.</p>
   <p class="reveal" id="experience">I am a full stack developer who has built web products since 2022 with Angular, React, Node.js and Python. Since 2024 my focus has been AI agents, including voice and RAG, and the security, cost and infrastructure around them. I run apps on AWS and ship them with Docker and CI/CD. I have been an AI Agent Engineer at Onlinx Solutions since Jul 2024. Before that I was a Full Stack Engineer at IT Pixelz from Mar 2023 to Jun 2024, where I worked on a doctor booking platform with paying customers, and a part-time Angular Developer at Zepto Systems from Jan 2022 to Feb 2023. I hold a BS in Computer Science from Allama Iqbal Open University (2017 to 2021).</p>
-  <p class="reveal" id="skills">My strongest work is where an agent meets the real world: what happens when a tool call hangs, a prompt carries an attack, a bill spikes or a database goes down. I measure those cases, fix what breaks and publish the numbers, including the weak ones. I have 3+ years of experience, including .NET production experience on a jewelry retail operations platform. I am based in Islamabad, Pakistan, in PKT (UTC+5), and work remotely. My core skills are Node.js, Python, RAG, Angular, React, FastAPI, .NET, AWS and Docker.</p>
+  <p class="reveal" id="skills">My strongest work is where an agent meets the real world: what happens when a tool call hangs, a prompt carries an attack, a bill spikes or a database goes down. I measure those cases, fix what breaks and publish the numbers, including the weak ones. I have 3+ years of experience, including .NET production experience on a jewelry retail operations platform. I am based in Islamabad, Pakistan, in PKT (UTC+5), and work remotely. My core skills are React, Angular, Node.js, NestJS, TypeScript, .NET, Python, FastAPI, LangGraph, RAG, MCP, OpenTelemetry, n8n, PostgreSQL, pgvector, Supabase, MySQL, MongoDB, AWS and Docker.</p>
 </section>
 
 <section class="wrap" id="work">
@@ -750,10 +773,15 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
       <a href="https://bleedstop-demo.vercel.app" rel="noopener">Live demo</a>
     </div>
   </article>
+  <article class="item reveal featured" data-cat="agents">
+    <p class="tag">Python · FastAPI · LangGraph · pgvector · MCP</p>
+    <h3>FirmOps Agent v2</h3>
+    <p>A multi role practice management AI agent for a synthetic 12 person accounting and tax firm, Northwharf Ledger LLP. It is a synthetic demo with no real client. Four roles use signed bearer tokens and role based access control, backed by Postgres row level security. It offers scoped hybrid RAG document search (dense and sparse, fused with RRF), a read only SQL analytics specialist and consultation booking. Sensitive actions wait in a human approval queue that sends signed HMAC webhooks to n8n. It also has PII redaction, a prompt injection check, a groundedness check, an append only audit trace, OpenTelemetry tracing, and MCP over HTTP and stdio. Built with Python 3.12, FastAPI, LangGraph, SQLAlchemy, PostgreSQL 16 and pgvector, packaged with Docker and tested with pytest and evals.</p>
+  </article>
   <article class="item reveal featured" data-cat="infra">
-    <p class="tag">Full stack · .NET 8, MySQL and AWS</p>
+    <p class="tag">Full stack · .NET 8, Angular 19, MySQL and AWS</p>
     <h3>Jewelry retail operations platform</h3>
-    <p>A production jewelry retail operations platform I build and maintain at Onlinx Solutions, covering sales, inventory and day to day operations. ASP.NET Core (.NET 8) backend with MySQL, Dapper and SignalR, web frontend, AWS S3 and Textract, shipped in Docker. It has paying customers. I do not publish a customer count, revenue or client names.</p>
+    <p>A production jewelry retail operations platform I build and maintain at Onlinx Solutions, covering sales, inventory and day to day operations. ASP.NET Core (.NET 8) backend with MySQL, Dapper and SignalR, Angular 19 frontend, AWS S3 and Textract, shipped in Docker. It has paying customers. I do not publish a customer count, revenue or client names.</p>
     <div class="links"><a href="/projects/pos-inventory-platform/">Write-up</a><a href="/hire/full-stack-developer/">Full stack developer</a><a href="/hire/ai-agent-development-services/">AI agent development services</a><a href="/hire/multi-agent-system-developer/">Multi agent systems</a><a href="/hire/mcp-server-developer/">MCP server developer</a></div>
   </article>
   <article class="item reveal">

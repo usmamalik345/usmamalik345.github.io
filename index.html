@@ -27,9 +27,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <script type="application/ld+json">
 {
   "@context": "https:\/\/schema.org",
@@ -37,7 +36,7 @@
   "@id": "https:\/\/osamamalik.me\/#profilepage",
   "url": "https:\/\/osamamalik.me\/",
   "name": "Osama Malik (Usama Malik) | AI Agent Engineer, Islamabad",
-  "dateModified": "2026-12-19T16:00:00+05:00",
+  "dateModified": "2026-12-19T17:00:00+05:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https:\/\/osamamalik.me\/#person",
@@ -55,7 +54,7 @@
       "@type": "Organization",
       "name": "Onlinx Solutions"
     },
-    "description": "AI agent engineer and full stack developer with 3+ years of experience. Builds cost and security guards for LLM agents, prompt injection defence, voice agents and RAG, and deploys them with AWS, Docker, Kubernetes and CI\/CD. Also has .NET production experience on a POS backend.",
+    "description": "AI agent engineer and full stack developer with 3+ years of experience. Builds cost and security guards for LLM agents, prompt injection defence, voice agents and RAG, and deploys them with AWS, Docker, Kubernetes and CI\/CD. Also has .NET production experience on a jewelry retail operations platform.",
     "homeLocation": {
       "@type": "Country",
       "name": "Pakistan"
@@ -329,19 +328,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
 .skip { position: absolute; left: 12px; top: -48px; background: var(--teal); color: var(--bg); padding: 8px 12px; z-index: 100; }
 .skip:focus { top: 12px; }
 
-#intro {
-  position: fixed; inset: 0; z-index: 80; background: var(--bg);
-  display: grid; place-items: center;
-  transition: opacity .35s ease, visibility .35s ease;
-}
-#intro.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
-#intro .mark { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-#intro img { width: 56px; height: 56px; border-radius: 12px; }
-#intro p { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
-#intro button {
-  margin-top: 8px; background: none; border: 0; color: var(--muted);
-  font: 12px/1 "IBM Plex Mono", monospace; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
-}
 
 header.site {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
@@ -509,18 +495,96 @@ site-footer, .site-footer {
   .reveal { opacity: 1; transform: none; }
   header.site { transition: none; }
 }
+
+/* Homepage redesign, 19 Dec 2026 */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero .wrap, section.hero { padding-top: 48px; }
+.hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr); align-items: center; }
+.hero-kicker { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 52px); }
+.hero-lead { margin-top: 18px; font-size: 20px; line-height: 1.5; color: var(--text); max-width: 34em; }
+.hero-cred { margin-top: 14px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--muted); }
+.hero-aka { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.hero .cta { margin-top: 24px; gap: 10px; }
+.hero .btn { padding: 11px 18px; border-radius: 8px; }
+.btn-primary { background: var(--teal); color: var(--bg) !important; }
+.btn-primary:hover { background: var(--teal); opacity: .9; }
+
+.arch { margin: 0; }
+.arch-svg { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto; }
+.arch-bg { fill: var(--bg-elev); stroke: var(--line); }
+.arch-grid { fill: var(--line); }
+.arch-kicker { fill: var(--muted); font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .12em; text-anchor: middle; }
+.arch-node { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; transition: stroke .2s ease; }
+.arch-node-fs { stroke: var(--teal); stroke-opacity: .55; }
+.arch-svg a:hover .arch-node, .arch-svg a:focus-visible .arch-node { stroke: var(--teal); stroke-opacity: 1; }
+.arch-svg a:focus-visible { outline: none; }
+.arch-h { fill: var(--text); font: 600 17px "IBM Plex Sans", sans-serif; text-anchor: middle; }
+.arch-s { fill: var(--muted); font: 400 13px "IBM Plex Sans", sans-serif; text-anchor: middle; }
+.arch-mono { font-family: "IBM Plex Mono", monospace; font-size: 12px; fill: var(--teal); }
+.arch-line { fill: none; stroke: var(--teal); stroke-width: 1.6; stroke-opacity: .8; }
+.arch-arrow { fill: none; stroke: var(--teal); stroke-width: 1.6; }
+.arch-rail { fill: none; stroke: var(--teal); stroke-opacity: .25; stroke-width: 1.5; stroke-dasharray: 3 5; }
+.arch-dot { fill: var(--teal); offset-path: path("M392 84V402"); animation: arch-travel 5s linear infinite; filter: drop-shadow(0 0 6px var(--teal)); }
+@keyframes arch-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.arch-cap { margin-top: 8px; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+section.proof { padding-top: 8px; padding-bottom: 8px; }
+.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.pcard { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.pk { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pv { font-size: 24px; font-weight: 600; color: var(--teal); letter-spacing: -.01em; }
+.pd { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.plinks { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+
+.work-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 18px; perspective: 1200px; }
+#work .item {
+  grid-column: span 2; margin: 0; padding: 20px 20px 18px;
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 14px;
+  display: flex; flex-direction: column;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease, opacity .6s ease;
+  transform-style: preserve-3d;
+}
+#work .item.featured { grid-column: span 2; border-top: 3px solid var(--teal); }
+#work .item:last-child { border-bottom: 1px solid var(--line); }
+#work .item h3 { font-size: 19px; }
+#work .item.featured h3 { font-size: 22px; }
+#work .item p { font-size: 14.5px; }
+#work .item .links { margin-top: auto; padding-top: 12px; gap: 8px 14px; }
+#work .item .tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+#work .thumb { display: block; margin: -20px -20px 14px; border-radius: 11px 11px 0 0; overflow: hidden; border-bottom: 1px solid var(--line); }
+#work .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+#work .item.is-hidden { display: none; }
+@media (hover: hover) {
+  #work .item:hover, #work .item:focus-within { background: var(--bg-elev); border-color: var(--teal); box-shadow: var(--shadow); transform: translateY(-6px) rotateX(2deg) rotateY(-2deg); }
+  .pcard:hover { transform: translateY(-4px); border-color: var(--teal); box-shadow: var(--shadow); }
+}
+
+@media (max-width: 1000px) {
+  .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #work .item, #work .item.featured { grid-column: span 1; }
+  #work .item.featured:first-child { grid-column: span 2; }
+}
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  section.hero { padding-top: 32px; }
+}
+@media (max-width: 620px) {
+  .proof-grid { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+  #work .item.featured:first-child { grid-column: span 1; }
+  .hero-lead { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch-dot { animation: none; offset-distance: 0%; }
+  #work .item:hover, #work .item:focus-within, .pcard:hover { transform: none; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div id="intro" role="dialog" aria-label="Loading">
-  <div class="mark">
-    <img src="favicon.svg" alt="">
-    <p>Osama Malik</p>
-    <button type="button" id="skip-intro">Skip</button>
-  </div>
-</div>
 
 <header class="site" id="site-header">
   <div class="navwrap">
@@ -553,39 +617,100 @@ site-footer, .site-footer {
 <main id="main">
 <section class="wrap hero" id="top">
   <div class="hero-grid">
-    <div>
-      <h1 class="reveal">Osama Malik, <em>AI Agent Engineer</em></h1>
-      <p class="lead reveal">Osama Malik (also written Usama Malik), an AI Agent and Applied AI Engineer in Islamabad, Pakistan, builds the parts that keep production AI agents safe, affordable and online: spend limits, prompt injection defence, audit trails, Kubernetes deployments, CI/CD and load tested infrastructure on AWS and Docker. He also builds the full stack product around them, from Angular and React frontends to Node.js backends.</p>
-      <p class="lead reveal">I am an AI agent engineer at Onlinx Solutions, and I work remotely with teams in the US, UK, Europe, Australia and the Gulf. Open to full time remote roles and contracts.</p>
-  <p class="lead reveal">In short: Osama Malik (also spelled Usama Malik) has 3+ years of experience and has been an AI Agent Engineer at Onlinx Solutions, as an employee, since July 2024, in Islamabad, Pakistan. The multi tenant AI receptionist he built, for voice and chat, passed its 25 Nov 2026 release gate at 270 of 270 cases (<a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to write up</a>). His merged open source pull requests are <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">Pipecat #5760</a>, <a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit #6346</a> and <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">Strands #4313</a>. <a href="https://github.com/livekit/agents/pull/7186" rel="noopener">LiveKit #7186</a> is open, not merged.</p>
-      <div class="cta reveal">
-        <a class="btn" href="mailto:usmamalik344@gmail.com">Email me</a>
-        <a href="/bleedstop.html">BleedStop case study</a>
+    <div class="hero-copy">
+      <p class="hero-kicker">AI Agent Engineer · Full Stack Developer · Applied AI</p>
+      <h1>Osama Malik · <em>AI Agent</em> &amp; <em>Full Stack</em> Engineer</h1>
+      <p class="hero-lead">I build production AI agents, voice and RAG systems, and full stack web applications in .NET, Node.js, Python, Angular and AWS.</p>
+      <p class="hero-cred">AI Agent Engineer at Onlinx Solutions · Islamabad, Pakistan · Open to full time remote roles and contracts</p>
+      <p class="hero-aka">Osama Malik, also written Usama Malik</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:usmamalik344@gmail.com">Contact me</a>
+        <a class="btn" href="#work">View work</a>
+        <a class="btn" href="/hire/">Hire an AI agent engineer</a>
+        <a class="btn" href="/hire/full-stack-developer/">Hire a full stack developer</a>
       </div>
     </div>
-    <aside class="decision reveal" aria-label="BleedStop agent decision panel">
-      <p class="dh">Agent decision · BleedStop</p>
-      <ul class="verdicts">
-        <li>ALLOW</li>
-        <li>LIMIT</li>
-        <li>CHALLENGE</li>
-        <li>DENY</li>
-      </ul>
-      <p class="blurb">A control plane in front of LLM, SMS and payment APIs. Apps ask before they spend, and get a deterministic rule back.</p>
-      <dl>
-        <div><dt>5,433/s</dt><dd>decisions per second, p99 36.2 ms, 0 failed of 60,000</dd></div>
-        <div><dt>97.6%</dt><dd>fewer output tokens on a capped request (64 instead of 2,618)</dd></div>
-        <div><dt>0 of 287,403</dt><dd>requests failed during a 6 pod Kubernetes rolling restart</dd></div>
-      </dl>
-    </aside>
+    <figure class="arch">
+      <svg class="arch-svg" viewBox="0 0 420 470" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="arch-title">
+        <title id="arch-title">Illustration of my AI agent and full stack architecture</title>
+        <defs>
+          <pattern id="arch-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" class="arch-grid"/></pattern>
+          <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" class="arch-arrow"/></marker>
+        </defs>
+        <rect x="1" y="1" width="418" height="468" rx="14" class="arch-bg"/>
+        <rect x="1" y="1" width="418" height="468" rx="14" fill="url(#arch-dots)"/>
+        <text x="210" y="34" class="arch-kicker">AI AGENT AND FULL STACK ARCHITECTURE</text>
+        <path d="M210 118V146" class="arch-line" marker-end="url(#arch-arrow)"/>
+        <path d="M210 224V252" class="arch-line" marker-end="url(#arch-arrow)"/>
+        <path d="M210 330V358" class="arch-line" marker-end="url(#arch-arrow)"/>
+        <path id="arch-rail" d="M392 84V402" class="arch-rail"/>
+        <a href="/hire/full-stack-developer/" aria-label="Web and voice client, full stack developer">
+          <rect x="40" y="50" width="340" height="68" rx="10" class="arch-node arch-node-fs"/>
+          <text x="210" y="78" class="arch-h">Web &amp; Voice Client</text>
+          <text x="210" y="101" class="arch-s">Angular 19 · .NET 8 · Node.js</text>
+        </a>
+        <a href="/projects/agent-receptionist/" aria-label="AI agent and voice, AI receptionist project">
+          <rect x="40" y="156" width="340" height="68" rx="10" class="arch-node"/>
+          <text x="210" y="184" class="arch-h">AI Agent &amp; Voice</text>
+          <text x="210" y="207" class="arch-s">Pipecat · LiveKit · RAG</text>
+        </a>
+        <a href="/projects/bleedstop-mcp-security-gateway/" aria-label="BleedStop MCP guard">
+          <rect x="40" y="262" width="340" height="68" rx="10" class="arch-node"/>
+          <text x="210" y="290" class="arch-h">BleedStop MCP Guard</text>
+          <text x="210" y="313" class="arch-s arch-mono">ALLOW · LIMIT · CHALLENGE · DENY</text>
+        </a>
+        <a href="/projects/strands-agentresult-json-bytes/" aria-label="Cloud and evals, Strands write up">
+          <rect x="40" y="368" width="340" height="68" rx="10" class="arch-node arch-node-fs"/>
+          <text x="210" y="396" class="arch-h">Cloud &amp; Evals</text>
+          <text x="210" y="419" class="arch-s">AWS · Docker · MySQL · Release Gate</text>
+        </a>
+        <circle r="5" class="arch-dot" cx="392" cy="84"/>
+      </svg>
+      <figcaption class="arch-cap">Illustration of my AI agent and full stack architecture. <a href="/hire/voice-ai-developer/">Voice AI developer</a> · <a href="/hire/full-stack-developer/">Full stack developer</a></figcaption>
+    </figure>
+
   </div>
 </section>
+
+<section class="wrap proof" id="proof" aria-labelledby="proof-h">
+  <h2 id="proof-h" class="vh">Proof from real work</h2>
+  <div class="proof-grid">
+    <article class="pcard">
+      <p class="pk">Merged open source PRs</p>
+      <p class="pv">3 merged</p>
+      <p class="pd"><a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">Pipecat #5760</a>, <a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit #6346</a> and <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">Strands #4313</a> are merged. <a href="https://github.com/livekit/agents/pull/7186" rel="noopener">LiveKit #7186</a> is open.</p>
+      <div class="plinks"><a href="/open-source.html">Open source work</a><a href="https://dev.to/osamamalik/pipecat-function-call-timeout-not-firing-how-one-isfinalfalse-update-disarmed-it-ij6" rel="noopener">Pipecat on dev.to</a></div>
+    </article>
+    <article class="pcard">
+      <p class="pk">AI Receptionist evals</p>
+      <p class="pv">270 of 270</p>
+      <p class="pd">Voice and chat receptionist for many businesses at once, 22 sample tenants. The 25 Nov 2026 platform release gate passed 270 of 270 cases, with 0 safety failures.</p>
+      <div class="plinks"><a href="/projects/agent-receptionist/">Receptionist case study</a><a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to</a></div>
+    </article>
+    <article class="pcard">
+      <p class="pk">BleedStop MCP guard</p>
+      <p class="pv">5,433/s</p>
+      <p class="pd">Decisions per second, p99 36.2 ms. A cost and security guard in front of LLM, SMS and payment APIs, with prompt injection checks: recall 39 of 40 on its held out test set.</p>
+      <div class="plinks"><a href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a><a href="/bleedstop.html">BleedStop case study</a></div>
+    </article>
+    <article class="pcard">
+      <p class="pk">Production full stack platform</p>
+      <p class="pv">.NET 8 + Angular 19</p>
+      <p class="pd">Jewelry retail operations platform I build and maintain at Onlinx Solutions for daily retail operations. MySQL, SignalR, AWS S3 and Textract, Docker.</p>
+      <div class="plinks"><a href="/projects/pos-inventory-platform/">Platform write up</a><a href="/hire/full-stack-developer/">Full stack developer</a></div>
+    </article>
+  </div>
+</section>
+
 
 <section class="wrap about" id="about">
   <p class="label reveal">About</p>
   <h2 class="reveal">Agents that survive production, and the full stack around them</h2>
+  <p class="reveal">Osama Malik (also written Usama Malik), an AI Agent and Applied AI Engineer in Islamabad, Pakistan, builds the parts that keep production AI agents safe, affordable and online: spend limits, prompt injection defence, audit trails, Kubernetes deployments, CI/CD and load tested infrastructure on AWS and Docker. He also builds the full stack product around them, from Angular and React frontends to Node.js backends.</p>
+  <p class="reveal">I am an AI agent engineer at Onlinx Solutions, and I work remotely with teams in the US, UK, Europe, Australia and the Gulf. Open to full time remote roles and contracts.</p>
+  <p class="reveal">In short: Osama Malik (also spelled Usama Malik) has 3+ years of experience and has been an AI Agent Engineer at Onlinx Solutions, as an employee, since July 2024, in Islamabad, Pakistan. The multi tenant AI receptionist he built, for voice and chat, passed its 25 Nov 2026 release gate at 270 of 270 cases (<a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to write up</a>). His merged open source pull requests are <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">Pipecat #5760</a>, <a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit #6346</a> and <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">Strands #4313</a>. <a href="https://github.com/livekit/agents/pull/7186" rel="noopener">LiveKit #7186</a> is open, not merged.</p>
   <p class="reveal" id="experience">I am a full stack developer who has built web products since 2022 with Angular, React, Node.js and Python. Since 2024 my focus has been AI agents, including voice and RAG, and the security, cost and infrastructure around them. I run apps on AWS and ship them with Docker and CI/CD. I have been an AI Agent Engineer at Onlinx Solutions since Jul 2024. Before that I was a Full Stack Engineer at IT Pixelz from Mar 2023 to Jun 2024, where I worked on a doctor booking platform with paying customers, and a part-time Angular Developer at Zepto Systems from Jan 2022 to Feb 2023. I hold a BS in Computer Science from Allama Iqbal Open University (2017 to 2021).</p>
-  <p class="reveal" id="skills">My strongest work is where an agent meets the real world: what happens when a tool call hangs, a prompt carries an attack, a bill spikes or a database goes down. I measure those cases, fix what breaks and publish the numbers, including the weak ones. I have 3+ years of experience, including .NET production experience on a POS backend. I am based in Islamabad, Pakistan, in PKT (UTC+5), and work remotely. My core skills are Node.js, Python, RAG, Angular, React, FastAPI, .NET, AWS and Docker.</p>
+  <p class="reveal" id="skills">My strongest work is where an agent meets the real world: what happens when a tool call hangs, a prompt carries an attack, a bill spikes or a database goes down. I measure those cases, fix what breaks and publish the numbers, including the weak ones. I have 3+ years of experience, including .NET production experience on a jewelry retail operations platform. I am based in Islamabad, Pakistan, in PKT (UTC+5), and work remotely. My core skills are Node.js, Python, RAG, Angular, React, FastAPI, .NET, AWS and Docker.</p>
 </section>
 
 <section class="wrap" id="work">
@@ -598,7 +723,22 @@ site-footer, .site-footer {
     <button type="button" role="tab" aria-pressed="false" data-filter="opensource">Open source</button>
   </div>
 
-  <article class="item reveal" data-cat="agents infra">
+  <div class="work-grid">
+  <article class="item reveal featured" data-cat="agents">
+    <a class="thumb" href="/projects/agent-receptionist/" tabindex="-1" aria-hidden="true"><img src="/assets/agent-receptionist-demo-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a>
+    <p class="tag">AI agent · Voice and chat</p>
+    <h3>Agent Receptionist</h3>
+    <p>An LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. This earlier version's source is private, available on request. The platform version is a public repository with 22 sample tenants, where each business is one JSON config. It has a containerized Docker build that runs in CI, and a latency eval harness (<code>npm run latency:eval</code>) with regression tests. A mock run passed 297 of 297 cases, at p50 0.18 ms and p95 0.54 ms for the agent pipeline on CPU only with a mock LLM. Those timings are pipeline measurements under a mock model. The platform release gate on 25 Nov 2026 passed 270 of 270 cases. Read the <a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to article on the 270 of 270 evals</a>.</p>
+    <div class="links">
+      <a href="/portfolio-agent/case-study.html">Case study</a>
+      <a href="/projects/agent-receptionist/">Platform case study</a>
+      <a href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">Source</a>
+      <a href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">Live demo: hotel</a>
+      <a href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">Live demo: dental</a>
+    </div>
+  </article>
+  <article class="item reveal featured" data-cat="agents infra">
+    <p class="tag">AI agent security · MCP</p>
     <h3>BleedStop</h3>
     <p>A control plane that sits in front of LLM, SMS and payment APIs. Apps ask before they spend, and get back ALLOW, LIMIT, CHALLENGE or DENY from deterministic rules. 5,433 decisions per second, p99 36.2 ms. 97.6% fewer output tokens on a capped request (64 instead of 2,618). 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart. Packaged as a Docker Compose stack, with a Helm chart for Kubernetes. A held out prompt injection test set targets its own attack categories. Recall moved from 9 of 40 to 39 of 40, with precision 39 of 39 and 0 of 40 false positives on benign prompts. The repository has 9 CI checks. On the public deepset prompt injection set the same check scores 2 of 60.</p>
     <div class="links">
@@ -610,20 +750,10 @@ site-footer, .site-footer {
       <a href="https://bleedstop-demo.vercel.app" rel="noopener">Live demo</a>
     </div>
   </article>
-  <article class="item reveal" data-cat="agents">
-    <h3>Agent Receptionist</h3>
-    <p>An LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. This earlier version's source is private, available on request. The platform version is a public repository with 22 sample tenants, where each business is one JSON config. It has a containerized Docker build that runs in CI, and a latency eval harness (<code>npm run latency:eval</code>) with regression tests. A mock run passed 297 of 297 cases, at p50 0.18 ms and p95 0.54 ms for the agent pipeline on CPU only with a mock LLM. Those timings are pipeline measurements under a mock model. The platform release gate on 25 Nov 2026 passed 270 of 270 cases. Read the <a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to article on the 270 of 270 evals</a>.</p>
-    <div class="links">
-      <a href="/portfolio-agent/case-study.html">Case study</a>
-      <a href="/projects/agent-receptionist/">Platform case study</a>
-      <a href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">Source</a>
-      <a href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">Live demo: hotel</a>
-      <a href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">Live demo: dental</a>
-    </div>
-  </article>
-  <article class="item reveal" data-cat="infra">
-    <h3>POS and inventory platform</h3>
-    <p>A production point of sale and inventory platform I build and maintain at Onlinx Solutions. ASP.NET Core (.NET 8) backend with MySQL, Dapper and SignalR, Angular 19 frontend, AWS S3 and Textract, shipped in Docker. It has paying customers. I do not publish a customer count, revenue or client names.</p>
+  <article class="item reveal featured" data-cat="infra">
+    <p class="tag">Full stack · .NET 8 and Angular 19</p>
+    <h3>Jewelry retail operations platform</h3>
+    <p>A production jewelry retail operations platform I build and maintain at Onlinx Solutions, covering sales, inventory and day to day operations. ASP.NET Core (.NET 8) backend with MySQL, Dapper and SignalR, Angular 19 frontend, AWS S3 and Textract, shipped in Docker. It has paying customers. I do not publish a customer count, revenue or client names.</p>
     <div class="links"><a href="/projects/pos-inventory-platform/">Write-up</a><a href="/hire/full-stack-developer/">Full stack developer</a><a href="/hire/ai-agent-development-services/">AI agent development services</a><a href="/hire/multi-agent-system-developer/">Multi agent systems</a><a href="/hire/mcp-server-developer/">MCP server developer</a></div>
   </article>
   <article class="item reveal">
@@ -676,6 +806,7 @@ site-footer, .site-footer {
     <p>Still open. Details are on the <a href="/open-source.html">open source page</a>, and the <a href="https://dev.to/osamamalik/livekit-endcalltool-not-hanging-up-how-one-unbounded-await-skipped-session-shutdown-52d5" rel="noopener">LiveKit EndCallTool write up on dev.to</a> explains the fix.</p>
     <div class="links"><a href="/open-source.html">What was broken, what changed</a></div>
   </article>
+  </div>
   <p class="note reveal">Hire by region: <a href="/blog/hire-ai-agent-developer-pakistan.html">Pakistan</a> · <a href="/hire/ai-agent-engineer-usa/">United States</a> · <a href="/hire/ai-agent-engineer-uk/">United Kingdom</a> · <a href="/hire/ai-agent-engineer-europe/">Europe</a> · <a href="/hire/#timezone">Gulf and Australia</a> · <a href="/open-source.html">Open source</a></p>
 </section>
 
@@ -715,24 +846,11 @@ site-footer, .site-footer {
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var header = document.getElementById('site-header');
-  var intro = document.getElementById('intro');
   var toast = document.getElementById('toast');
   var drawer = document.getElementById('drawer');
   var backdrop = document.getElementById('backdrop');
   var menuBtn = document.getElementById('menu-btn');
   var themeBtn = document.getElementById('theme-btn');
-
-  function closeIntro(){
-    if (!intro || intro.classList.contains('is-done')) return;
-    intro.classList.add('is-done');
-    intro.setAttribute('aria-hidden', 'true');
-  }
-  if (reduce) closeIntro();
-  else setTimeout(closeIntro, 800);
-  var skip = document.getElementById('skip-intro');
-  if (skip) skip.addEventListener('click', closeIntro);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') closeIntro(); }, { once: true });
-  intro && intro.addEventListener('click', closeIntro);
 
   function theme(){ return document.documentElement.getAttribute('data-theme') || 'dark'; }
   function setTheme(next){

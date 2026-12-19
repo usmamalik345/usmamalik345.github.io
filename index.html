@@ -776,6 +776,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
     </div>
   </article>
   <article class="item reveal featured" data-cat="agents">
+    <div class="thumb"><img src="/assets/firmops-agent-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="FirmOps Agent multi role practice management interface"></div>
     <p class="tag">Python · FastAPI · LangGraph · pgvector · MCP</p>
     <h3>FirmOps Agent</h3>
     <p>A multi role practice management AI agent for a synthetic 12 person accounting and tax firm, Northwharf Ledger LLP. It is a synthetic demo with no real client. Four roles use signed bearer tokens and role based access control, backed by Postgres row level security. It offers scoped hybrid RAG document search (dense and sparse, fused with RRF), a read only SQL analytics specialist and consultation booking. Sensitive actions wait in a human approval queue that sends signed HMAC webhooks to n8n. It also has PII redaction, a prompt injection check, a groundedness check, an append only audit trace, OpenTelemetry tracing, and MCP over HTTP and stdio. Built with Python 3.12, FastAPI, LangGraph, SQLAlchemy, PostgreSQL 16 and pgvector, packaged with Docker and tested with pytest and evals.</p>

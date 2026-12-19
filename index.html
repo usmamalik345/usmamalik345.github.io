@@ -37,14 +37,15 @@
   "@id": "https:\/\/osamamalik.me\/#profilepage",
   "url": "https:\/\/osamamalik.me\/",
   "name": "Osama Malik (Usama Malik) | AI Agent Engineer, Islamabad",
-  "dateModified": "2026-12-16T13:30:00+05:00",
+  "dateModified": "2026-12-19T16:00:00+05:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https:\/\/osamamalik.me\/#person",
     "name": "Osama Malik",
     "alternateName": [
       "Usama Malik",
-      "Osama (Usama) Malik"
+      "Osama (Usama) Malik",
+      "usmamalik345"
     ],
     "url": "https:\/\/osamamalik.me\/",
     "image": "https:\/\/osamamalik.me\/assets\/osama-malik-ai-agent-engineer.png",
@@ -554,8 +555,9 @@ site-footer, .site-footer {
   <div class="hero-grid">
     <div>
       <h1 class="reveal">Osama Malik, <em>AI Agent Engineer</em></h1>
-      <p class="lead reveal">Osama Malik (also written Usama Malik), an AI Agent Engineer in Islamabad, Pakistan, builds the parts that keep production AI agents safe, affordable and online: spend limits, prompt injection defence, audit trails, Kubernetes deployments, CI/CD and load tested infrastructure on AWS and Docker. He also builds the full stack product around them, from Angular and React frontends to Node.js backends.</p>
+      <p class="lead reveal">Osama Malik (also written Usama Malik), an AI Agent and Applied AI Engineer in Islamabad, Pakistan, builds the parts that keep production AI agents safe, affordable and online: spend limits, prompt injection defence, audit trails, Kubernetes deployments, CI/CD and load tested infrastructure on AWS and Docker. He also builds the full stack product around them, from Angular and React frontends to Node.js backends.</p>
       <p class="lead reveal">I am an AI agent engineer at Onlinx Solutions, and I work remotely with teams in the US, UK, Europe, Australia and the Gulf. Open to full time remote roles and contracts.</p>
+  <p class="lead reveal">In short: Osama Malik (also spelled Usama Malik) has 3+ years of experience and has been an AI Agent Engineer at Onlinx Solutions, as an employee, since July 2024, in Islamabad, Pakistan. The multi tenant AI receptionist he built, for voice and chat, passed its 25 Nov 2026 release gate at 270 of 270 cases (<a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to write up</a>). His merged open source pull requests are <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">Pipecat #5760</a>, <a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit #6346</a> and <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">Strands #4313</a>. <a href="https://github.com/livekit/agents/pull/7186" rel="noopener">LiveKit #7186</a> is open, not merged.</p>
       <div class="cta reveal">
         <a class="btn" href="mailto:usmamalik344@gmail.com">Email me</a>
         <a href="/bleedstop.html">BleedStop case study</a>
@@ -610,7 +612,7 @@ site-footer, .site-footer {
   </article>
   <article class="item reveal" data-cat="agents">
     <h3>Agent Receptionist</h3>
-    <p>An LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. This earlier version's source is private, available on request. The platform version is a public repository with 22 sample tenants, where each business is one JSON config. It has a containerized Docker build that runs in CI, and a latency eval harness (<code>npm run latency:eval</code>) with regression tests. A mock run passed 297 of 297 cases, at p50 0.18 ms and p95 0.54 ms for the agent pipeline on CPU only with a mock LLM. Those timings are pipeline measurements under a mock model.</p>
+    <p>An LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. This earlier version's source is private, available on request. The platform version is a public repository with 22 sample tenants, where each business is one JSON config. It has a containerized Docker build that runs in CI, and a latency eval harness (<code>npm run latency:eval</code>) with regression tests. A mock run passed 297 of 297 cases, at p50 0.18 ms and p95 0.54 ms for the agent pipeline on CPU only with a mock LLM. Those timings are pipeline measurements under a mock model. The platform release gate on 25 Nov 2026 passed 270 of 270 cases. Read the <a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to article on the 270 of 270 evals</a>.</p>
     <div class="links">
       <a href="/portfolio-agent/case-study.html">Case study</a>
       <a href="/projects/agent-receptionist/">Platform case study</a>
@@ -652,17 +654,17 @@ site-footer, .site-footer {
   <article class="item reveal" data-cat="opensource">
     <h3>Pipecat #5760</h3>
     <p>Function call timeouts are no longer cancelled by intermediate results. Added tests. Merged.</p>
-    <div class="links"><a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">View pull request</a><a href="/projects/pipecat-5760-function-call-timeout/">Write-up</a><a href="/blog/pipecat-5760-function-call-timeout.html">The blog</a></div>
+    <div class="links"><a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">View pull request</a><a href="/projects/pipecat-5760-function-call-timeout/">Write-up</a><a href="/blog/pipecat-5760-function-call-timeout.html">The blog</a><a href="https://dev.to/osamamalik/pipecat-function-call-timeout-not-firing-how-one-isfinalfalse-update-disarmed-it-ij6" rel="noopener">dev.to</a></div>
   </article>
   <article class="item reveal" data-cat="opensource">
     <h3>Genkit #6346</h3>
     <p>OpenAI embeddings returned as base64 no longer fail validation. Merged.</p>
-    <div class="links"><a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">View pull request</a><a href="/projects/genkit-openai-base64-embeddings/">Write-up</a></div>
+    <div class="links"><a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">View pull request</a><a href="/projects/genkit-openai-base64-embeddings/">Write-up</a><a href="https://dev.to/osamamalik/genkit-openai-embeddings-failing-with-encodingformat-base64-why-the-fix-was-to-send-less-2k7m" rel="noopener">dev.to</a></div>
   </article>
   <article class="item reveal" data-cat="opensource">
     <h3>Strands harness SDK #4313</h3>
     <p>AgentResult.to_dict now serializes to JSON when Bedrock returns raw bytes. Merged.</p>
-    <div class="links"><a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">View pull request</a><a href="/projects/strands-agentresult-json-bytes/">Write-up</a></div>
+    <div class="links"><a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">View pull request</a><a href="/projects/strands-agentresult-json-bytes/">Write-up</a><a href="https://dev.to/osamamalik/why-jsondumps-crashed-on-my-strands-agent-result-and-the-small-fix-that-got-merged-2417" rel="noopener">dev.to</a></div>
   </article>
   <article class="item reveal" data-cat="agents opensource">
     <h3>agent-evals-starter</h3>
@@ -671,7 +673,7 @@ site-footer, .site-footer {
   </article>
   <article class="item reveal" data-cat="opensource">
     <h3>LiveKit #7186</h3>
-    <p>Still open. Details are on the <a href="/open-source.html">open source page</a>.</p>
+    <p>Still open. Details are on the <a href="/open-source.html">open source page</a>, and the <a href="https://dev.to/osamamalik/livekit-endcalltool-not-hanging-up-how-one-unbounded-await-skipped-session-shutdown-52d5" rel="noopener">LiveKit EndCallTool write up on dev.to</a> explains the fix.</p>
     <div class="links"><a href="/open-source.html">What was broken, what changed</a></div>
   </article>
   <p class="note reveal">Hire by region: <a href="/blog/hire-ai-agent-developer-pakistan.html">Pakistan</a> · <a href="/hire/ai-agent-engineer-usa/">United States</a> · <a href="/hire/ai-agent-engineer-uk/">United Kingdom</a> · <a href="/hire/ai-agent-engineer-europe/">Europe</a> · <a href="/hire/#timezone">Gulf and Australia</a> · <a href="/open-source.html">Open source</a></p>

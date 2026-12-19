@@ -38,13 +38,15 @@
       "url": "https://osamamalik.me/projects/strands-agentresult-json-bytes/",
       "mainEntityOfPage": "https://osamamalik.me/projects/strands-agentresult-json-bytes/",
       "datePublished": "2026-11-24T12:00:00+05:00",
-      "dateModified": "2026-12-16T13:30:00+05:00",
+      "dateModified": "2026-12-19T16:00:00+05:00",
       "author": {
         "@type": "Person",
         "@id": "https://osamamalik.me/#person",
         "name": "Osama Malik",
+        "alternateName": "Usama Malik",
         "url": "https://osamamalik.me/",
-        "jobTitle": "AI Agent Engineer"
+        "jobTitle": "AI Agent Engineer",
+        "sameAs": ["https://github.com/usmamalik345", "https://www.linkedin.com/in/osamamalik346", "https://dev.to/osamamalik"]
       },
       "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png",
       "about": {
@@ -104,7 +106,7 @@
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/open-source.html">Open source</a> / Strands #4313</div>
 <span class="status merged">Merged</span>
-<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, wrote Strands Agents pull request 4313, merged on 14 Sep 2026, so <code>AgentResult.to_dict()</code> can be passed to <code>json.dumps</code> when a Bedrock message contains raw bytes.</p>
+<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, wrote Strands Agents pull request 4313, merged on 14 Sep 2026, so <code>AgentResult.to_dict()</code> can be passed to <code>json.dumps</code> when a Bedrock message contains raw bytes. The longer story is on dev.to: <a href="https://dev.to/osamamalik/why-jsondumps-crashed-on-my-strands-agent-result-and-the-small-fix-that-got-merged-2417" rel="noopener">Why json.dumps crashed on my Strands agent result</a>.</p>
 <p class="post-meta"><time datetime="2026-11-24">24 Nov 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>Making Strands AgentResult.to_dict JSON safe with bytes</h1>
 <p class="muted">The pull request is <a href="https://github.com/strands-agents/harness-sdk/pull/4313" rel="noopener">strands-agents/harness-sdk #4313</a>, titled <code>fix(agent): make AgentResult.to_dict JSON-serializable with bytes</code>. It fixes issue <a href="https://github.com/strands-agents/harness-sdk/issues/4167" rel="noopener">#4167</a>.</p>

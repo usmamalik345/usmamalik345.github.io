@@ -82,8 +82,9 @@
 <section class="hero">
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Case study</div>
-<span class="eyebrow">Case study</span>
+<span class="eyebrow">Public NDA-safe reference demo</span>
 <h1>BleedStop, an LLM cost and security guard for AI agents</h1>
+<p class="muted">BleedStop is a public reference implementation of cost and security guardrails used in private client agent work. It is not the NDA client codebase. Load tests and eval scores below are local or synthetic.</p>
 <p class="post-meta">By <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <p class="lead">BleedStop is a runtime cost and security guard that Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, built for LLM, SMS and payment APIs, mapped to OWASP LLM10 (Unbounded Consumption). An application calls it before spending money, and it answers ALLOW, LIMIT, CHALLENGE or DENY. Measured on one 8 vCPU machine, it handled 5,433 decisions per second at p99 36.2 ms with 0 failed requests out of 60,000, a capped request used 97.6% fewer output tokens (64 instead of 2,618), and 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart.</p>
 <div class="cta">

@@ -83,15 +83,15 @@
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Case study</div>
 <span class="eyebrow">Case study</span>
-<h1>BleedStop, an LLM cost and security guard for AI agents</h1>
+<h1>BleedStop, an internal production cost control and LLM security gateway for AI agents</h1>
 <p class="post-meta">By <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
-<p class="lead">BleedStop is a runtime cost and security guard that Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, built for LLM, SMS and payment APIs, mapped to OWASP LLM10 (Unbounded Consumption). An application calls it before spending money, and it answers ALLOW, LIMIT, CHALLENGE or DENY. Measured on one 8 vCPU machine, it handled 5,433 decisions per second at p99 36.2 ms with 0 failed requests out of 60,000, a capped request used 97.6% fewer output tokens (64 instead of 2,618), and 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart.</p>
+<p class="lead">BleedStop is an internal production cost control and LLM security gateway, used across our software house by 15+ team members to monitor systems and control token usage and on demand spend across Grok and other LLM APIs. It is a runtime cost and security guard that Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, built for LLM, SMS and payment APIs, mapped to OWASP LLM10 (Unbounded Consumption). An application calls it before spending money, and it answers ALLOW, LIMIT, CHALLENGE or DENY. Measured on one 8 vCPU machine, it handled 5,433 decisions per second at p99 36.2 ms with 0 failed requests out of 60,000, a capped request used 97.6% fewer output tokens (64 instead of 2,618), and 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart.</p>
 <div class="cta">
 <a class="btn primary" href="https://github.com/usmamalik345/bleedstop" rel="noopener">Source on GitHub</a>
-<a class="btn" href="https://bleedstop-demo.vercel.app" rel="noopener">Live demo</a>
+<a class="btn" href="https://bleedstop-demo.vercel.app" rel="noopener">Live showcase</a>
 <a class="btn" href="https://osamamalik.me/bleedstop.html" rel="noopener">Project site</a>
 </div>
-<p class="muted small" style="margin-top:18px">Built end to end as a full stack and DevOps project. Stack: Node.js, Python, Postgres, Redis, Kubernetes. All numbers below were measured by me on one shared 8 vCPU Linux machine, where the load generator, load balancer and services all share the same hardware. Raw results are in the repository.</p>
+<p class="muted small" style="margin-top:18px">Built end to end as production infrastructure for our software house. Stack: Node.js, Python, Postgres, Redis, Kubernetes. All numbers below were measured by me on one shared 8 vCPU Linux machine, where the load generator, load balancer and services all share the same hardware. Raw results are in the repository.</p>
 </div>
 </section>
 

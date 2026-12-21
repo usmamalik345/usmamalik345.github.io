@@ -149,15 +149,15 @@
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/#work">Work</a> / Agent Receptionist</div>
 <span class="badge"><span class="dot" aria-hidden="true"></span>Public repository, 22 sample tenants</span>
-<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, built Agent Receptionist, a voice and chat receptionist for many businesses at once. You onboard a new business by adding one JSON file, with no code change. Every caller turn goes through a set of small agents, and a booking is written only after the caller says yes.</p>
+<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, built Agent Receptionist, a production multi tenant AI receptionist for voice and chat (TypeScript, Node.js, LiveKit, Postgres, Amazon Transcribe), used by businesses in Dubai and dental clinics. You onboard a new business by adding one JSON file, with no code change. Every caller turn goes through a set of small agents, and a booking is written only after the caller says yes.</p>
 <p class="post-meta"><time datetime="2026-11-26">26 Nov 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>Agent Receptionist, one receptionist for many businesses</h1>
 <p class="muted">In one run on 7 Dec 2026 against the real Gemini free tier, model turns took a median of 1101.31 ms, text only (<a href="#real-model-latency">see the latency section</a>).</p>
 <p class="muted">It ships with 22 sample tenants: 11 hotels and 11 dental clinics. Twenty are fictional. Two, Erth Abu Dhabi and MM Dental Care, were built from public facts, and unpublished facts are left null. The source is a public repository at <a href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">github.com/usmamalik345/agent-receptionist</a>.</p>
 <div class="cta">
 <a class="btn primary" href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">Source on GitHub</a>
-<a class="btn" href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">Live demo: hotel</a>
-<a class="btn" href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">Live demo: dental</a>
+<a class="btn" href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">Live showcase: hotel</a>
+<a class="btn" href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">Live showcase: dental</a>
 </div>
 </div>
 </section>
@@ -190,7 +190,7 @@
 <h2>Twenty-two sample tenants, and two that use public facts</h2>
 <p>The repository ships with 22 sample tenants, 11 hotels and 11 dental clinics. Twenty are fictional. Their names, addresses and phone numbers sit in the 555-01xx and Ofcom drama ranges.</p>
 <p>The other two were built from public facts. <a href="https://erth.ae/" rel="noopener">Erth Abu Dhabi</a> uses facts from erth.ae. <a href="https://www.mmdentalcare.co.uk/" rel="noopener">MM Dental Care</a> uses facts from mmdentalcare.co.uk. Where a fact is not published, the field is <code>null</code> and the agent says the team will confirm it. Erth room rates are one of those unpublished facts. The MM Dental Care check-up price is another. Nothing is invented to fill the gap.</p>
-<p>The live demos are the <a href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">hotel console</a> and the <a href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">dental console</a>. On Vercel the console runs the orchestrator in the browser with the deterministic mock responder, so no API key reaches the browser. Real model answers need the API server.</p>
+<p>The live showcase at <a href="https://agent-receptionist.vercel.app" rel="noopener">agent-receptionist.vercel.app</a> shows the same engine. Its consoles are the <a href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">hotel console</a> and the <a href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">dental console</a>. On Vercel the console runs the orchestrator in the browser with the deterministic mock responder, so no API key reaches the browser. Real model answers need the API server.</p>
 </div>
 </section>
 

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Osama Malik (Usama Malik) | AI Agent Engineering Blog</title>
-<meta name="description" content="Blog by Osama Malik (Usama Malik), an AI agent engineer. Notes on AI agent cost, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, and an MCP stdio tool latency benchmark.">
+<meta name="description" content="Blog by Osama Malik (Usama Malik), an AI agent engineer. Notes on AI agent cost, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, an MCP stdio tool latency benchmark, and a RAG chunking strategy benchmark.">
 <link rel="canonical" href="https://osamamalik.me/blog/">
 <meta name="theme-color" content="#0b0d12">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Osama Malik">
 <meta property="og:title" content="Osama Malik (Usama Malik) | AI Agent Engineering Blog">
-<meta property="og:description" content="Blog by Osama Malik (Usama Malik), an AI agent engineer. Notes on AI agent cost, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, and an MCP stdio tool latency benchmark.">
+<meta property="og:description" content="Blog by Osama Malik (Usama Malik), an AI agent engineer. Notes on AI agent cost, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, an MCP stdio tool latency benchmark, and a RAG chunking strategy benchmark.">
 <meta property="og:url" content="https://osamamalik.me/blog/">
 <meta property="og:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
 <meta property="og:image:alt" content="Osama Malik, AI Agent Engineer">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Osama Malik (Usama Malik) | AI Agent Engineering Blog">
-<meta name="twitter:description" content="Blog by Osama Malik (Usama Malik), an AI agent engineer. Notes on AI agent cost, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, and an MCP stdio tool latency benchmark.">
+<meta name="twitter:description" content="Blog by Osama Malik (Usama Malik), an AI agent engineer. Notes on AI agent cost, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, an MCP stdio tool latency benchmark, and a RAG chunking strategy benchmark.">
 <meta name="twitter:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
 <meta name="twitter:image:alt" content="Osama Malik, AI Agent Engineer">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -35,9 +35,14 @@
       "@id": "https://osamamalik.me/blog/#blog",
       "url": "https://osamamalik.me/blog/",
       "name": "Osama Malik (Usama Malik) | AI Agent Engineering Blog",
-      "description": "Notes by Osama Malik on AI agent cost, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, and an MCP stdio tool latency benchmark.",
+      "description": "Notes by Osama Malik on AI agent cost, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, an MCP stdio tool latency benchmark, and a RAG chunking strategy benchmark.",
       "author": { "@id": "https://osamamalik.me/#person" },
       "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "RAG Chunking Strategy Benchmark",
+          "url": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html"
+        },
         {
           "@type": "BlogPosting",
           "headline": "MCP stdio Tool Latency Benchmark",
@@ -101,18 +106,23 @@
 <section class="hero">
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Blog</div>
-<p class="lead">This is the blog of Osama Malik (also written Usama Malik), an AI agent engineer at Onlinx Solutions. The posts are first hand notes on what an AI agent costs, hiring an AI agent developer from Pakistan, BleedStop, a merged Pipecat fix, the prompt injection layers in BleedStop, and a measured MCP stdio tool latency benchmark.</p>
+<p class="lead">This is the blog of Osama Malik (also written Usama Malik), an AI agent engineer at Onlinx Solutions. The posts are first hand notes on what an AI agent costs, hiring an AI agent developer from Pakistan, BleedStop, a merged Pipecat fix, the prompt injection layers in BleedStop, a measured MCP stdio tool latency benchmark, and a RAG chunking strategy benchmark.</p>
 <span class="eyebrow">Blog</span>
 <h1>Notes from the work</h1>
-<p>Notes by Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, on building AI agents: what an agent costs to run, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, and an MCP stdio tool latency benchmark. To talk about that work, <a href="/hire/">hire an AI developer in Pakistan</a>.</p>
+<p>Notes by Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, on building AI agents: what an agent costs to run, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, an MCP stdio tool latency benchmark, and a RAG chunking strategy benchmark. To talk about that work, <a href="/hire/">hire an AI developer in Pakistan</a>.</p>
 <p class="post-meta">By <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
-<p class="muted">Six posts. The newest measures stdio MCP tool latency, including a 40x unbuffered-stdout bug. The project notes use the public repo, the case study, or the pull request itself. I am not adding numbers that those sources do not already publish.</p>
+<p class="muted">Seven posts. The newest compares RAG chunking strategies with BM25 and TF-IDF: recursive-500 scored 97.5% Recall@1, and heading-600 cut average chunk size by 37%. The project notes use the public repo, the case study, or the pull request itself. I am not adding numbers that those sources do not already publish.</p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
 <div class="grid">
+<article class="card">
+<p class="post-meta"><time datetime="2026-12-22">22 Dec 2026</time></p>
+<h2><a href="/blog/rag-chunking-strategy-benchmark.html">RAG Chunking Strategy Benchmark</a></h2>
+<p class="muted">rag-chunk-bench on 10 Markdown docs and 40 queries: recursive-500 scored 97.5% Recall@1 and 0.9875 MRR@5 on BM25 and TF-IDF. fixed-300 split 7.5% of answer spans. heading-600 cut average chunk size by 37%.</p>
+</article>
 <article class="card">
 <p class="post-meta"><time datetime="2026-12-18">18 Dec 2026</time></p>
 <h2><a href="/blog/mcp-tool-latency-benchmark.html">MCP stdio Tool Latency Benchmark</a></h2>

@@ -36,7 +36,7 @@
       "url": "https://osamamalik.me/open-source.html",
       "name": "Open Source by Osama Malik | Pipecat, Genkit, Strands",
       "description": "Open source fixes by Osama Malik (Usama Malik): merged pull requests in Pipecat, Genkit and Strands Agents, plus LiveKit Agents #7186, which is still open, and mcp-tool-latency-bench.",
-      "dateModified": "2026-12-18T11:00:00+05:00",
+      "dateModified": "2026-12-22T11:30:00+05:00",
       "about": { "@id": "https://osamamalik.me/#person" },
       "isPartOf": { "@id": "https://osamamalik.me/#profilepage" }
     },
@@ -71,11 +71,11 @@
 <section class="hero">
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Open source</div>
-<p class="lead">This page is the open source record of Osama Malik (also written Usama Malik), an AI agent engineer. It covers three merged pull requests, in Pipecat, Genkit and the Strands Agents harness SDK, one LiveKit Agents pull request that is still open, and two tools he published himself: agent-evals-starter and mcp-tool-latency-bench.</p>
+<p class="lead">This page is the open source record of Osama Malik (also written Usama Malik), an AI agent engineer. It covers three merged pull requests, in Pipecat, Genkit and the Strands Agents harness SDK, one LiveKit Agents pull request that is still open, and three tools he published himself: agent-evals-starter, mcp-tool-latency-bench, and rag-chunk-bench.</p>
 <span class="eyebrow">Open source</span>
 <h1>Fixes in the frameworks agents run on</h1>
 <p class="post-meta">By <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
-<p class="muted">The Pipecat, Genkit, Strands and LiveKit headings are pull requests in projects I did not start: what was broken, what the change does, and the link. agent-evals-starter and mcp-tool-latency-bench are tools I published. Longer notes are in the write-ups for <a href="/projects/pipecat-5760-function-call-timeout/">Pipecat #5760</a>, <a href="/projects/genkit-openai-base64-embeddings/">Genkit #6346</a> and <a href="/projects/strands-agentresult-json-bytes/">Strands #4313</a>, in <a href="/blog/pipecat-5760-function-call-timeout.html">the Pipecat #5760 blog post</a>, and in <a href="/blog/mcp-tool-latency-benchmark.html">the MCP latency benchmark</a>.</p>
+<p class="muted">The Pipecat, Genkit, Strands and LiveKit headings are pull requests in projects I did not start: what was broken, what the change does, and the link. agent-evals-starter, mcp-tool-latency-bench, and rag-chunk-bench are tools I published. Longer notes are in the write-ups for <a href="/projects/pipecat-5760-function-call-timeout/">Pipecat #5760</a>, <a href="/projects/genkit-openai-base64-embeddings/">Genkit #6346</a> and <a href="/projects/strands-agentresult-json-bytes/">Strands #4313</a>, in <a href="/blog/pipecat-5760-function-call-timeout.html">the Pipecat #5760 blog post</a>, in <a href="/blog/mcp-tool-latency-benchmark.html">the MCP latency benchmark</a>, and in <a href="/blog/rag-chunking-strategy-benchmark.html">the RAG chunking benchmark</a>.</p>
 </div>
 </section>
 
@@ -141,6 +141,18 @@
 <p>On 13 Dec 2026 (PKT) I ran <code>python3 -m mcp_latency_bench.cli -n 5000</code> once per payload on a shared cloud Linux box (Intel Xeon, 8 logical cores, Linux 6.12.115+, Python 3.13.5), with other processes running. Buffered stdout: p50 0.0196 ms at 32 bytes, 0.0257 ms at 1,024 bytes, and 0.1138 ms at 16,384 bytes. An earlier client used <code>bufsize=0</code>, so <code>readline()</code> issued one <code>read()</code> per byte, and the 16 KB p50 became 4.4924 ms (39.48x). Four pytest tests pass. They cover nearest-rank percentile, summarize ordering, the built-in server run, and markdown table formatting. The figures are indicative, not definitive.</p>
 <p><a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">github.com/usmamalik345/mcp-tool-latency-bench</a></p>
 <p><a href="/blog/mcp-tool-latency-benchmark.html">Read the MCP tool latency benchmark</a></p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="status merged">Published</span>
+<h2>rag-chunk-bench: BM25 and TF-IDF scores for RAG chunking strategies</h2>
+<p class="lead"><a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">rag-chunk-bench</a> is a zero-dependency Python 3 CLI, MIT licensed. It compares fixed, sentence, recursive, and Markdown heading-aware chunking with local BM25 and TF-IDF. It needs no API key and no vector database.</p>
+<h3>What it measured</h3>
+<p>On 20 Dec 2026 I ran <code>python3 rag_chunk_bench.py --retriever all --runs 10</code> on Python 3.13.5 (stdlib only) on an Intel Xeon with 8 vCPUs and Linux. The bundled corpus is 10 Markdown technical documents and 40 ground-truth QA queries, 14 of them heading-dependent. <code>recursive-500</code> scored 97.5% Recall@1, 100.0% Recall@3, and 0.9875 MRR@5 on both retrievers, with 100.0% span integrity. <code>fixed-300</code> split 7.5% of answer spans and dropped heading-dependent Recall@1 to 50.0%. <code>heading-600</code> cut average chunk size by 37% (241.0 vs 384.4 chars). A custom corpus uses <code>--corpus-dir</code> and <code>--queries</code>.</p>
+<p><a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">github.com/usmamalik345/rag-chunk-bench</a></p>
+<p><a href="/blog/rag-chunking-strategy-benchmark.html">Read the RAG chunking strategy benchmark</a></p>
 </div>
 </section>
 

@@ -295,7 +295,7 @@
 <span class="eyebrow">What I build</span>
 <h2>RAG that you can trust and measure</h2>
 <div class="grid g2">
-<article class="card"><h3>Retrieval pipelines</h3><p class="muted">Embeddings and vector search over your documents, with the chunking and filtering tuned to your content.</p></article>
+<article class="card"><h3>Retrieval pipelines</h3><p class="muted">Embeddings and vector search over your documents, with the chunking and filtering tuned to your content. The <a href="/blog/rag-chunking-strategy-benchmark.html">RAG chunking strategy benchmark</a> (<a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">rag-chunk-bench</a>) measures that choice locally with BM25 and TF-IDF before an embedding bill.</p></article>
 <article class="card"><h3>Cited answers</h3><p class="muted">Answers that point to their source, so users and your team can check them. The <a href="/portfolio-agent/case-study.html">Agent Receptionist</a> works this way.</p></article>
 <article class="card"><h3>RAG inside agents</h3><p class="muted">Retrieval as one step of a larger agent, built with LangGraph or LangChain. See the <a href="/hire/langgraph-developer/">LangGraph developer page</a>.</p></article>
 <article class="card"><h3>Safety and cost</h3><p class="muted">Retrieved text can carry prompt injection, so I add <a href="/blog/prompt-injection-defence.html">defense layers</a> and budget caps like in <a href="/bleedstop.html">BleedStop</a>.</p></article>
@@ -312,6 +312,7 @@
 <li><a href="https://github.com/genkit-ai/genkit/pull/6346" rel="noopener">Genkit #6346</a>, merged: OpenAI embeddings returned as base64 no longer fail validation in the Python plugin. Write-up: <a href="/projects/genkit-openai-base64-embeddings/">Genkit base64 embeddings fix</a>.</li>
 <li>The <a href="/portfolio-agent/case-study.html">Agent Receptionist</a>: cited RAG answers, fixed rules for emergencies and opening hours at zero tokens, deterministic eval 44/44 and live Groq eval 43/44 on fictional businesses. The multi-tenant chat and voice build is the <a href="/projects/agent-receptionist/">Agent Receptionist platform write-up</a>.</li>
 <li>Data work across PostgreSQL, Redis, MySQL and MongoDB, and deployments with Docker, Kubernetes and AWS. More on the <a href="/open-source.html">open source page</a> and the <a href="/">homepage</a>.</li>
+<li>The <a href="/blog/rag-chunking-strategy-benchmark.html">RAG chunking strategy benchmark</a> and <a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">rag-chunk-bench</a>: recursive-500 scored 97.5% Recall@1 and 0.9875 MRR@5 on BM25 and TF-IDF over 10 Markdown docs and 40 queries. heading-600 cut average chunk size by 37%.</li>
 </ul>
 </div>
 </section>

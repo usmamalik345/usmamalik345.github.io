@@ -38,7 +38,7 @@
       "url": "https://osamamalik.me/blog/pipecat-5760-function-call-timeout.html",
       "mainEntityOfPage": "https://osamamalik.me/blog/pipecat-5760-function-call-timeout.html",
       "datePublished": "2026-11-17T12:00:00+05:00",
-      "dateModified": "2026-12-03T12:00:00+05:00",
+      "dateModified": "2026-12-23T14:00:00+05:00",
       "author": { "@id": "https://osamamalik.me/#person" },
       "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
     },
@@ -74,7 +74,7 @@
 <section class="hero">
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Pipecat #5760</div>
-<p class="lead">Osama Malik is an AI Agent Engineer in Islamabad, Pakistan. He wrote Pipecat pull request 5760, merged on 15 Sep 2026, so an intermediate function-call result no longer cancels the timeout. Pipecat pull request 5760 keeps a function call timeout armed across intermediate results. I wrote it, and it was merged on 15 Sep 2026. Only a final result clears the deadline.</p>
+<p class="lead">The Pipecat function call timeout is a time limit on how long a tool call may run. You set it with <code>timeout_secs</code> on a tool, or with <code>function_call_timeout_secs</code> for all tools without their own. Since my pull request 5760, merged on 15 Sep 2026, a progress update no longer cancels that limit. Only a final result clears it.</p>
 <p class="post-meta"><time datetime="2026-11-17">17 Nov 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>Fixing function call timeouts in Pipecat</h1>
 <p class="muted">The pull request is <a href="https://github.com/pipecat-ai/pipecat/pull/5760" rel="noopener">pipecat-ai/pipecat #5760</a>. Its title is <code>fix(llm): keep function-call timeout armed across intermediate results</code>. It closes issue <a href="https://github.com/pipecat-ai/pipecat/issues/5481" rel="noopener">#5481</a>. I did not start Pipecat. This is one fix in the framework.</p>
@@ -114,6 +114,18 @@
 <h3>A hanging tool with no update still times out</h3>
 <p><code>test_a_hanging_async_tool_times_out_without_any_update</code> is the control. The tool only sleeps, then would return a final result. It never gets there. The frames are the started frame, the in progress frame, and the cancel frame. There is no result frame, because nothing was reported.</p>
 <p>The diff also adds <code>changelog/5760.fixed.md</code>. GitHub records 3 files changed on the pull request.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Pipecat timeout questions</h2>
+<h3>How do I set a timeout for one tool in Pipecat?</h3>
+<p>Set <code>timeout_secs</code> for that tool. A tool without its own value uses the global <code>function_call_timeout_secs</code>.</p>
+<h3>What happens when a Pipecat function call times out?</h3>
+<p>The handler receives <code>asyncio.CancelledError</code>, the call is settled as cancelled, and inference runs so the model can report that the call did not complete.</p>
+<h3>Does a progress update restart the timeout?</h3>
+<p>No. A result with <code>is_final=False</code> leaves the deadline running. It is measured from when the call started.</p>
 </div>
 </section>
 

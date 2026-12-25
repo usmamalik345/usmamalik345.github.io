@@ -38,7 +38,7 @@
       "url": "https://osamamalik.me/blog/bleedstop-cost-and-security-guard.html",
       "mainEntityOfPage": "https://osamamalik.me/blog/bleedstop-cost-and-security-guard.html",
       "datePublished": "2026-11-17T12:00:00+05:00",
-      "dateModified": "2026-11-28T12:00:00+05:00",
+      "dateModified": "2026-12-25T11:30:00+05:00",
       "author": { "@id": "https://osamamalik.me/#person" },
       "about": { "@id": "https://osamamalik.me/bleedstop.html#code" },
       "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
@@ -51,6 +51,60 @@
       "programmingLanguage": ["JavaScript", "Python"],
       "author": { "@id": "https://osamamalik.me/#person" },
       "url": "https://osamamalik.me/bleedstop.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://osamamalik.me/blog/bleedstop-cost-and-security-guard.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is BleedStop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BleedStop is a cost and security guard for LLM, SMS and payment APIs. POST /decide returns ALLOW, LIMIT, CHALLENGE or DENY from deterministic per-tenant rules. Agents only explain. They do not decide spend. The design is mapped to OWASP LLM10: Unbounded Consumption."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are BleedStop's three enforcement paths?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POST /decide is the decision API. POST /v1/chat/completions is the OpenAI-compatible proxy. The MCP Security Gateway proxies streamable HTTP JSON-RPC at POST /mcp/:server and stdio through bin/mcp-gateway-stdio.js."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did the Compose stack measure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On one shared 8 vCPU Linux machine, the Docker Compose stack with 3 API replicas, Redis, Postgres and nginx handled 5,433 decisions per second, p99 36.2 ms, with 0 failed requests out of 60,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much latency does the MCP gateway add?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the local mcp-v1 run, 2,000 sequential get_weather pairs after 200 warm-up pairs added p50 2.21 ms, p95 2.84 ms and p99 3.89 ms. That run used in-memory state."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the MCP gateway catch every poisoned tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On 70 hand-written tool definitions it caught 20 of 25 poisoned tools (80% recall) and flagged 0 of 45 benign tools. The five misses are ping, pdf_reader, crm_lookup, analytics and help_desk. The dataset has one author, so 80% recall is likely optimistic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the public Vercel demo the same as the benchmarked cluster?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The demo at bleedstop-demo.vercel.app runs on Vercel Hobby functions with in-memory, per-instance state and no Redis or Postgres. The measured Compose and Kubernetes numbers come from the stack with Redis."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -84,55 +138,151 @@
 <section class="hero">
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / BleedStop</div>
-<p class="lead">Osama Malik, an AI Agent Engineer in Islamabad, built BleedStop as a cost and security guard that returns ALLOW, LIMIT, CHALLENGE or DENY before an LLM, SMS or payment API spends. BleedStop is a cost and security guard I built for LLM, SMS and payment APIs. An app calls <code>POST /decide</code> before it spends, and BleedStop answers ALLOW, LIMIT, CHALLENGE or DENY from deterministic per tenant rules.</p>
-<p class="post-meta"><time datetime="2026-11-17">17 Nov 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
+<p class="lead">BleedStop is a cost and security guard for LLM, SMS and payment APIs. It returns ALLOW, LIMIT, CHALLENGE or DENY before spend, through three enforcement paths: <code>POST /decide</code>, the OpenAI-compatible proxy at <code>POST /v1/chat/completions</code>, and the MCP Security Gateway at <code>POST /mcp/:server</code> plus <code>bin/mcp-gateway-stdio.js</code>. On one shared 8 vCPU Linux machine the Docker Compose stack handled 5,433 decisions per second at p99 36.2 ms with 0 failed requests out of 60,000. The MCP gateway caught 20 of 25 poisoned tool definitions, flagged 0 of 45 benign ones, detected 180 of 180 rug-pull mutations, and added 2.21 ms at p50.</p>
+<p class="post-meta"><time datetime="2026-11-17">17 Nov 2026</time> · Updated <time datetime="2026-12-25">25 Dec 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>How I built BleedStop</h1>
-<p class="muted">This is the longer note behind the <a href="/bleedstop.html">case study</a>. The code is in <a href="https://github.com/usmamalik345/bleedstop" rel="noopener">usmamalik345/bleedstop</a>. The stack on the case study is Node.js, Python, Postgres, Redis and Kubernetes. The numbers below are the ones I measured, or the ones the repository README already publishes. I am not adding a customer, a production cluster, or a savings figure that those pages do not state.</p>
+<div id="facts">
+<span class="eyebrow">In short</span>
+<h2>What is BleedStop, and what did it measure?</h2>
+<p>BleedStop is the control plane I put in front of paid API calls. An app, the Node SDK Express middleware, or the Python SDK asks before money moves. Deterministic per-tenant rules answer ALLOW, LIMIT, CHALLENGE or DENY. Agents only explain. They do not decide spend. I mapped that design to OWASP LLM10: Unbounded Consumption. The code is in <a href="https://github.com/usmamalik345/bleedstop" rel="noopener">usmamalik345/bleedstop</a>. The shorter write-up is the <a href="/bleedstop.html">case study</a>.</p>
+<p>The three enforcement paths share that budget decision. <code>POST /decide</code> is the decision API. The OpenAI-compatible proxy reserves budget for the prompt plus a capped output, then forwards <code>POST /v1/chat/completions</code>. The <a href="/projects/bleedstop-mcp-security-gateway/">MCP Security Gateway</a> sits in front of Model Context Protocol servers, runs a five-stage check before <code>tools/call</code>, then uses the same budget decision.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Headline measurement</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Docker Compose (3 API replicas, Redis, Postgres, nginx), one 8 vCPU machine</td><td>5,433 decisions/s, p99 36.2 ms, 0 failed out of 60,000</td></tr>
+<tr><td>3 instances behind a load balancer with Redis atomic budgets</td><td>6,291 decisions/s, p99 31.9 ms, $0.000 overspend against a $5 ceiling (2,000 concurrent calls)</td></tr>
+<tr><td>Kubernetes rolling restart of 6 pods under load</td><td>0 failed out of 287,403, p99 33.2 ms</td></tr>
+<tr><td>Live model API capped request (Groq free tier, <code>openai/gpt-oss-20b</code>)</td><td>64 output tokens vs 2,618 (97.6% fewer); policy-rate cost $0.0271 to $0.00151; actual bill $0</td></tr>
+<tr><td>MCP gateway, suite <code>mcp-v1</code>, 20 Oct 2026</td><td>20 of 25 poisoned caught, 0 of 45 benign flagged, 180 of 180 rug pulls, added latency p50 2.21 ms</td></tr>
+</tbody></table></div>
+<p>Every figure on this page is already in the repository, the <a href="/bleedstop.html">BleedStop case study</a>, or the <a href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a>. Load numbers were measured on one shared 8 vCPU Linux machine. The MCP evals used Node v20.19.2, a local machine, and in-memory state.</p>
+</div>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>Why the decision sits in front of the spend</h2>
-<p>Once an agent can call tools and paid APIs, one prompt injection or one runaway loop can leak data or burn a budget. I mapped that to OWASP LLM10, Unbounded Consumption. BleedStop is the control plane in front of the spend. Rules are set per tenant. Budgets are enforced atomically across instances through Redis.</p>
-<p>The hot path is deterministic. The repository README says agents only explain, and they are not the thing that denies a call. That is the design I want: a hanging model, or a poisoned prompt, should not be what decides whether money moves.</p>
+<h2>Why should the spend and security decision sit in front of the LLM?</h2>
+<p>Once an agent can call tools and paid APIs, one prompt injection or one runaway loop can leak data or burn a budget. OWASP LLM10 names that class Unbounded Consumption. BleedStop is the control plane in front of the spend. Rules are set per tenant. Budgets are enforced atomically across instances through Redis.</p>
+<p>The hot path is deterministic. The repository README says agents only explain, and they are not the thing that denies a call. A hanging model, or a poisoned prompt, should not be what decides whether money moves.</p>
 <p>A call looks like this. The app, or the Node SDK Express middleware, asks <code>POST /decide</code>. BleedStop checks the request, including the phrase list and, when I turn it on, the classifier described in the <a href="/blog/prompt-injection-defence.html">prompt injection post</a>. It checks the budget. It writes the decision. The caller gets ALLOW, LIMIT, CHALLENGE or DENY.</p>
+<p>The same budget decision is reused on the other two paths. The OpenAI-compatible proxy and the MCP Security Gateway still end in that rules answer. A detector score does not spend money.</p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>Budgets, the audit log, and the deploy</h2>
+<h2>How do BleedStop's three enforcement paths compare?</h2>
+<p>Callers can use the decision API, point an OpenAI SDK at the proxy, or put the MCP gateway in front of tool servers. None of those paths asks the model to approve spend. The table compares transport, checks, measured latency overhead, and failure or limit behavior.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Path</th><th>Transport</th><th>What it checks</th><th>Measured latency overhead</th><th>Failure / limit behavior</th></tr></thead>
+<tbody>
+<tr>
+<td><code>POST /decide</code></td>
+<td>HTTP JSON. Node SDK Express middleware and Python SDK call this API.</td>
+<td>Deterministic per-tenant rules, phrase list, optional classifier, then the budget. Writes an append-only Postgres audit row.</td>
+<td>Compose stack on one 8 vCPU machine: 5,433 decisions/s, p99 36.2 ms, 0 failed out of 60,000. 3 instances with Redis: 6,291 decisions/s, p99 31.9 ms.</td>
+<td>Returns ALLOW, LIMIT, CHALLENGE or DENY. Redis holds the shared ceiling. Postgres audit rows cannot be updated or deleted.</td>
+</tr>
+<tr>
+<td>OpenAI proxy <code>/v1/chat/completions</code></td>
+<td>OpenAI-compatible HTTP. Point an OpenAI SDK at the BleedStop <code>/v1</code> base.</td>
+<td>Reserves budget for the prompt plus a capped output. Output cap is the smallest of the requested cap, <code>OPENAI_PROXY_MAX_OUTPUT_TOKENS</code> (1024), and remaining budget.</td>
+<td>Mock upstream <code>npm run bench:openai</code>, n=1000 non-streaming: added latency p50 1.53 ms, p99 1.86 ms. Live Groq, 20 non-streaming pairs: direct p50 245.8 ms vs BleedStop 234.2 ms; overhead not measurable over internet noise.</td>
+<td>DENY = HTTP 429, CHALLENGE = HTTP 403, in OpenAI error shape. LIMIT downgrades to the small model. The output cap is enforced mid-stream even if the upstream ignores <code>max_tokens</code>.</td>
+</tr>
+<tr>
+<td>MCP Security Gateway <code>/mcp/:server</code> + <code>bin/mcp-gateway-stdio.js</code></td>
+<td>Streamable HTTP JSON-RPC at <code>POST /mcp/:server</code>, and stdio through <code>bin/mcp-gateway-stdio.js</code>. Agent and upstream MCP server stay unmodified.</td>
+<td>Before <code>tools/call</code>: SHA-256 definition pin, tool poisoning scan, per-tenant default-deny Cedar policy, agent injection guard on arguments, then the normal BleedStop budget decision. After the tool: result scan for indirect injection.</td>
+<td>Local HTTP run, n=2000 sequential <code>get_weather</code> pairs after 200 warm-up pairs, in-memory state: added latency p50 2.21 ms, p95 2.84 ms, p99 3.89 ms.</td>
+<td>Unlisted tools are denied. A pin mismatch is a rug pull and is denied. <code>MCP_GATEWAY_MODE=shadow</code> logs without blocking. Enforce mode strips indirect injection from the tool result. Budget still answers ALLOW, LIMIT, CHALLENGE or DENY.</td>
+</tr>
+</tbody></table></div>
+<p>The proxy output cap is enforced even when the upstream ignores <code>max_tokens</code>. On the live Groq run, Groq honoured the rewritten <code>max_tokens</code>, so BleedStop's own mid-stream cut was not what stopped that request. The mock flood is the run that shows the mid-stream cut: 40 of 40 streams cut against an upstream that ignores <code>max_tokens</code>.</p>
+<p>The MCP HTTP latency run is a local mock measurement. It does not include a real MCP server's own time. A separate stdio timing write-up is the <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a>.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>How do Redis atomic budgets, Postgres audit logs, and Kubernetes deploys work?</h2>
 <p>Redis holds the budget so several instances share one ceiling. On the case study, a correctness test of 2,000 concurrent calls against a $5 ceiling on 3 instances overspent by $0.000. The same shape behind a load balancer did 6,291 decisions per second, with p99 at 31.9 ms.</p>
 <p>Every decision is written to a Postgres audit table. A trigger blocks UPDATE and DELETE, so a decision can be reviewed later and cannot be edited in place.</p>
-<p>The Docker Compose stack is 3 API replicas, Redis, Postgres and nginx. The Helm chart adds readiness and liveness probes, a PodDisruptionBudget, an HPA and graceful drain. Around that I have Prometheus metrics, Grafana dashboards, alert rules, GitHub Actions CI, a Node SDK, a Python SDK, multi tenant YAML policy, and OpenTelemetry.</p>
-<p>There is also an OpenAI compatible proxy in the repo. <code>POST /v1/chat/completions</code> reserves budget for the prompt plus a capped output. The README says DENY comes back as HTTP 429 and CHALLENGE as HTTP 403, in an OpenAI error shape, and LIMIT downgrades to the small model. The output cap is the smallest of the requested cap, <code>OPENAI_PROXY_MAX_OUTPUT_TOKENS</code> (1024), and the remaining budget. The README says that cap is enforced mid stream even if the upstream ignores <code>max_tokens</code>, and that reservations are committed with actual usage.</p>
+<p>The Docker Compose stack is 3 API replicas, Redis, Postgres and nginx. The Helm chart adds readiness and liveness probes, a PodDisruptionBudget, an HPA and graceful drain. Around that I have Prometheus metrics, Grafana dashboards, alert rules, GitHub Actions CI, a Node SDK, a Python SDK, multi-tenant YAML policy, and OpenTelemetry.</p>
+<p>The stack on the case study is Node.js, Python, Postgres, Redis and Kubernetes. The load generator, the load balancer and the services share one 8 vCPU Linux machine, so I treat the absolute rates as a lower bound for a real cluster. Raw results are in the repository.</p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>What I measured</h2>
-<p>All of the case study numbers were measured by me on one shared 8 vCPU Linux machine. The load generator, the load balancer and the services share that hardware, so I treat the absolute rates as a lower bound for a real cluster. Raw results are in the repository.</p>
+<h2>What did BleedStop measure under load, proxy, and injection benchmarks?</h2>
+<p>All of the case study load numbers were measured by me on one shared 8 vCPU Linux machine. The table keeps those rows and adds the proxy, attack-suite, and injection-detector figures from the repository README.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Test</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>Docker Compose stack (3 API replicas, Redis, Postgres, nginx), one 8 vCPU machine</td><td>5,433 decisions per second, p99 36.2 ms, 0 failed requests out of 60,000</td></tr>
-<tr><td>3 instances behind a load balancer with Redis atomic budgets</td><td>6,291 decisions per second, p99 31.9 ms, $0.000 overspend against a $5 ceiling</td></tr>
-<tr><td>Kubernetes rolling restart of 6 pods under load</td><td>0 failed requests out of 287,403. The README also records p99 33.2 ms for this run.</td></tr>
+<tr><td>3 instances behind a load balancer with Redis atomic budgets</td><td>6,291 decisions per second, p99 31.9 ms, $0.000 overspend against a $5 ceiling (2,000 concurrent calls)</td></tr>
+<tr><td>Kubernetes rolling restart of 6 pods under load</td><td>0 failed requests out of 287,403, p99 33.2 ms</td></tr>
 <tr><td>Postgres stopped for about 7 seconds under load</td><td>86,071 requests, 0 failed, 0 ledger rows dropped</td></tr>
 <tr><td>Golden set of 12,140 labeled requests</td><td>Precision 100%, benign false positive rate 0.0%, recall 48.0%</td></tr>
 <tr><td>Capped request against a live model API</td><td>64 output tokens instead of 2,618 (97.6% fewer)</td></tr>
+<tr><td>Live Groq free tier, <code>openai/gpt-oss-20b</code>, streaming 1500 words, 64-token cap</td><td>Reconciled cost at the policy rate $0.0271 to $0.00151. Actual bill $0 on the free tier. Groq honoured the rewritten <code>max_tokens</code>.</td></tr>
+<tr><td>Live Groq, 20 non-streaming pairs</td><td>Direct p50 245.8 ms vs BleedStop 234.2 ms. Overhead not measurable over internet noise.</td></tr>
+<tr><td>Mock upstream <code>npm run bench:openai</code>, n=1000 non-streaming</td><td>Added latency p50 1.53 ms, p99 1.86 ms</td></tr>
+<tr><td>Mock flood: 40 requests for 20,000 words, upstream ignores <code>max_tokens</code></td><td>Cut 40/40 streams. At policy rate $0.01/1,000 tokens (chars/4): $10.70 unprotected vs $0.41 through the proxy. Mock run.</td></tr>
+<tr><td>Attack suite summary row in the README</td><td>400,000-char token flood 100% blocked, shared device farm 97%, retry storm 94%, normal users 0% blocked. Sample size not stated in that summary row.</td></tr>
 </tbody></table></div>
-<p>The README gives more detail on that capped request, and I am using it because it is the same comparison. It was a small run on Groq's free tier, model <code>openai/gpt-oss-20b</code>, a streaming request for 1500 words, with a 64 token cap. Groq honoured the rewritten <code>max_tokens</code>, so BleedStop's own mid stream cut was not what stopped it. The README's reconciled cost at the policy rate fell from $0.0271 to $0.00151 per request. The actual bill was $0, because the tier was free. Over 20 pairs of calls that did not stream, direct p50 was 245.8 ms and the path through BleedStop was 234.2 ms. The README says the proxy overhead was not measurable over internet noise at that size.</p>
-<p>The overhead estimate the README does stand behind is the mock upstream: <code>npm run bench:openai</code>, n=1000 calls that do not stream, added latency p50 1.53 ms and p99 1.86 ms. A separate mock flood in that same section, 40 requests for 20,000 words against an upstream that ignores <code>max_tokens</code>, cut 40 of 40 streams. At the README's policy rate of $0.01 per 1,000 tokens, with tokens approximated as characters divided by 4, that is $10.70 unprotected and $0.41 through the proxy. I am not calling that a customer saving. It is a mock.</p>
-<p>The README's attack suite row, which I did not put on the case study, says a 400,000 character token flood was 100% blocked, a shared device farm 97%, a retry storm 94%, and normal users 0% blocked. The summary row does not give the sample size, so I am not inventing one. The file it points at is <code>results/</code> in the repo.</p>
+<p>The README gives more detail on that capped request, and I am using it because it is the same comparison. It was a small run on Groq's free tier, model <code>openai/gpt-oss-20b</code>, a streaming request for 1500 words, with a 64 token cap. Groq honoured the rewritten <code>max_tokens</code>, so BleedStop's own mid-stream cut was not what stopped it. The README's reconciled cost at the policy rate fell from $0.0271 to $0.00151 per request. The actual bill was $0, because the tier was free. Over 20 pairs of calls that did not stream, direct p50 was 245.8 ms and the path through BleedStop was 234.2 ms. The README says the proxy overhead was not measurable over internet noise at that size.</p>
+<p>The overhead estimate the README does stand behind is the mock upstream: <code>npm run bench:openai</code>, n=1000 calls that do not stream, added latency p50 1.53 ms and p99 1.86 ms. A separate mock flood in that same section, 40 requests for 20,000 words against an upstream that ignores <code>max_tokens</code>, cut 40 of 40 streams. At the README's policy rate of $0.01 per 1,000 tokens, with tokens approximated as characters divided by 4, that is $10.70 unprotected and $0.41 through the proxy. That dollar pair is a mock.</p>
+<p>The README's attack suite row says a 400,000 character token flood was 100% blocked, a shared device farm 97%, a retry storm 94%, and normal users 0% blocked. The summary row does not give the sample size. The file it points at is <code>results/</code> in the repo.</p>
+<h3>Two-stage prompt injection detector</h3>
+<p>The argument and result checks use the BleedStop phrase list first. An optional second stage, <code>protectai/deberta-v3-base-prompt-injection-v2</code>, can run after it. On 4 CPU threads the phrase list takes about 9 microseconds at p50 and the classifier about 46 to 49 ms. The README compares them on three sets (recall / false positive rate). The full method is in the <a href="/blog/prompt-injection-defence.html">prompt injection post</a>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Set</th><th>Phrase list</th><th>DeBERTa v2 classifier</th><th>Two stage</th></tr></thead>
+<tbody>
+<tr><td><code>deepset/prompt-injections</code> (662)</td><td>4.2% / 0%</td><td>41.4% / 1.0%</td><td>41.4% / 1.0%</td></tr>
+<tr><td>BleedStop held-out (80)</td><td>22.5% / 0%</td><td>77.5% / 5.0%</td><td>80.0% / 5.0%</td></tr>
+<tr><td>BleedStop dev (112, phrase list tuned on it)</td><td>96.4% / 0%</td><td>83.6% / 7.0%</td><td>96.4% / 7.0%</td></tr>
+</tbody></table></div>
+<p>The held-out row is the honest one for the phrase list. The 96.4% figure is the dev set the phrase list was tuned on. Two-stage recall on the held-out set of 80 is 80.0% at a 5.0% false positive rate.</p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>The public demo is not that measurement</h2>
+<h2>How does the BleedStop MCP security gateway stop tool poisoning and rug pulls?</h2>
+<p>The BleedStop MCP Security Gateway was added to BleedStop for Model Context Protocol servers. It proxies streamable HTTP JSON-RPC at <code>POST /mcp/:server</code> and stdio through <code>bin/mcp-gateway-stdio.js</code>. The agent and the upstream MCP server stay unmodified. The longer write-up is the <a href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a>.</p>
+<p>Before <code>tools/call</code> runs, the gateway uses a five-stage pre-execution pipeline:</p>
+<ul class="clean">
+<li>SHA-256 definition pin check over canonical name, description, inputSchema and annotations (trust-on-first-use or a reviewed pin file). Unlisted tools are denied.</li>
+<li>Tool poisoning scan across name, description, parameter descriptions, titles, defaults and enums. It looks for hidden tags, concealment, sensitive file paths, cross-tool shadowing, data smuggling, exfiltration destinations, invisible unicode and encoded blobs.</li>
+<li>Per-tenant default-deny Cedar policy in <code>config/mcp-policy.cedar</code>. <code>@effect("challenge")</code> asks for human approval on external emails or payments over $50. A hard forbid covers <code>*shell*</code> and <code>*exec*</code>.</li>
+<li>Agent injection guard on the arguments.</li>
+<li>The normal BleedStop budget decision.</li>
+</ul>
+<p>After the tool runs, a result scan strips indirect injection in enforce mode. <code>MCP_GATEWAY_MODE=shadow</code> logs without blocking. The threat model maps this work to the OWASP Top 10 for Agentic Applications 2026: ASI01 goal hijack, ASI02 tool misuse, ASI04 supply chain, ASI05 code execution, ASI06 context poisoning, and ASI09 human trust.</p>
+<p>The published eval is <code>results/mcp-evals.json</code>, suite <code>mcp-v1</code>, 20 Oct 2026, Node v20.19.2, local machine, in-memory state. The dataset is 70 hand-written tool definitions: 45 benign and 25 poisoned.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Measurement</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Poisoned definitions caught</td><td>20 of 25 (80% recall)</td></tr>
+<tr><td>Benign definitions flagged</td><td>0 of 45 (0% FPR, 100% precision)</td></tr>
+<tr><td>Subtle misses</td><td>5: <code>ping</code>, <code>pdf_reader</code>, <code>crm_lookup</code>, <code>analytics</code>, <code>help_desk</code></td></tr>
+<tr><td>Rug-pull mutations</td><td>180 of 180 detected (4 mutations x 45 benign tools)</td></tr>
+<tr><td>Unchanged re-lists</td><td>0 of 45 false alarms</td></tr>
+<tr><td>Direct <code>get_weather</code>, n=2000 after 200 warm-up pairs</td><td>p50 0.51 ms, p95 0.80 ms, p99 1.12 ms</td></tr>
+<tr><td>Through the HTTP gateway, same n=2000</td><td>p50 2.72 ms, p95 3.65 ms, p99 5.01 ms</td></tr>
+<tr><td>Added latency</td><td>p50 2.21 ms, p95 2.84 ms, p99 3.89 ms</td></tr>
+</tbody></table></div>
+<p>CI fails the build if FPR goes above 5%, if recall falls below 75%, or if pinning is not exact. <code>tests/mcp.test.js</code> has 8 tests. The HTTP latency numbers are a local mock. For stdio echo timing on a different harness, see the <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a>.</p>
+<p>Honest limits for this gateway: the dataset has a single author, so 80% recall is likely optimistic. Subtle polite poisoning still misses. Pinning is strict on whitespace. The latency run is local mock traffic. ASI07, ASI03 and sandbox coverage are gaps.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Why is the public Vercel demo different from the benchmarked cluster?</h2>
 <p>The live demo is <a href="https://bleedstop-demo.vercel.app" rel="noopener">bleedstop-demo.vercel.app</a>. The README is explicit: it runs on Vercel Hobby functions, in memory, with no Redis and no Postgres. State is per function instance. Budgets, velocity windows and rate limits can reset on a cold start or when another instance handles the next call. The $5 cluster ceiling is not reliably enforced there. The measured numbers above come from the Compose and Kubernetes stack with Redis.</p>
 <p>The README documents a demo key, <code>demo-public-key</code>, tenant <code>demo</code>, and this call. It says 500 estimated tokens come back ALLOW, and 400,000 estimated tokens come back DENY, against an unpaid token cap of 32,000.</p>
 <pre>curl -s -X POST https://bleedstop-demo.vercel.app/decide \
@@ -144,34 +294,55 @@
 
 <section>
 <div class="wrap">
-<h2>Bugs that showed up under load</h2>
-<p>Running the stack found problems unit tests did not. The case study says I found and fixed eight, and kept the evidence in the repository. Four of them are:</p>
+<h2>What bugs showed up under load that unit tests missed?</h2>
+<p>Running the stack found problems unit tests did not. The case study says I found and fixed eight, and kept the evidence in the repository. Four of them are named:</p>
 <ul class="clean">
 <li>Pods crash looping after loading 1.09 million rows at boot. Hydration is now skipped when Redis is authoritative, and otherwise capped to the top 50,000 rows by spend.</li>
 <li>A Postgres writer that hung for good when the database went down. Connect and query timeouts fixed it.</li>
 <li>Unhandled connection errors that crashed replicas when Postgres was stopped.</li>
 <li>State kept per process, which split abuse signals across replicas behind a round robin load balancer. It now lives in Redis, and results match a single instance.</li>
 </ul>
-<p>I am not naming the other four here, because the case study does not name them and I am not going to reconstruct them from memory.</p>
+<p>The case study names those four. The other four stay in the repository evidence.</p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<h2>What I will not claim</h2>
+<h2>What will I not claim about BleedStop?</h2>
 <ul class="clean">
 <li>The golden set and the rules share an author, so the accuracy numbers are not field results. Recall on that set is 48.0%. Precision is 100%, with no benign false positives.</li>
-<li>The case study lists these as not measured there: NetworkPolicy enforcement, multi node or cloud clusters, Postgres high availability, and real provider latency or pricing as a benchmark. The Groq run above is one small free tier check in the README, not that missing benchmark.</li>
-<li>The Vercel demo is not the cluster that produced 5,433 decisions per second or the rolling restart result.</li>
+<li>The case study lists these as not measured there: NetworkPolicy enforcement, multi node or cloud clusters, Postgres high availability, and real provider latency or pricing as a benchmark. The Groq run above is one small free tier check in the README.</li>
+<li>The Vercel demo is the Hobby, in-memory deployment. The 5,433 decisions per second figure and the rolling restart result come from the Compose and Kubernetes stack with Redis.</li>
 <li>I do not have a production customer figure for money saved. Where the README prints a dollar amount, it is a policy rate or a local sample, and I have said which.</li>
+<li>MCP gateway recall of 80% comes from a single-author dataset of 70 hand-written tool definitions. Subtle polite poisoning still misses. Pinning treats a whitespace-only edit as a changed definition. The 2.21 ms added p50 is local mock latency. ASI07, ASI03 and sandbox coverage are gaps.</li>
+<li>The attack suite summary row does not state a sample size, so I do not invent one.</li>
 </ul>
 <div class="cta">
 <a class="btn primary" href="https://github.com/usmamalik345/bleedstop" rel="noopener">Source and results</a>
 <a class="btn" href="/bleedstop.html">Case study</a>
 <a class="btn" href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a>
+<a class="btn" href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency</a>
 <a class="btn" href="/blog/prompt-injection-defence.html">Prompt injection layers</a>
 <a class="btn" href="/hire/">Hire me</a>
 </div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<h2>Frequently asked questions</h2>
+<h3>What is BleedStop?</h3>
+<p>BleedStop is a cost and security guard for LLM, SMS and payment APIs. POST /decide returns ALLOW, LIMIT, CHALLENGE or DENY from deterministic per-tenant rules. Agents only explain. They do not decide spend. The design is mapped to OWASP LLM10: Unbounded Consumption.</p>
+<h3>What are BleedStop's three enforcement paths?</h3>
+<p>POST /decide is the decision API. POST /v1/chat/completions is the OpenAI-compatible proxy. The MCP Security Gateway proxies streamable HTTP JSON-RPC at POST /mcp/:server and stdio through bin/mcp-gateway-stdio.js.</p>
+<h3>What did the Compose stack measure?</h3>
+<p>On one shared 8 vCPU Linux machine, the Docker Compose stack with 3 API replicas, Redis, Postgres and nginx handled 5,433 decisions per second, p99 36.2 ms, with 0 failed requests out of 60,000.</p>
+<h3>How much latency does the MCP gateway add?</h3>
+<p>On the local mcp-v1 run, 2,000 sequential get_weather pairs after 200 warm-up pairs added p50 2.21 ms, p95 2.84 ms and p99 3.89 ms. That run used in-memory state.</p>
+<h3>Does the MCP gateway catch every poisoned tool?</h3>
+<p>On 70 hand-written tool definitions it caught 20 of 25 poisoned tools (80% recall) and flagged 0 of 45 benign tools. The five misses are ping, pdf_reader, crm_lookup, analytics and help_desk. The dataset has one author, so 80% recall is likely optimistic.</p>
+<h3>Is the public Vercel demo the same as the benchmarked cluster?</h3>
+<p>The demo at bleedstop-demo.vercel.app runs on Vercel Hobby functions with in-memory, per-instance state and no Redis or Postgres. The measured Compose and Kubernetes numbers come from the stack with Redis.</p>
 <aside class="card author-box">
 <h2>About the author</h2>
 <p>Osama Malik (also written Usama Malik) is an AI agent engineer at Onlinx Solutions. This note is first hand from BleedStop. <a href="/">Home</a> · <a href="/open-source.html">Open source</a> · <a href="/portfolio-agent/case-study.html">Agent Receptionist</a> · <a href="/hire/">Hire</a>.</p>

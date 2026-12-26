@@ -607,6 +607,124 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
   .arch-dot { animation: none; offset-distance: 0%; }
   #work .item:hover, #work .item:focus-within, .pcard:hover { transform: none; }
 }
+
+/* Homepage visual polish, 26 Dec 2026: CSS only atmosphere, bento depth, tilt spotlight, flip card, contact cards */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; bottom: 0; left: 0; right: 0;
+  background:
+    radial-gradient(620px 380px at 16% 10%, rgba(94,234,212,.13), transparent 70%),
+    radial-gradient(560px 360px at 86% 26%, rgba(122,162,255,.11), transparent 70%);
+}
+[data-theme="light"] .hero::before {
+  background:
+    radial-gradient(620px 380px at 16% 10%, rgba(13,122,111,.10), transparent 70%),
+    radial-gradient(560px 360px at 86% 26%, rgba(59,99,214,.08), transparent 70%);
+}
+.hero-kicker {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--teal-dim);
+}
+@media (min-width: 901px) {
+  nav.desk { gap: 6px; }
+  nav.desk a { padding: 6px 13px; border-radius: 999px; border: 1px solid transparent; transition: color .2s ease, background .2s ease, border-color .2s ease; }
+  nav.desk a:hover, nav.desk a.is-active { background: var(--teal-dim); border-color: var(--line); }
+}
+
+.proof-grid, .work-grid { perspective: 1200px; }
+.pcard, #work .item {
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 42%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.14);
+}
+[data-theme="light"] .pcard, [data-theme="light"] #work .item {
+  background-image: none;
+  box-shadow: 0 1px 2px rgba(18,20,26,.04), 0 8px 22px rgba(18,20,26,.05);
+}
+.pcard::before, #work .item::before, .contact-list li::before, .flip::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(94,234,212,.13), transparent 62%);
+  opacity: 0; transition: opacity .3s ease;
+}
+[data-theme="light"] .pcard::before, [data-theme="light"] #work .item::before,
+[data-theme="light"] .contact-list li::before, [data-theme="light"] .flip::before {
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(13,122,111,.10), transparent 62%);
+}
+.pcard > *, #work .item > *, .contact-list li > * { position: relative; z-index: 1; }
+#work .thumb { overflow: hidden; }
+
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover::before, #work .item:hover::before, .contact-list li:hover::before, .flip:hover::before { opacity: 1; }
+  .pcard:hover, #work .item:hover, #work .item:focus-within {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  }
+  .pcard.is-tilting, #work .item.is-tilting, .contact-list li.is-tilting { transition: transform .08s ease-out, border-color .25s ease, box-shadow .25s ease; }
+}
+
+/* Flip card */
+.flip {
+  position: relative; display: block; width: 100%; margin-top: 14px; padding: 0;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  border-radius: 14px; perspective: 1400px;
+}
+.flip-inner {
+  position: relative; display: grid; border-radius: 14px;
+  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  grid-area: 1 / 1; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  padding: 22px 24px; border-radius: 14px;
+  background: var(--bg-elev); border: 1px solid var(--line);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.flip-front { border-left: 3px solid var(--teal); }
+.flip-back { transform: rotateY(180deg); border-left: 3px solid #7aa2ff; }
+[data-theme="light"] .flip-back { border-left-color: #3b63d6; }
+.flip-face::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 80%) var(--my, 20%), rgba(94,234,212,.12), transparent 65%);
+}
+.flip-title { font-size: 22px; font-weight: 600; letter-spacing: -.01em; color: var(--text); }
+.flip-back .flip-title { color: var(--teal); }
+.flip .pd { max-width: 78ch; }
+.flip-cue {
+  align-self: flex-start; margin-top: 4px;
+  font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--teal); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+}
+.flip:hover .flip-face { border-color: var(--teal); }
+.flip:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+/* Contact cards */
+.contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.contact-list li {
+  position: relative; padding: 14px 16px; border-radius: 12px;
+  background: var(--bg-elev); border: 1px solid var(--line);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.contact-list li a { min-width: 0; }
+.contact-list .copy { margin-left: auto; flex: none; }
+@media (hover: hover) and (pointer: fine) {
+  .contact-list li:hover, .contact-list li:focus-within {
+    border-color: var(--teal); box-shadow: var(--shadow);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+  }
+}
+
+@media (max-width: 620px) {
+  .hero-kicker { font-size: 12px; }
+  .flip-face { padding: 18px 18px; }
+  .flip-title { font-size: 19px; }
+  .contact-list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcard:hover, #work .item:hover, #work .item:focus-within, .contact-list li:hover, .contact-list li:focus-within { transform: none; }
+  .pcard::before, #work .item::before, .contact-list li::before, .flip::before { display: none; }
+  .flip-inner { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -728,6 +846,23 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
       <p class="pd">Production web apps and APIs across React, Angular, Node.js, NestJS, Python and .NET 8, with PostgreSQL, Supabase, MySQL and MongoDB, including the jewelry retail operations platform I build and maintain at Onlinx Solutions on AWS and Docker.</p>
       <div class="plinks"><a href="/projects/jewelry-retail-platform/">Platform write up</a><a href="/hire/full-stack-developer/">Full stack developer</a></div>
     </article>
+  </div>
+
+  <div class="flip reveal" id="proof-flip" role="button" tabindex="0" aria-pressed="false">
+    <div class="flip-inner">
+      <div class="flip-face flip-front">
+        <p class="pk">AI Agent and Full Stack Engineering</p>
+        <p class="flip-title">Agents, voice and the full stack around them</p>
+        <p class="pd">Production AI agents, real time voice agents, RAG systems and full stack web applications, built with a focus on security, cost and reliability.</p>
+        <p class="flip-cue" aria-hidden="true">Click or tap to flip</p>
+      </div>
+      <div class="flip-face flip-back">
+        <p class="pk">Production proof</p>
+        <p class="flip-title">Measured, shipped and published</p>
+        <p class="pd">4.5+ years of production software engineering experience, and an AI Agent Engineer at Onlinx Solutions, as an employee, since July 2024. Merged open source pull requests in Pipecat #5760, Genkit #6346 and Strands #4313. LiveKit #7186 is open. I measure what breaks, fix it and publish the numbers, including the weak ones.</p>
+        <p class="flip-cue" aria-hidden="true">Click or tap to flip back</p>
+      </div>
+    </div>
   </div>
 
   <div class="stack reveal" id="stack" aria-label="Core tech stack">
@@ -994,6 +1129,41 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
         navigator.clipboard.writeText(v).then(ok).catch(function(){ fallback(v, ok); });
       } else fallback(v, ok);
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cards = document.querySelectorAll('.pcard, #work .item, .contact-list li, .flip');
+  cards.forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      if (!fine.matches || calm.matches || e.pointerType === 'touch') return;
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      if (card.classList.contains('flip')) return;
+      card.classList.add('is-tilting');
+      card.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+      card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+    });
+    card.addEventListener('pointerleave', function(){
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
+  var flip = document.getElementById('proof-flip');
+  if (!flip) return;
+  function toggle(){
+    var on = flip.classList.toggle('is-flipped');
+    flip.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  flip.addEventListener('click', toggle);
+  flip.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
   });
 })();
 </script>

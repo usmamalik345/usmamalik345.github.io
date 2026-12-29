@@ -40,6 +40,11 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "headline": "LLM Tool Calling Benchmark on Groq: gpt-oss vs Qwen",
+          "url": "https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html"
+        },
+        {
+          "@type": "BlogPosting",
           "headline": "RAG Chunking Strategy Benchmark",
           "url": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html"
         },
@@ -111,13 +116,18 @@
 <h1>Notes from the work</h1>
 <p>Notes by Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, on building AI agents: what an agent costs to run, hiring an AI agent developer from Pakistan, BleedStop, Pipecat pull request 5760, prompt injection defence, an MCP stdio tool latency benchmark, and a RAG chunking strategy benchmark. To talk about that work, <a href="/hire/">hire an AI developer in Pakistan</a>.</p>
 <p class="post-meta">By <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
-<p class="muted">Seven posts. The newest compares RAG chunking strategies with BM25 and TF-IDF: recursive-500 scored 97.5% Recall@1, and heading-600 cut average chunk size by 37%. The project notes use the public repo, the case study, or the pull request itself. I am not adding numbers that those sources do not already publish.</p>
+<p class="muted">Eight posts. The newest compares LLM tool calling on Groq: qwen3.8-27b scored 100.0% tool selection, and gpt-oss-20b was the fastest at 199 ms p50. The project notes use the public repo, the case study, or the pull request itself. I am not adding numbers that those sources do not already publish.</p>
 </div>
 </section>
 
 <section>
 <div class="wrap">
 <div class="grid">
+<article class="card">
+<p class="post-meta"><time datetime="2026-12-29">29 Dec 2026</time></p>
+<h2><a href="/blog/llm-tool-calling-benchmark-groq.html">LLM Tool Calling Benchmark on Groq: gpt-oss vs Qwen</a></h2>
+<p class="muted">tool-call-bench on 30 tasks and 270 Groq calls: qwen3.8-27b scored 100.0% tool selection, and gpt-oss-20b was the fastest at 199 ms p50. All three models returned valid JSON arguments and made no false tool calls.</p>
+</article>
 <article class="card">
 <p class="post-meta"><time datetime="2026-12-22">22 Dec 2026</time></p>
 <h2><a href="/blog/rag-chunking-strategy-benchmark.html">RAG Chunking Strategy Benchmark</a></h2>

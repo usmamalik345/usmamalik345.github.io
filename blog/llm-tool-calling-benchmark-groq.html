@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Tool Calling Benchmark on Groq: gpt-oss vs Qwen</title>
+<meta name="description" content="Groq tool calling benchmark: qwen3.8-27b selected the right tools 100% of the time; gpt-oss-20b was fastest at 199 ms p50. Results from 270 calls.">
+<link rel="canonical" href="https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html">
+<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Osama Malik">
+<meta property="og:title" content="LLM Tool Calling Benchmark on Groq: gpt-oss vs Qwen">
+<meta property="og:description" content="Groq tool calling benchmark: qwen3.8-27b selected the right tools 100% of the time; gpt-oss-20b was fastest at 199 ms p50. Results from 270 calls.">
+<meta property="og:url" content="https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html">
+<meta property="og:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
+<meta property="og:image:alt" content="Osama Malik, AI Agent Engineer">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM Tool Calling Benchmark on Groq: gpt-oss vs Qwen">
+<meta name="twitter:description" content="Groq tool calling benchmark: qwen3.8-27b selected the right tools 100% of the time; gpt-oss-20b was fastest at 199 ms p50. Results from 270 calls.">
+<meta name="twitter:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
+<meta name="twitter:image:alt" content="Osama Malik, AI Agent Engineer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html#article",
+      "headline": "LLM Tool Calling Benchmark on Groq: gpt-oss vs Qwen",
+      "description": "Groq tool calling benchmark: qwen3.8-27b selected the right tools 100% of the time; gpt-oss-20b was fastest at 199 ms p50. Results from 270 calls.",
+      "url": "https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html",
+      "mainEntityOfPage": "https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html",
+      "datePublished": "2026-12-29T11:04:00+05:00",
+      "dateModified": "2026-12-29T11:04:00+05:00",
+      "author": {
+        "@id": "https://osamamalik.me/#person"
+      },
+      "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which Groq model is best for agent tool calling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On this benchmark, start with openai/gpt-oss-20b for single-tool requests where speed matters: its p50 latency was 199 ms. Choose qwen/qwen3.8-27b when a user may ask for two independent actions in one message, because it was the only tested model that returned both tool calls on every parallel request."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was gpt-oss-120b better than gpt-oss-20b at function calling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on these tasks. Both scored 90.9% on tool selection and 90.0% on exact arguments. gpt-oss-120b had a p50 latency of 318 ms, compared with 199 ms for gpt-oss-20b."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Did any model call a tool when none was needed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The false tool call rate was 0.0% for all three models across the 8 no-tool tasks and 3 repeats. All three also returned valid JSON arguments in 100.0% of responses that made a tool call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this benchmark show which model is cheapest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every request ran on the Groq free tier, and the benchmark did not compare paid pricing. Check Groq's current prices and measure token usage on your own prompts before choosing a model by cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reproduce the benchmark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. tool-call-bench is an MIT-licensed Python 3.10+ CLI that uses only the standard library. It needs a free Groq API key to rerun the models, and its --report option reprints the table from the saved results: https://github.com/usmamalik345/tool-call-bench."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://osamamalik.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://osamamalik.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LLM tool calling benchmark on Groq",
+          "item": "https://osamamalik.me/blog/llm-tool-calling-benchmark-groq.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30" style="display:block;border-radius:8px">Osama Malik</a>
+<nav aria-label="Main"><ul>
+<li><a href="/#about">About</a></li>
+<li><a href="/#skills">Skills</a></li>
+<li><a href="/#experience">Experience</a></li>
+<li><a href="/#work">Work</a></li>
+<li><a href="/open-source.html">Open source</a></li>
+<li><a href="/blog/" aria-current="page">Blog</a></li>
+<li><a href="/hire/">Hire</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / LLM tool calling</div>
+<p class="lead">For most single-tool agent requests, start with <code>gpt-oss-20b</code> on Groq: it was the fastest model I tested, at 199 ms p50, and matched <code>gpt-oss-120b</code> on accuracy. Pick Qwen's <code>qwen3.8-27b</code> when users combine several requests in one message, because it was the only model that handled both parallel two-tool tasks in every run.</p>
+<p class="post-meta"><time datetime="2026-12-29">29 Dec 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
+<h1>Which Groq model should your AI agent use for tool calling?</h1>
+<div id="facts">
+<span class="eyebrow">In short</span>
+<h2>What is LLM tool calling, and which model won this benchmark?</h2>
+<p>LLM tool calling, also called function calling, is the step where a language model decides whether to answer directly or to return a structured request for one of the functions an application provides. On 27 Dec 2026 I ran 30 fixed tasks, 3 times each, against three models on the Groq free tier: 270 calls in total. The test is <a href="https://github.com/usmamalik345/tool-call-bench" rel="noopener">tool-call-bench</a>, my MIT-licensed, dependency-free Python CLI.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Model</th><th>Attempts (errors)</th><th>Correct tool selection</th><th>Valid-JSON args</th><th>Exact-arg match</th><th>False tool calls on no-tool tasks</th><th>p50 (ms)</th><th>p95 (ms)</th></tr></thead>
+<tbody>
+<tr><td><code>openai/gpt-oss-20b</code></td><td>90 (0)</td><td>90.9%</td><td>100.0%</td><td>90.0%</td><td>0.0%</td><td>199</td><td>431</td></tr>
+<tr><td><code>openai/gpt-oss-120b</code></td><td>90 (0)</td><td>90.9%</td><td>100.0%</td><td>90.0%</td><td>0.0%</td><td>318</td><td>498</td></tr>
+<tr><td><code>qwen/qwen3.8-27b</code></td><td>90 (0)</td><td>100.0%</td><td>100.0%</td><td>95.0%</td><td>0.0%</td><td>430</td><td>895</td></tr>
+</tbody></table></div>
+<p>Every one of the 270 recorded requests completed without an API error. One HTTP 429 rate-limit response occurred and the retry succeeded. All three models returned valid JSON arguments every time and never called a tool on a prompt that needed none.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Where did the models differ?</h2>
+<p>All three models selected the right tool on every single-tool task. The gap came from the multi-tool choice category.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Model</th><th>Booking</th><th>Order lookup</th><th>Calculator</th><th>Multi-tool choice</th></tr></thead>
+<tbody>
+<tr><td><code>openai/gpt-oss-20b</code></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>80.0%</td></tr>
+<tr><td><code>openai/gpt-oss-120b</code></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>80.0%</td></tr>
+<tr><td><code>qwen/qwen3.8-27b</code></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr>
+</tbody></table></div>
+<p>That category contains 10 tasks, including 2 parallel requests. One asked for an order status and the weather in Karachi; the other asked to convert PKR to USD and book a cleaning appointment. On both prompts, in all 3 repeats, <code>gpt-oss-20b</code> and <code>gpt-oss-120b</code> called only the first tool. That accounts for 6 missed attempts out of 66 tool-needed attempts for each model, giving 90.9%. <code>qwen3.8-27b</code> returned both tool calls every time.</p>
+<p>The benchmark sends each task as one request and does not run a follow-up loop. It therefore shows what each model returned in its first response. It does not show whether the gpt-oss models would call the second tool after receiving the first tool's result.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Were the exact-argument misses real errors?</h2>
+<p>No. They were equivalent ways of writing calculator expressions, not wrong values.</p>
+<ul>
+<li>For "Calculate 15% of 2380", the expected expression was <code>0.15 * 2380</code>. <code>gpt-oss-20b</code> passed <code>15% of 2380</code>, and <code>gpt-oss-120b</code> passed <code>2380 * 15 / 100</code>.</li>
+<li>For "2 to the power of 20", the expected expression was <code>2 ** 20</code>. All three models used <code>2^20</code>, except that <code>gpt-oss-120b</code> used <code>2**20</code> once and <code>2^20</code> twice.</li>
+</ul>
+<p>I kept the strict scores in the table. Valid JSON means the arguments can be parsed, not that the receiving function will accept their contents.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>How was the tool calling benchmark measured?</h2>
+<p>The 30 tasks in <code>tasks.json</code> cover 4 booking requests, 4 order lookups, 4 calculator requests, 10 multi-tool choice requests and 8 prompts that need no tool. Each task went to Groq as a single request through the OpenAI-compatible <code>/chat/completions</code> endpoint with <code>tools</code>, <code>tool_choice: "auto"</code> and <code>temperature: 0</code>.</p>
+<p>Every request used the same system prompt and the same 7 tool definitions, with parameters described as JSON schema: <code>book_appointment</code>, <code>lookup_order</code>, <code>calculator</code>, <code>get_weather</code>, <code>convert_currency</code>, <code>send_email</code> and <code>search_products</code>. Calls were spaced 6.5 seconds apart to stay within the free-tier limit of 10 requests per minute. Each model got 90 calls because the free-tier limit on that date was 100 requests per day per model.</p>
+<p>I had originally planned to test <code>llama-3.1-8b-instant</code> and <code>llama-3.3-70b-versatile</code>, but neither appeared in Groq's model list on 27 Dec 2026. <code>allam-2-7b</code> was listed and returned "tool calling is not supported with this model", so I used the tool-capable chat models that were available.</p>
+<ul>
+<li><strong>Correct tool selection:</strong> scored over the 22 tasks that need a tool. A single-tool task passes if the first tool call has the expected name. A parallel task passes only if exactly the two expected tools are called.</li>
+<li><strong>Valid-JSON arguments:</strong> the share of responses with at least one tool call whose arguments parse as a JSON object.</li>
+<li><strong>Exact-argument match:</strong> scored over the 20 single-tool tasks. The tool must be right and the arguments must have exactly the expected keys and values. Strings ignore case and extra whitespace, and numbers and numeric strings are compared numerically. Arguments on the parallel tasks were not scored.</li>
+<li><strong>False tool calls:</strong> the share of the 8 no-tool tasks where the model called any tool.</li>
+<li><strong>Latency:</strong> p50 and p95 end-to-end HTTP request time measured from the client, including network time.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>How can you reproduce this Groq tool calling benchmark?</h2>
+<p>Clone <a href="https://github.com/usmamalik345/tool-call-bench" rel="noopener">tool-call-bench on GitHub</a>. It requires Python 3.10 or later and a free Groq API key. Check the available models first, since Groq's list changes.</p>
+<pre><code>git clone https://github.com/usmamalik345/tool-call-bench
+cd tool-call-bench
+export GROQ_API_KEY=...
+python3 tool_call_bench.py --list-models
+python3 tool_call_bench.py --models openai/gpt-oss-20b openai/gpt-oss-120b qwen/qwen3.8-27b --repeats 3
+python3 tool_call_bench.py --report results/raw_results.json</code></pre>
+<p>The run saves after every call and resumes from the output file, skipping completed calls, if you reach the daily limit. Use <code>--limit N</code> for a smoke test, <code>--out</code> to write to a different results file, and edit <code>tasks.json</code> to add your own tools and tasks. The published <a href="https://github.com/usmamalik345/tool-call-bench/blob/main/results/raw_results.json" rel="noopener">raw results</a> contain every prompt, tool call, latency, token usage figure and score.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>What are the limitations of these results?</h2>
+<p>This is a small, synthetic set of 30 English tasks covering one mix of domains. Treat it as a starting point, not a general ranking of these models. With only two parallel prompts, the accuracy difference rests on a narrow part of the test.</p>
+<ul>
+<li>The 3 repeats at temperature 0 produced identical outputs for almost every task, so repeating the tasks mostly confirms consistency rather than adding independent samples.</li>
+<li>Latency came from one machine over the public internet and includes network time. It is not a pure measure of model speed.</li>
+<li>Exact-argument scoring is strict about calculator expression strings, as shown above.</li>
+<li>The results describe the Groq-hosted versions on 27 Dec 2026. Providers can change model versions and defaults.</li>
+<li>The test did not compare costs, multi-turn conversations, Urdu or other languages, or live voice input.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>What should teams building AI agents take from this?</h2>
+<p>If each message normally needs one action, such as booking an appointment, use <code>gpt-oss-20b</code> as your baseline. This run gives no accuracy reason to choose <code>gpt-oss-120b</code> instead. If compound requests are common, test Qwen <code>qwen3.8-27b</code> and decide whether its 430 ms p50 and 895 ms p95 fit your latency budget.</p>
+<ul>
+<li><strong>Include compound requests in your evaluations.</strong> A suite made only of single-tool prompts would have shown no tool selection difference between these models.</li>
+<li><strong>Test restraint.</strong> Include greetings and general questions to catch unnecessary tool calls.</li>
+<li><strong>Write argument formats into the JSON schema.</strong> State the expected syntax in each parameter description, validate arguments in your application, and accept equivalent formats where that is safe.</li>
+<li><strong>Measure the rest of the agent separately.</strong> If your tools are exposed through the Model Context Protocol (MCP), the model still has to choose the tool before the server executes it. My <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a> measures the stdio transport side. If an agent answers from documents, the <a href="/blog/rag-chunking-strategy-benchmark.html">RAG chunking strategy benchmark</a> covers a separate retrieval decision.</li>
+</ul>
+<p>For a clinic or small business in Islamabad or elsewhere in Pakistan choosing a fast model for a voice or receptionist agent, I would compare <code>gpt-oss-20b</code> with Qwen using requests modeled on its own calls. Add tests in Urdu and mixed Urdu-English, which this English benchmark does not cover. Because the benchmark ran on the free tier, compare current Groq pricing separately to determine which model is cheaper.</p>
+<p>For a working example, see the <a href="/projects/agent-receptionist/">Agent Receptionist project</a>. If you build a voice agent with Pipecat or orchestrate tools with LangChain, rerun the same checks inside that stack, because this test called the Groq API directly. If you want help choosing a model and building evaluations for your own agent, see my page for an <a href="/hire/ai-agent-engineer-islamabad/">AI Agent Engineer in Islamabad</a>.</p>
+<div class="cta">
+<a class="btn primary" href="https://github.com/usmamalik345/tool-call-bench" rel="noopener">tool-call-bench repo</a>
+<a class="btn" href="/open-source.html">Open source</a>
+<a class="btn" href="/hire/ai-agent-engineer-islamabad/">AI Agent Engineer, Islamabad</a>
+<a class="btn" href="/blog/">Blog</a>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<h2>Frequently asked questions</h2>
+<h3>Which Groq model is best for agent tool calling?</h3>
+<p>On this benchmark, start with openai/gpt-oss-20b for single-tool requests where speed matters: its p50 latency was 199 ms. Choose qwen/qwen3.8-27b when a user may ask for two independent actions in one message, because it was the only tested model that returned both tool calls on every parallel request.</p>
+<h3>Was gpt-oss-120b better than gpt-oss-20b at function calling?</h3>
+<p>Not on these tasks. Both scored 90.9% on tool selection and 90.0% on exact arguments. gpt-oss-120b had a p50 latency of 318 ms, compared with 199 ms for gpt-oss-20b.</p>
+<h3>Did any model call a tool when none was needed?</h3>
+<p>No. The false tool call rate was 0.0% for all three models across the 8 no-tool tasks and 3 repeats. All three also returned valid JSON arguments in 100.0% of responses that made a tool call.</p>
+<h3>Does this benchmark show which model is cheapest?</h3>
+<p>No. Every request ran on the Groq free tier, and the benchmark did not compare paid pricing. Check Groq's current prices and measure token usage on your own prompts before choosing a model by cost.</p>
+<h3>Can I reproduce the benchmark?</h3>
+<p>Yes. tool-call-bench is an MIT-licensed Python 3.10+ CLI that uses only the standard library. It needs a free Groq API key to rerun the models, and its --report option reprints the table from the saved results: https://github.com/usmamalik345/tool-call-bench.</p>
+<aside class="card author-box">
+<h2>About the author</h2>
+<p>Osama Malik (also written Usama Malik) is an AI Agent Engineer in Islamabad, Pakistan. This note is first hand from tool-call-bench. <a href="/">Home</a> · <a href="/open-source.html">Open source</a> · <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a> · <a href="/hire/ai-agent-engineer-islamabad/">AI Agent Engineer, Islamabad</a> · <a href="/blog/">Blog</a>.</p>
+</aside>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<div>Osama Malik. AI agent engineer and full stack developer. Remote.</div>
+<div><a href="/blog/">Blog</a> · <a href="/hire/">Hire</a> · <a href="mailto:usmamalik344@gmail.com">usmamalik344@gmail.com</a> · <a href="https://github.com/usmamalik345" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/in/osamamalik346" rel="me noopener">LinkedIn</a> · <a href="https://x.com/Osa_ma346" rel="me noopener">X</a></div>
+</div></footer>
+</body>
+</html>

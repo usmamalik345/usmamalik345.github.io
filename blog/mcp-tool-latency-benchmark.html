@@ -187,6 +187,7 @@
 <div class="wrap">
 <h2>What does this benchmark not measure?</h2>
 <p>Network transport is outside the clock. There is no HTTP and no server-sent events. The child is local, and the bytes cross an OS pipe. LLM inference is outside the clock. <code>time.perf_counter()</code> wraps one echo <code>tools/call</code>, so the model that chose the tool is not in the sample. Real database work and external API work are outside it too. The tool is echo. Point <code>--server</code> at a real tool and that work mixes into the same timer. Full MCP spec conformance is outside it. <code>initialize</code>, <code>tools/list</code> and <code>tools/call</code> on newline-delimited JSON-RPC 2.0 are the bench protocol, not a conformance suite.</p>
+<p>To see how LLMs choose which tool to call before an MCP server receives a request, read my <a href="/blog/llm-tool-calling-benchmark-groq.html">LLM tool calling benchmark on Groq</a>, which measures tool selection, argument accuracy and request latency for gpt-oss and Qwen.</p>
 <p>One run per configuration, on 13 Dec 2026 (PKT), on that shared Intel Xeon box. A quiet second run can move the tail, so quote the buffered p50 with that limit attached.</p>
 </div>
 </section>

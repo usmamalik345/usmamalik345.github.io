@@ -80,6 +80,9 @@ header,main,footer{position:relative;z-index:1}
 .brand{font-family:var(--mono);font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px}
 .brand .sq{width:22px;height:22px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:11px;font-weight:700}
 .nav{display:flex;gap:26px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.top .wrap{height:auto;min-height:56px;flex-wrap:wrap;gap:6px 16px;padding-top:8px;padding-bottom:8px}
+.top .nav{flex-wrap:wrap;row-gap:0}
+@media(max-width:640px){.top .nav{gap:0 14px}}
 .nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .nav a:hover{color:var(--accent);border-color:var(--accent)}
 .nav a::before{content:"./";color:var(--faint)}
@@ -347,6 +350,9 @@ footer a:hover{color:var(--accent)}
       <a href="mailto:usmamalik344@gmail.com">Email</a>
       <a href="https://github.com/usmamalik345" target="_blank" rel="noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/osamamalik346/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="/projects/">Projects</a>
+      <a href="/hire/">Services</a>
+      <a href="/about/">About</a>
     </nav>
   </div>
 </header>

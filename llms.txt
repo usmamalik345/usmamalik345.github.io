@@ -4,10 +4,12 @@
 
 ## About
 - [Home](https://osamamalik.me/): who Osama Malik is, his experience, skills and selected work
+- [About Osama Malik](https://osamamalik.me/about/): his work, experience, education and how he works
 - [Hire an AI Agent Engineer in Islamabad, Pakistan](https://osamamalik.me/hire/): services, key facts and how to work with him
 - [Open source](https://osamamalik.me/open-source.html): merged pull requests in Pipecat, Genkit and Strands Agents, plus agent-evals-starter and mcp-tool-latency-bench
 
 ## Projects and case studies
+- [All projects and case studies](https://osamamalik.me/projects/): AI agents, security and cost controls, full stack platforms and open-source contributions
 - [BleedStop, LLM cost guard](https://osamamalik.me/bleedstop.html): cost abuse control for LLM, SMS and payment APIs with Redis budgets and measured results. Held out prompt injection recall moved from 9 of 40 to 39 of 40, precision 39 of 39, false positives 0 of 40 on benign prompts, with 9 CI checks. That held out set targets its own attack categories. On the public deepset prompt injection set the same check scores 2 of 60.
 - [BleedStop MCP security gateway case study](https://osamamalik.me/projects/bleedstop-mcp-security-gateway/): tool poisoning, rug pull pinning and Cedar policy in front of MCP servers, with dataset, results table, limits and reproduction steps
 - [Agent Receptionist case study](https://osamamalik.me/portfolio-agent/case-study.html): tool calling AI agent for appointment businesses, with cited RAG, policy routing and evals

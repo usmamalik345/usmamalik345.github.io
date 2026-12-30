@@ -338,6 +338,13 @@ footer a:hover{color:var(--accent)}
 .vid .cap{padding:14px 18px 16px;font-size:13.5px;line-height:1.6;color:var(--dim);border-top:1px solid var(--line2)}
 .vid .cap b{color:var(--text);font-weight:500}
 .vid .cap a{color:var(--accent)}
+/* Subtle underlines for links within body text */
+main .prose :is(p, figcaption, li) a:where(:not(.btn, .button, article *, aside *, .card *, .item *, .pcard *, nav *, header *, footer *, .crumbs *, .cta *, .links *, .plinks *, .contact-list *, .post-meta *)) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
+}
 </style>
 </head>
 <body>

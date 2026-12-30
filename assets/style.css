@@ -99,3 +99,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .vidbox{margin:18px 0 18px;max-width:860px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
 .vidbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .vidbox figcaption{padding:10px 14px;border-top:1px solid var(--line)}
+
+/* Subtle underlines for links within body text */
+main :is(p, figcaption, li) a:where(:not(.btn, .button, article *, aside *, .card *, .item *, .pcard *, nav *, header *, footer *, .crumbs *, .cta *, .links *, .plinks *, .contact-list *, .post-meta *)) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
+}

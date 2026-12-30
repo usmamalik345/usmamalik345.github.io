@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RAG Chunking Strategy Benchmark</title>
+<title>RAG Chunking Strategy Benchmark: 97.5% Recall@1 | Osama Malik</title>
 <meta name="description" content="RAG chunking benchmark by Osama Malik: recursive-500 scored 97.5% Recall@1 and 0.9875 MRR@5 on BM25 and TF-IDF. heading-600 cut average chunk size by 37%.">
 <link rel="canonical" href="https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html">
 <meta name="theme-color" content="#0b0d12">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Osama Malik">
-<meta property="og:title" content="RAG Chunking Strategy Benchmark">
+<meta property="og:title" content="RAG Chunking Strategy Benchmark: 97.5% Recall@1 | Osama Malik">
 <meta property="og:description" content="RAG chunking benchmark by Osama Malik: recursive-500 scored 97.5% Recall@1 and 0.9875 MRR@5 on BM25 and TF-IDF. heading-600 cut average chunk size by 37%.">
 <meta property="og:url" content="https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html">
 <meta property="og:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RAG Chunking Strategy Benchmark">
+<meta name="twitter:title" content="RAG Chunking Strategy Benchmark: 97.5% Recall@1 | Osama Malik">
 <meta name="twitter:description" content="RAG chunking benchmark by Osama Malik: recursive-500 scored 97.5% Recall@1 and 0.9875 MRR@5 on BM25 and TF-IDF. heading-600 cut average chunk size by 37%.">
 <meta name="twitter:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
 <meta name="twitter:image:alt" content="Osama Malik, AI Agent Engineer">
@@ -33,7 +33,7 @@
     {
       "@type": "Article",
       "@id": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html#article",
-      "headline": "RAG Chunking Strategy Benchmark",
+      "headline": "RAG Chunking Strategy Benchmark: 97.5% Recall@1 | Osama Malik",
       "description": "RAG chunking benchmark by Osama Malik: recursive-500 scored 97.5% Recall@1 and 0.9875 MRR@5 on BM25 and TF-IDF. heading-600 cut average chunk size by 37%.",
       "url": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html",
       "mainEntityOfPage": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html",
@@ -149,7 +149,7 @@
 <section>
 <div class="wrap">
 <h2>How was rag-chunk-bench measured?</h2>
-<p><a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">rag-chunk-bench</a> is MIT licensed and uses the Python 3 standard library only. This run used Python 3.13.5 on an Intel Xeon with 8 vCPUs and Linux: <code>python3 rag_chunk_bench.py --retriever all --runs 10</code>. Listed on the <a href="/open-source.html">open source</a> page. Related timing: <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a>.</p>
+<p><a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">rag-chunk-bench</a> is MIT licensed and uses the Python 3 standard library only. This run used Python 3.13.5 on an Intel Xeon with 8 vCPUs and Linux: <code>python3 rag_chunk_bench.py --retriever all --runs 10</code>. Listed on the <a href="/open-source.html">open source</a> page. Related timing: <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a>. Related model test: my <a href="/blog/llm-tool-calling-benchmark-groq.html">LLM tool calling benchmark on Groq</a> compares tool selection and argument accuracy across three models.</p>
 <p>The ten documents are <code>api-rate-limits</code>, <code>billing-refunds</code>, <code>webhooks-delivery</code>, <code>voice-agent-ops</code>, <code>rag-indexing-guide</code>, <code>mcp-server-security</code>, <code>auth-sso-setup</code>, <code>sla-incident-response</code>, <code>agent-eval-harness</code>, and <code>pos-offline-sync</code>. Span integrity asks whether the exact <code>answer_span</code> still lives in one chunk of the named <code>doc_id</code>. Recall@k asks whether a retrieved chunk from that document contains the span in the top k. MRR@5 is mean reciprocal rank, capped at 5. Heading-dependent Recall@1 is Recall@1 on the 14 heading-dependent queries.</p>
 <p>Seven strategies ran: <code>fixed-300</code> (300 chars, 0 overlap), <code>fixed-300-ov60</code> (300 chars, 60-char overlap), <code>fixed-600</code> (600 chars, 0 overlap), <code>fixed-600-ov120</code> (600 chars, 120-char overlap), <code>sentence-500</code> (500-char target, 1-sentence overlap), <code>recursive-500</code> (500-char target, 80-char overlap, paragraph- and sentence-aware), and <code>heading-600</code> (600-char target, prepends <code>[Doc Title &gt; Section Heading]</code>). Index p50 is the median of 10 timings. Accuracy is scored on the first pass. A custom corpus uses <code>python3 rag_chunk_bench.py --corpus-dir ./docs --queries ./queries.json --retriever all</code>. Each <code>queries.json</code> entry needs <code>id</code>, <code>query</code>, <code>doc_id</code>, and <code>answer_span</code>.</p>
 </div>

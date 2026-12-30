@@ -157,7 +157,7 @@
 <section>
 <div class="wrap">
 <h2>How do I test an AI agent before shipping it?</h2>
-<p>Treat the agent like any other code path that can break: fixed inputs, expected outputs, and a build that fails when they stop matching. For a tool-calling agent, the output that matters is mostly not the wording of the reply. It is which tool ran and with which arguments, because that is what books the appointment, moves the money or reads the database.</p>
+<p>Treat the agent like any other code path that can break: fixed inputs, expected outputs, and a build that fails when they stop matching. For a tool-calling agent, the output that matters is mostly not the wording of the reply. It is which tool ran and with which arguments, because that is what books the appointment, moves the money or reads the database. My <a href="/blog/llm-tool-calling-benchmark-groq.html">LLM tool calling benchmark on Groq</a> measures which tool three models chose and whether their arguments were correct.</p>
 <ul class="clean">
 <li><strong>Write cases from real messages.</strong> Use what users actually type, including typos and the languages they mix. For a clinic in Pakistan that means Roman Urdu as well as English.</li>
 <li><strong>Assert the route and the arguments.</strong> "Book a cleaning on Tuesday at 4 pm" must call the booking tool with <code>treatment=cleaning</code>, <code>day=tuesday</code> and <code>time=16:00</code>. A friendly reply with no booking is a failure.</li>

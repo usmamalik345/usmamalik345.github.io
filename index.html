@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Osama Malik (Usama Malik) | AI Agent Engineer, Islamabad</title>
+<title>Osama (Usama) Malik | AI Agent Engineer, Islamabad | RAG, Voice</title>
 <meta name="description" content="Osama Malik (Usama Malik), AI Agent Engineer in Islamabad, Pakistan, builds voice agents, RAG and LLM guards for remote US, UK, EU and Gulf teams.">
 <link rel="canonical" href="https://osamamalik.me/">
 <meta name="theme-color" content="#0b0d12">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Osama Malik">
-<meta property="og:title" content="Osama Malik (Usama Malik) | AI Agent Engineer, Islamabad">
+<meta property="og:title" content="Osama (Usama) Malik | AI Agent Engineer, Islamabad | RAG, Voice">
 <meta property="og:description" content="Osama Malik (Usama Malik), AI Agent Engineer in Islamabad, Pakistan, builds voice agents, RAG and LLM guards for remote US, UK, EU and Gulf teams.">
 <meta property="og:url" content="https://osamamalik.me/">
 <meta property="og:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Osama Malik (Usama Malik) | AI Agent Engineer, Islamabad">
+<meta name="twitter:title" content="Osama (Usama) Malik | AI Agent Engineer, Islamabad | RAG, Voice">
 <meta name="twitter:description" content="Osama Malik (Usama Malik), AI Agent Engineer in Islamabad, Pakistan, builds voice agents, RAG and LLM guards for remote US, UK, EU and Gulf teams.">
 <meta name="twitter:image" content="https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png">
 <meta name="twitter:image:alt" content="Osama Malik, AI Agent Engineer">
@@ -35,7 +35,7 @@
   "@type": "ProfilePage",
   "@id": "https:\/\/osamamalik.me\/#profilepage",
   "url": "https:\/\/osamamalik.me\/",
-  "name": "Osama Malik (Usama Malik) | AI Agent Engineer, Islamabad",
+  "name": "Osama (Usama) Malik | AI Agent Engineer, Islamabad | RAG, Voice",
   "dateModified": "2026-12-19T17:00:00+05:00",
   "mainEntity": {
     "@type": "Person",
@@ -837,7 +837,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
     <article class="pcard">
       <p class="pk">BleedStop MCP guard</p>
       <p class="pv">5,433/s</p>
-      <p class="pd">Decisions per second, p99 36.2 ms. An internal production cost control and LLM security gateway in front of LLM, SMS and payment APIs, with prompt injection checks: recall 39 of 40 on its held out test set.</p>
+      <p class="pd">Decisions per second, p99 36.2 ms (Docker Compose stack on one 8 vCPU machine). An internal production cost control and LLM security gateway in front of LLM, SMS and payment APIs, with prompt injection checks: recall 39 of 40 on its held out test set.</p>
       <div class="plinks"><a href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a><a href="/bleedstop.html">BleedStop case study</a></div>
     </article>
     <article class="pcard">
@@ -911,7 +911,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
     <a class="thumb" href="/bleedstop.html" tabindex="-1" aria-hidden="true"><img src="/assets/bleedstop-demo-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a>
     <p class="tag">AI agent security · MCP</p>
     <h3>BleedStop</h3>
-    <p>An internal production cost control and LLM security gateway, used across our software house by 15+ team members to monitor systems and control token usage and on demand spend across Grok and other LLM APIs. It is a control plane that sits in front of LLM, SMS and payment APIs. Apps ask before they spend, and get back ALLOW, LIMIT, CHALLENGE or DENY from deterministic rules. 5,433 decisions per second, p99 36.2 ms. 97.6% fewer output tokens on a capped request (64 instead of 2,618). 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart. Packaged as a Docker Compose stack, with a Helm chart for Kubernetes. A held out prompt injection test set targets its own attack categories. Recall moved from 9 of 40 to 39 of 40, with precision 39 of 39 and 0 of 40 false positives on benign prompts. The repository has 9 CI checks. On the public deepset prompt injection set the same check scores 2 of 60.</p>
+    <p>An internal production cost control and LLM security gateway, used across our software house by 15+ team members to monitor systems and control token usage and on demand spend across Grok and other LLM APIs. It is a control plane that sits in front of LLM, SMS and payment APIs. Apps ask before they spend, and get back ALLOW, LIMIT, CHALLENGE or DENY from deterministic rules. With a Docker Compose stack on one 8 vCPU machine: 5,433 decisions per second, p99 36.2 ms. 97.6% fewer output tokens on a capped request (64 instead of 2,618). 0 of 287,403 requests failed during a 6 pod Kubernetes rolling restart. Packaged as a Docker Compose stack, with a Helm chart for Kubernetes. A held out prompt injection test set targets its own attack categories. Recall moved from 9 of 40 to 39 of 40, with precision 39 of 39 and 0 of 40 false positives on benign prompts. The repository has 9 CI checks. On the public deepset prompt injection set the same check scores 2 of 60.</p>
     <div class="links">
       <a href="/bleedstop.html">Case study</a>
       <a href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a>
@@ -944,7 +944,7 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
   </article>
   <article class="item reveal" data-cat="agents">
     <h3>RAG retrieval and agent pipelines</h3>
-    <p>Built retrieval with embeddings and vector search, plus an agent pipeline that turns a website URL into a finished video: site scan, script, Remotion templates, stock media and export.</p>
+    <p>Built retrieval with embeddings and vector search, plus an agent pipeline that turns a website URL into a finished video: site scan, script, Remotion templates, stock media and export. My <a href="/blog/rag-chunking-strategy-benchmark.html">RAG chunking strategy benchmark</a> compares ways to split documents for retrieval.</p>
   </article>
   <article class="item reveal" data-cat="infra">
     <h3>AWS</h3>

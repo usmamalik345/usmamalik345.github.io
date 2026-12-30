@@ -209,7 +209,7 @@
 <div class="tablewrap"><table>
 <thead><tr><th>Test</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td>Docker Compose stack (3 API replicas, Redis, Postgres, nginx)</td><td>5,433 decisions per second, p99 36.2 ms, 0 failed requests out of 60,000</td></tr>
+<tr><td>Docker Compose stack (3 API replicas, Redis, Postgres, nginx), one 8 vCPU machine</td><td>5,433 decisions per second, p99 36.2 ms, 0 failed requests out of 60,000</td></tr>
 <tr><td>3 instances behind a load balancer with Redis atomic budgets</td><td>6,291 decisions per second, p99 31.9 ms, $0.000 overspend against a $5 ceiling</td></tr>
 <tr><td>Kubernetes rolling restart of 6 pods under load</td><td>0 failed requests out of 287,403</td></tr>
 <tr><td>Capped request against a live model API</td><td>64 output tokens instead of 2,618 (97.6% fewer)</td></tr>

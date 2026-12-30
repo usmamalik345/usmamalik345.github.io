@@ -155,6 +155,7 @@
 <tr><td>Live model API capped request (Groq free tier, <code>openai/gpt-oss-20b</code>)</td><td>64 output tokens vs 2,618 (97.6% fewer); policy-rate cost $0.0271 to $0.00151; actual bill $0</td></tr>
 <tr><td>MCP gateway, suite <code>mcp-v1</code>, 20 Oct 2026</td><td>20 of 25 poisoned caught, 0 of 45 benign flagged, 180 of 180 rug pulls, added latency p50 2.21 ms</td></tr>
 </tbody></table></div>
+<figure style="margin:22px auto;max-width:460px;padding:14px;border:1px solid var(--line,#222839);border-radius:var(--r,14px);background:var(--card,#141824)"><div style="font-weight:650;margin:0 0 12px;color:var(--text,#e8ebf2)">BleedStop decisions per second in two separate tests</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 123" role="img" aria-labelledby="bleed-chart-title bleed-chart-desc" style="display:block;width:100%;height:auto" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="13" fill="var(--text,#e8ebf2)"><title id="bleed-chart-title">BleedStop decisions per second in two separate tests</title><desc id="bleed-chart-desc">Docker Compose stack on one 8 vCPU machine: 5,433 decisions per second, p99 36.2 ms. In a separate test, 3 instances behind a load balancer with Redis atomic budgets: 6,291 decisions per second, p99 31.9 ms.</desc><text x="0" y="16" font-size="13">Docker Compose stack, one 8 vCPU machine</text><text x="0" y="33" font-size="12" fill="var(--muted,#9aa3b8)">p99 36.2 ms</text><rect x="0" y="39" width="245" height="10" rx="2" fill="var(--line,#222839)"/><rect x="0" y="39" width="211.6" height="10" rx="2" fill="var(--accent,#5eead4)"/><text x="253" y="48" font-size="12">5,433/s</text><text x="0" y="81" font-size="13">3 instances behind a load balancer</text><text x="0" y="98" font-size="12" fill="var(--muted,#9aa3b8)">Redis atomic budgets · p99 31.9 ms</text><rect x="0" y="104" width="245" height="10" rx="2" fill="var(--line,#222839)"/><rect x="0" y="104" width="245.0" height="10" rx="2" fill="var(--accent,#5eead4)"/><text x="253" y="113" font-size="12">6,291/s</text></svg><figcaption style="margin-top:10px;font-size:13px;color:var(--muted,#9aa3b8)">Two separate tests with different setups. Bars start at zero.</figcaption></figure>
 <p>Every figure on this page is already in the repository, the <a href="/bleedstop.html">BleedStop case study</a>, or the <a href="/projects/bleedstop-mcp-security-gateway/">MCP gateway case study</a>. Load numbers were measured on one shared 8 vCPU Linux machine. The MCP evals used Node v20.19.2, a local machine, and in-memory state.</p>
 </div>
 </div>
@@ -181,7 +182,7 @@
 <td><code>POST /decide</code></td>
 <td>HTTP JSON. Node SDK Express middleware and Python SDK call this API.</td>
 <td>Deterministic per-tenant rules, phrase list, optional classifier, then the budget. Writes an append-only Postgres audit row.</td>
-<td>Compose stack on one 8 vCPU machine: 5,433 decisions/s, p99 36.2 ms, 0 failed out of 60,000. 3 instances with Redis: 6,291 decisions/s, p99 31.9 ms.</td>
+<td>Compose stack on one 8 vCPU machine: 5,433 decisions/s, p99 36.2 ms, 0 failed out of 60,000. 3 instances behind a load balancer with Redis atomic budgets: 6,291 decisions/s, p99 31.9 ms.</td>
 <td>Returns ALLOW, LIMIT, CHALLENGE or DENY. Redis holds the shared ceiling. Postgres audit rows cannot be updated or deleted.</td>
 </tr>
 <tr>
@@ -207,7 +208,7 @@
 <section>
 <div class="wrap">
 <h2>How do Redis atomic budgets, Postgres audit logs, and Kubernetes deploys work?</h2>
-<p>Redis holds the budget so several instances share one ceiling. On the case study, a correctness test of 2,000 concurrent calls against a $5 ceiling on 3 instances overspent by $0.000. The same shape behind a load balancer did 6,291 decisions per second, with p99 at 31.9 ms.</p>
+<p>Redis holds the budget so several instances share one ceiling. On the case study, a correctness test of 2,000 concurrent calls against a $5 ceiling on 3 instances overspent by $0.000. In a separate test, 3 instances behind a load balancer with Redis atomic budgets handled 6,291 decisions per second, with p99 at 31.9 ms.</p>
 <p>Every decision is written to a Postgres audit table. A trigger blocks UPDATE and DELETE, so a decision can be reviewed later and cannot be edited in place.</p>
 <p>The Docker Compose stack is 3 API replicas, Redis, Postgres and nginx. The Helm chart adds readiness and liveness probes, a PodDisruptionBudget, an HPA and graceful drain. Around that I have Prometheus metrics, Grafana dashboards, alert rules, GitHub Actions CI, a Node SDK, a Python SDK, multi-tenant YAML policy, and OpenTelemetry.</p>
 <p>The stack on the case study is Node.js, Python, Postgres, Redis and Kubernetes. The load generator, the load balancer and the services share one 8 vCPU Linux machine, so I treat the absolute rates as a lower bound for a real cluster. Raw results are in the repository.</p>
@@ -312,7 +313,7 @@
 <ul class="clean">
 <li>The golden set and the rules share an author, so the accuracy numbers are not field results. Recall on that set is 48.0%. Precision is 100%, with no benign false positives.</li>
 <li>The case study lists these as not measured there: NetworkPolicy enforcement, multi node or cloud clusters, Postgres high availability, and real provider latency or pricing as a benchmark. The Groq run above is one small free tier check in the README.</li>
-<li>The Vercel demo is the Hobby, in-memory deployment. The 5,433 decisions per second figure and the rolling restart result come from the Compose and Kubernetes stack with Redis.</li>
+<li>The Vercel demo is the Hobby, in-memory deployment. The 5,433 decisions per second figure (Docker Compose stack on one 8 vCPU machine) and the rolling restart result come from the Compose and Kubernetes stack with Redis.</li>
 <li>I do not have a production customer figure for money saved. Where the README prints a dollar amount, it is a policy rate or a local sample, and I have said which.</li>
 <li>MCP gateway recall of 80% comes from a single-author dataset of 70 hand-written tool definitions. Subtle polite poisoning still misses. Pinning treats a whitespace-only edit as a changed definition. The 2.21 ms added p50 is local mock latency. ASI07, ASI03 and sandbox coverage are gaps.</li>
 <li>The attack suite summary row does not state a sample size, so I do not invent one.</li>

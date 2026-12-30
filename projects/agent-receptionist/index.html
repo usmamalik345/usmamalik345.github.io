@@ -155,10 +155,22 @@
 <h1>Agent Receptionist, one receptionist for many businesses</h1>
 <p class="muted">In one run on 7 Dec 2026 against the real Gemini free tier, model turns took a median of 1101.31 ms, text only (<a href="#real-model-latency">see the latency section</a>).</p>
 <p class="muted">It ships with 22 sample tenants: 11 hotels and 11 dental clinics. Twenty are fictional. Two, Erth Abu Dhabi and MM Dental Care, were built from public facts, and unpublished facts are left null. The source is a public repository at <a href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">github.com/usmamalik345/agent-receptionist</a>.</p>
+<dl aria-label="Project facts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 22px;margin:22px 0;padding:18px;border:1px solid var(--line,#222839);border-radius:var(--r,14px);background:var(--card,var(--panel,#141824))"><div style="min-width:0;overflow-wrap:anywhere"><dt style="font-size:12.5px;font-weight:600;color:var(--muted,var(--dim,#9aa3b8));margin:0 0 4px">Industry or use</dt><dd style="margin:0;color:var(--text,#e8ebf2)">Voice and chat receptionist for hotels and dental clinics</dd></div><div style="min-width:0;overflow-wrap:anywhere"><dt style="font-size:12.5px;font-weight:600;color:var(--muted,var(--dim,#9aa3b8));margin:0 0 4px">My role</dt><dd style="margin:0;color:var(--text,#e8ebf2)">Built the Agent Receptionist</dd></div><div style="min-width:0;overflow-wrap:anywhere"><dt style="font-size:12.5px;font-weight:600;color:var(--muted,var(--dim,#9aa3b8));margin:0 0 4px">Built with</dt><dd style="margin:0;color:var(--text,#e8ebf2)">TypeScript, Node.js, LiveKit, Postgres, Amazon Transcribe</dd></div><div style="min-width:0;overflow-wrap:anywhere"><dt style="font-size:12.5px;font-weight:600;color:var(--muted,var(--dim,#9aa3b8));margin:0 0 4px">Status</dt><dd style="margin:0;color:var(--text,#e8ebf2)">Production system; public live showcase</dd></div></dl>
 <div class="cta">
 <a class="btn primary" href="https://github.com/usmamalik345/agent-receptionist" rel="noopener">Source on GitHub</a>
-<a class="btn" href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">Live showcase: hotel</a>
-<a class="btn" href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">Live showcase: dental</a>
+<a class="btn" href="https://agent-receptionist.vercel.app/r/palm-oasis-hospitality" rel="noopener">Live showcase: hotel</a>
+<a class="btn" href="https://agent-receptionist.vercel.app/r/brightsmile-dental-clinic" rel="noopener">Live showcase: dental</a>
+</div>
+</div>
+</section>
+
+<section style="padding:40px 0">
+<div class="wrap">
+<h2>See Agent Receptionist</h2>
+<figure class="vidbox" style="margin:20px 0;border:1px solid var(--line,#222839);border-radius:var(--r,14px);background:var(--card,var(--panel,#141824));overflow:hidden;max-width:860px"><video controls preload="metadata" playsinline poster="/assets/agent-receptionist-demo-poster.jpg" width="1280" height="720" aria-label="Agent Receptionist demo video" style="display:block;width:100%;height:auto;aspect-ratio:16/9"><source src="/assets/agent-receptionist-demo.mp4" type="video/mp4"></video><figcaption style="padding:10px 14px;font-size:14px;color:var(--muted,var(--dim,#9aa3b8));border-top:1px solid var(--line,#222839)">A 73-second walkthrough of the Agent Receptionist case study and live demo with fictional businesses.</figcaption></figure>
+<div class="grid g2" style="align-items:start">
+<figure style="margin:20px 0;border:1px solid var(--line,#222839);border-radius:var(--r,14px);background:var(--card,var(--panel,#141824));overflow:hidden"><img src="/assets/agent-receptionist-dental-chat-demo.webp" alt="Agent Receptionist chat for the demo dental clinic BrightSmile Dental Clinic, with suggested questions" width="1280" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption style="padding:10px 14px;font-size:14px;color:var(--muted,var(--dim,#9aa3b8));border-top:1px solid var(--line,#222839)">Dental clinic chat. Demo with synthetic data.</figcaption></figure>
+<figure style="margin:20px 0;border:1px solid var(--line,#222839);border-radius:var(--r,14px);background:var(--card,var(--panel,#141824));overflow:hidden"><img src="/assets/agent-receptionist-hotel-chat-demo.webp" alt="Agent Receptionist chat for the demo resort Palm Oasis Resort and Dining, with suggested reservation questions" width="1280" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption style="padding:10px 14px;font-size:14px;color:var(--muted,var(--dim,#9aa3b8));border-top:1px solid var(--line,#222839)">Hotel and resort chat. Demo with synthetic data.</figcaption></figure>
 </div>
 </div>
 </section>
@@ -191,7 +203,7 @@
 <h2>Twenty-two sample tenants, and two that use public facts</h2>
 <p>The repository ships with 22 sample tenants, 11 hotels and 11 dental clinics. Twenty are fictional. Their names, addresses and phone numbers sit in the 555-01xx and Ofcom drama ranges.</p>
 <p>The other two were built from public facts. <a href="https://erth.ae/" rel="noopener">Erth Abu Dhabi</a> uses facts from erth.ae. <a href="https://www.mmdentalcare.co.uk/" rel="noopener">MM Dental Care</a> uses facts from mmdentalcare.co.uk. Where a fact is not published, the field is <code>null</code> and the agent says the team will confirm it. Erth room rates are one of those unpublished facts. The MM Dental Care check-up price is another. Nothing is invented to fill the gap.</p>
-<p>The live showcase at <a href="https://agent-receptionist.vercel.app" rel="noopener">agent-receptionist.vercel.app</a> shows the same engine. Its consoles are the <a href="https://agent-receptionist.vercel.app/dashboard?biz=hotel" rel="noopener">hotel console</a> and the <a href="https://agent-receptionist.vercel.app/dashboard?biz=dental" rel="noopener">dental console</a>. On Vercel the console runs the orchestrator in the browser with the deterministic mock responder, so no API key reaches the browser. Real model answers need the API server.</p>
+<p>The live showcase at <a href="https://agent-receptionist.vercel.app" rel="noopener">agent-receptionist.vercel.app</a> shows the same engine. Its chat demos are the <a href="https://agent-receptionist.vercel.app/r/palm-oasis-hospitality" rel="noopener">hotel chat demo</a> and the <a href="https://agent-receptionist.vercel.app/r/brightsmile-dental-clinic" rel="noopener">dental chat demo</a>. Both demos use fictional businesses and send each message to a server API.</p>
 </div>
 </section>
 

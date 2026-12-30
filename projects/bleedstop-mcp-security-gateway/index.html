@@ -202,7 +202,7 @@
 <section>
 <div class="wrap">
 <h2>Architecture: one gateway in front of every MCP server</h2>
-<p>The gateway is a proxy. An HTTP client talks to <code>POST /mcp/:server</code> using streamable HTTP JSON-RPC, and a stdio client uses <code>bin/mcp-gateway-stdio.js</code>. Neither the agent nor the upstream server needs to change. It is part of BleedStop, the cost and security guard described in the <a href="/bleedstop.html">BleedStop case study</a>, so a tool call also goes through the same budget decision as any other spend.</p>
+<p>The gateway is a proxy. An HTTP client talks to <code>POST /mcp/:server</code> using streamable HTTP JSON-RPC, and a stdio client uses <code>bin/mcp-gateway-stdio.js</code>. Neither the agent nor the upstream server needs to change. For a separate measurement of the stdio transport alone, see my <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a>. It is part of BleedStop, the cost and security guard described in the <a href="/bleedstop.html">BleedStop case study</a>, so a tool call also goes through the same budget decision as any other spend.</p>
 <pre><code>MCP client or agent
       |  tools/list, tools/call (JSON-RPC)
       v

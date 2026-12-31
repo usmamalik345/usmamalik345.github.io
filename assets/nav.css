@@ -1,0 +1,100 @@
+/* Shared navigation: mobile menu, Services dropdown, back links, end-of-page services.
+   Loaded by /assets/nav.js on every page. Uses each page's own colour variables. */
+:root{--nv-bg:var(--bg,#0b0d12);--nv-elev:var(--bg-elev,var(--card,var(--panel,#141824)));--nv-text:var(--text,#e8ebf0);--nv-muted:var(--muted,var(--dim,#8b93a7));--nv-line:var(--line,#1c2230);--nv-accent:var(--teal,var(--accent,#5eead4));--nv-accent-dim:var(--teal-dim,var(--accent-dim,rgba(94,234,212,.12)))}
+
+/* Menu button */
+.nv-btn{display:none;width:44px;height:44px;flex:0 0 44px;place-items:center;padding:0;margin:0;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--nv-text)}
+.nv-btn:hover{color:var(--nv-accent)}
+.nv-btn:focus-visible,.nv-svc-toggle:focus-visible,.nv-drawer a:focus-visible,.nv-drop a:focus-visible,.nv-back a:focus-visible,.nv-services summary:focus-visible,.nv-services a:focus-visible{outline:2px solid var(--nv-accent);outline-offset:2px}
+.nv-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+header .nv-tools{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+
+/* Services dropdown (desktop) */
+.nv-svc{position:relative;display:inline-flex;align-items:center}
+.nv-svc-toggle{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:2px;padding:0;background:none;border:0;border-radius:6px;cursor:pointer;color:inherit}
+.nv-svc-toggle:hover{color:var(--nv-accent);background:var(--nv-accent-dim)}
+.nv-svc-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.nv-svc-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nv-drop{position:absolute;top:calc(100% + 10px);right:-8px;z-index:80;width:340px;max-width:calc(100vw - 24px);padding:8px;background:var(--nv-elev);border:1px solid var(--nv-line);border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.28);text-align:left}
+.nv-drop[hidden]{display:none}
+.nv-drop ul{list-style:none;margin:0;padding:0;display:block}
+.nv-drop li{display:block;margin:0}
+.nv-drop a{display:block;padding:9px 12px;border-radius:8px;color:var(--nv-text);text-decoration:none;font-size:15px;line-height:1.35;white-space:normal}
+.nv-drop a:hover,.nv-drop a:focus-visible{background:var(--nv-accent-dim);text-decoration:none}
+.nv-drop a[aria-current="page"]{color:var(--nv-accent)}
+.nv-drop a small{display:block;margin-top:2px;color:var(--nv-muted);font-size:13px;font-weight:400}
+.nv-drop .nv-drop-all{border-top:1px solid var(--nv-line);margin-top:6px;padding-top:6px}
+.nv-drop .nv-drop-all a{color:var(--nv-accent);font-weight:600}
+
+/* Drawer (mobile / tablet) */
+.nv-backdrop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.nv-backdrop.is-open{opacity:1;visibility:visible}
+.nv-drawer{position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(84vw,340px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 18px 28px;background:var(--nv-elev);border-left:1px solid var(--nv-line);transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;color:var(--nv-text);font-family:inherit}
+.nv-drawer.is-open{transform:translateX(0);visibility:visible;transition:transform .25s ease,visibility 0s}
+.nv-drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:600;font-size:16px}
+.nv-drawer .nv-close{display:grid}
+.nv-drawer ul{list-style:none;margin:0;padding:0;display:block}
+.nv-drawer li{display:block;margin:0}
+.nv-drawer a{display:flex;align-items:center;min-height:48px;padding:6px 10px;border-radius:8px;color:var(--nv-text);font-size:18px;font-weight:500;text-decoration:none}
+.nv-drawer a:hover{text-decoration:none;color:var(--nv-accent)}
+.nv-drawer a[aria-current="page"]{color:var(--nv-accent);background:var(--nv-accent-dim)}
+.nv-drawer .nv-svc-row{display:flex;align-items:center}
+.nv-drawer .nv-svc-row>a{flex:1 1 auto}
+.nv-drawer .nv-svc-toggle{width:44px;height:44px;margin:0}
+.nv-drawer .nv-svc-toggle svg{width:18px;height:18px}
+.nv-drawer .nv-sub{margin:2px 0 6px 10px;padding-left:10px;border-left:2px solid var(--nv-line)}
+.nv-drawer .nv-sub[hidden]{display:none}
+.nv-drawer .nv-sub a{min-height:44px;font-size:16px;font-weight:400}
+.nv-drawer .nv-mail{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:18px;padding:10px 16px;border:1px solid var(--nv-accent);border-radius:8px;color:var(--nv-accent);font-size:16px;font-weight:600}
+body.nv-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.nv-drawer,.nv-backdrop,.nv-svc-toggle svg{transition:none}}
+
+/* Back link on inner pages */
+.nv-back{margin:0 0 14px;font-size:15px}
+.nv-back a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 0;color:var(--nv-accent);font-weight:500}
+.crumbs + .nv-back,.nv-back + .crumbs{margin-top:-6px}
+
+/* Services at the end of each page */
+.nv-services{border-top:1px solid var(--nv-line);padding:28px 0 34px;color:var(--nv-text)}
+.nv-services .nv-in{max-width:var(--max,1080px);margin:0 auto;padding:0 24px}
+.nv-services details{border:1px solid var(--nv-line);border-radius:14px;background:var(--nv-elev)}
+.nv-services summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;cursor:pointer;list-style:none;font-size:17px;font-weight:600;border-radius:14px}
+.nv-services summary::-webkit-details-marker{display:none}
+.nv-services summary .nv-hint{font-weight:400;font-size:14px;color:var(--nv-muted)}
+.nv-services summary .nv-sum-l{display:flex;flex-direction:column;gap:2px}
+.nv-services summary .nv-chev{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.nv-services details[open] summary .nv-chev{transform:rotate(180deg)}
+.nv-services .nv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:4px 18px 6px}
+.nv-services .nv-grid a{display:block;padding:12px 14px;border:1px solid var(--nv-line);border-radius:10px;color:var(--nv-text);text-decoration:none;min-height:44px}
+.nv-services .nv-grid a:hover{border-color:var(--nv-accent);text-decoration:none}
+.nv-services .nv-grid a[aria-current="page"]{border-color:var(--nv-accent)}
+.nv-services .nv-grid b{display:block;font-size:15.5px;color:var(--nv-accent);font-weight:600}
+.nv-services .nv-grid span{display:block;margin-top:3px;font-size:14px;color:var(--nv-muted);line-height:1.45}
+.nv-services .nv-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px 18px}
+.nv-services .nv-cta a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--nv-line);border-radius:10px;color:var(--nv-text);font-weight:600;font-size:15px;text-decoration:none}
+.nv-services .nv-cta a.nv-primary{background:var(--nv-accent);border-color:var(--nv-accent);color:var(--nv-bg)}
+.nv-services .nv-cta a:hover{text-decoration:none;border-color:var(--nv-accent)}
+@media (max-width:640px){.nv-services .nv-grid{grid-template-columns:1fr}.nv-services .nv-in{padding:0 18px}}
+
+/* Footer links: easier to tap */
+footer a{display:inline-block;padding:6px 2px;line-height:1.5}
+
+/* Below 1080px inner pages put the nav on its own row; replace it with the menu button */
+@media (max-width:1079px){
+  header.site nav.nv-hide,header.top nav.nv-hide{display:none!important}
+  .nv-btn{display:grid}
+  header.site .wrap:has(> .nv-tools),header.top .wrap:has(> .nv-tools){grid-template-columns:minmax(0,1fr) auto!important}
+  header.site .wrap > .nv-tools,header.top .wrap > .nv-tools{grid-column:2!important;grid-row:1!important}
+  header .nv-tools #theme-btn{grid-column:auto!important;grid-row:auto!important}
+}
+@media (min-width:1080px){.nv-drawer,.nv-backdrop{display:none!important}}
+
+/* Homepage: it already has a drawer up to 900px; add the Services toggles */
+.nv-home .nv-svc-toggle{color:var(--text)}
+.nv-home .drawer .nv-sub a{font-size:17px}
+.nv-home .drawer .nv-sub{list-style:none;margin:0 0 0 4px;padding-left:14px;border-left:2px solid var(--line)}
+@media (min-width:901px){.nv-home .nv-btn{display:none!important}}
+
+/* Homepage drawer: keep the opened menu above the header and clear of the fixed header */
+.nv-home .drawer{z-index:95;padding-top:76px}
+.nv-home .backdrop{z-index:90}

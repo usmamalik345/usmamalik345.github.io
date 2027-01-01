@@ -41,8 +41,10 @@
       "url": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html",
       "mainEntityOfPage": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html",
       "datePublished": "2026-12-22T11:30:00+05:00",
-      "dateModified": "2026-12-22T11:30:00+05:00",
-      "author": { "@id": "https://osamamalik.me/#person" },
+      "dateModified": "2027-01-01",
+      "author": {
+        "@id": "https://osamamalik.me/#person"
+      },
       "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
     },
     {
@@ -88,6 +90,30 @@
             "@type": "Answer",
             "text": "Osama Malik, an AI Agent Engineer in Islamabad, Pakistan. The published run used Python 3.13.5, stdlib only, on an Intel Xeon with 8 vCPUs and Linux, command python3 rag_chunk_bench.py --retriever all --runs 10. Results dated 20 Dec 2026; this write-up is 22 Dec 2026."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "What chunk size should I start with for Markdown RAG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On this corpus, recursive-500 is the starting point for accuracy: a 500-character target with up to 80 characters of overlap. Its actual chunks ranged from 247 to 498 characters. Measure on your own documents before settling on a size, because the carry-over text means recursive chunks are not strictly capped at 500 characters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which strategy returns the least text to the LLM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "heading-600 returned the smallest top-three results on average: 723.3 characters with BM25 and 715.3 with TF-IDF. Check the answers on your own documents before trading Recall@1 for shorter context."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does rag-chunk-bench need an API key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It runs locally with the Python 3 standard library and uses BM25 and TF-IDF. The five included unit tests run with python3 -m unittest -v test_bench.py."
+          }
         }
       ]
     },
@@ -95,9 +121,24 @@
       "@type": "BreadcrumbList",
       "@id": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html#breadcrumbs",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://osamamalik.me/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://osamamalik.me/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "RAG chunking strategy benchmark", "item": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://osamamalik.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://osamamalik.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RAG chunking strategy benchmark",
+          "item": "https://osamamalik.me/blog/rag-chunking-strategy-benchmark.html"
+        }
       ]
     }
   ]
@@ -126,12 +167,12 @@
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / RAG chunking</div>
 <p class="lead">On this corpus, <code>recursive-500</code> won the RAG chunking benchmark: 97.5% Recall@1, 100.0% Recall@3, and 0.9875 MRR@5 on both BM25 and TF-IDF, with 100.0% span integrity. Small <code>fixed-300</code> chunks split 7.5% of answer spans and dropped heading-dependent Recall@1 to 50.0%. <code>heading-600</code> cut average chunk size by 37% (241.0 vs 384.4 chars). Measured with rag-chunk-bench on 20 Dec 2026. One published table on a shared Linux box.</p>
-<p class="post-meta"><time datetime="2026-12-22">22 Dec 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
+<p class="post-meta"><time datetime="2026-12-22">22 Dec 2026</time> · Updated <time datetime="2027-01-01">1 Jan 2027</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>Which RAG chunking strategy keeps the answer in one piece?</h1>
 <div id="facts">
 <span class="eyebrow">In short</span>
 <h2>Which RAG chunking strategy won the benchmark?</h2>
-<p>Accuracy winner: <code>recursive-500</code>. I am Osama Malik (also written Usama Malik), an AI Agent Engineer in Islamabad, Pakistan. The bench is <a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">rag-chunk-bench</a>, an MIT-licensed, zero-dependency Python 3 CLI, run as <code>python3 rag_chunk_bench.py --retriever all --runs 10</code>. Retrievers are BM25 (k1=1.5, b=0.75) and TF-IDF. Corpus: 10 Markdown docs, 40 QA queries, 14 heading-dependent (the heading names the plan or component; the body says "this tier" or omits the subject).</p>
+<p>RAG chunking is the step in retrieval-augmented generation (RAG) that splits documents into smaller passages before indexing and retrieval. Accuracy winner: <code>recursive-500</code>. I am Osama Malik (also written Usama Malik), an AI Agent Engineer in Islamabad, Pakistan. The bench is <a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">rag-chunk-bench</a>, an MIT-licensed, zero-dependency Python 3 CLI, run as <code>python3 rag_chunk_bench.py --retriever all --runs 10</code>. Retrievers are BM25 (k1=1.5, b=0.75) and TF-IDF. Corpus: 10 Markdown docs, 40 QA queries, 14 heading-dependent (the heading names the plan or component; the body says "this tier" or omits the subject).</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Strategy</th><th>Chunks</th><th>Avg chars</th><th>Span integrity</th><th>BM25 R@1</th><th>TF-IDF R@1</th><th>BM25 MRR@5</th><th>Heading-dep R@1 (BM25)</th></tr></thead>
 <tbody>
@@ -156,6 +197,21 @@
 <p><a href="https://github.com/usmamalik345/rag-chunk-bench" rel="noopener">rag-chunk-bench</a> is MIT licensed and uses the Python 3 standard library only. This run used Python 3.13.5 on an Intel Xeon with 8 vCPUs and Linux: <code>python3 rag_chunk_bench.py --retriever all --runs 10</code>. Listed on the <a href="/open-source.html">open source</a> page. Related timing: <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a>. Related model test: my <a href="/blog/llm-tool-calling-benchmark-groq.html">LLM tool calling benchmark on Groq</a> compares tool selection and argument accuracy across three models.</p>
 <p>The ten documents are <code>api-rate-limits</code>, <code>billing-refunds</code>, <code>webhooks-delivery</code>, <code>voice-agent-ops</code>, <code>rag-indexing-guide</code>, <code>mcp-server-security</code>, <code>auth-sso-setup</code>, <code>sla-incident-response</code>, <code>agent-eval-harness</code>, and <code>pos-offline-sync</code>. Span integrity asks whether the exact <code>answer_span</code> still lives in one chunk of the named <code>doc_id</code>. Recall@k asks whether a retrieved chunk from that document contains the span in the top k. MRR@5 is mean reciprocal rank, capped at 5. Heading-dependent Recall@1 is Recall@1 on the 14 heading-dependent queries.</p>
 <p>Seven strategies ran: <code>fixed-300</code> (300 chars, 0 overlap), <code>fixed-300-ov60</code> (300 chars, 60-char overlap), <code>fixed-600</code> (600 chars, 0 overlap), <code>fixed-600-ov120</code> (600 chars, 120-char overlap), <code>sentence-500</code> (500-char target, 1-sentence overlap), <code>recursive-500</code> (500-char target, 80-char overlap, paragraph- and sentence-aware), and <code>heading-600</code> (600-char target, prepends <code>[Doc Title &gt; Section Heading]</code>). Index p50 is the median of 10 timings. Accuracy is scored on the first pass. A custom corpus uses <code>python3 rag_chunk_bench.py --corpus-dir ./docs --queries ./queries.json --retriever all</code>. Each <code>queries.json</code> entry needs <code>id</code>, <code>query</code>, <code>doc_id</code>, and <code>answer_span</code>.</p>
+<h3>What hardware, software, and sample sizes were used?</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Setup item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Original measurement</td><td>20 Dec 2026 (PKT)</td></tr>
+<tr><td>Follow-up analysis</td><td>1 Jan 2027 (PKT), same bundled corpus and benchmark code</td></tr>
+<tr><td>Hardware and OS</td><td>Intel(R) Xeon(R) Processor, 8 logical CPUs, shared Linux box (Linux 6.12.115+ for the follow-up)</td></tr>
+<tr><td>Software</td><td>Python 3.13.5, standard library only; follow-up run at <a href="https://github.com/usmamalik345/rag-chunk-bench/tree/692427ab7b28e1683b530f9d45a74fe44492f9ae" rel="noopener">commit 692427a</a></td></tr>
+<tr><td>Corpus</td><td>10 Markdown documents, 1,600 whitespace-separated words, 10,575 characters; each document 878–1,269 characters</td></tr>
+<tr><td>Queries</td><td>40: 24 <code>fact</code>, 14 <code>heading_dependent</code>, and 2 <code>multi_sentence</code></td></tr>
+<tr><td>Configurations</td><td>7 original strategies × 2 retrievers (BM25 and TF-IDF) = 14; 7 additional strategies on both retrievers added on 1 Jan 2027</td></tr>
+<tr><td>Timing samples</td><td>10 index builds and 10 × 40 = 400 timed queries per configuration; accuracy scored on the first pass</td></tr>
+<tr><td>Tokenization</td><td>Lowercased text matched with <code>[a-z0-9][a-z0-9_.-]*</code>; no stop-word removal or stemming</td></tr>
+</tbody></table></div>
+<p>The CLI defaults to 5 runs, so pass <code>--runs 10</code> to match this setup. Index time includes chunking. Query percentiles use linear interpolation between ordered samples. Both retrievers return only chunks with a score above zero, up to five results.</p>
 </div>
 </section>
 
@@ -172,16 +228,17 @@
 <tr><td>bm25</td><td>fixed-600-ov120</td><td>23</td><td>527.0</td><td>100.0%</td><td>95.0%</td><td>100.0%</td><td>100.0%</td><td>0.9750</td><td>92.9%</td><td>0.703</td><td>0.018</td><td>0.029</td></tr>
 <tr><td>bm25</td><td>sentence-500</td><td>29</td><td>392.1</td><td>100.0%</td><td>95.0%</td><td>100.0%</td><td>100.0%</td><td>0.9750</td><td>92.9%</td><td>0.878</td><td>0.021</td><td>0.034</td></tr>
 <tr><td>bm25</td><td>recursive-500</td><td>32</td><td>384.4</td><td>100.0%</td><td>97.5%</td><td>100.0%</td><td>100.0%</td><td>0.9875</td><td>92.9%</td><td>0.796</td><td>0.023</td><td>0.039</td></tr>
-<tr><td>bm25</td><td>heading-600</td><td>49</td><td>241.0</td><td>100.0%</td><td>92.5%</td><td>97.5%</td><td>97.5%</td><td>0.9550</td><td>92.9%</td><td>0.807</td><td>0.032</td><td>0.054</td></tr>
+<tr><td>bm25</td><td>heading-600</td><td>49</td><td>241.0</td><td>100.0%</td><td>92.5%</td><td>97.5%</td><td>100.0%</td><td>0.9550</td><td>92.9%</td><td>0.807</td><td>0.032</td><td>0.054</td></tr>
 <tr><td>tfidf</td><td>fixed-300</td><td>40</td><td>263.9</td><td>92.5%</td><td>77.5%</td><td>92.5%</td><td>92.5%</td><td>0.8458</td><td>50.0%</td><td>0.929</td><td>0.036</td><td>0.051</td></tr>
 <tr><td>tfidf</td><td>fixed-300-ov60</td><td>48</td><td>267.3</td><td>97.5%</td><td>75.0%</td><td>97.5%</td><td>97.5%</td><td>0.8625</td><td>50.0%</td><td>1.100</td><td>0.042</td><td>0.061</td></tr>
 <tr><td>tfidf</td><td>fixed-600</td><td>21</td><td>503.0</td><td>100.0%</td><td>90.0%</td><td>100.0%</td><td>100.0%</td><td>0.9500</td><td>85.7%</td><td>0.834</td><td>0.022</td><td>0.031</td></tr>
 <tr><td>tfidf</td><td>fixed-600-ov120</td><td>23</td><td>527.0</td><td>100.0%</td><td>95.0%</td><td>100.0%</td><td>100.0%</td><td>0.9750</td><td>92.9%</td><td>0.918</td><td>0.025</td><td>0.034</td></tr>
 <tr><td>tfidf</td><td>sentence-500</td><td>29</td><td>392.1</td><td>100.0%</td><td>97.5%</td><td>100.0%</td><td>100.0%</td><td>0.9875</td><td>92.9%</td><td>1.113</td><td>0.028</td><td>0.040</td></tr>
 <tr><td>tfidf</td><td>recursive-500</td><td>32</td><td>384.4</td><td>100.0%</td><td>97.5%</td><td>100.0%</td><td>100.0%</td><td>0.9875</td><td>92.9%</td><td>1.019</td><td>0.030</td><td>0.042</td></tr>
-<tr><td>tfidf</td><td>heading-600</td><td>49</td><td>241.0</td><td>100.0%</td><td>90.0%</td><td>97.5%</td><td>97.5%</td><td>0.9437</td><td>85.7%</td><td>1.061</td><td>0.042</td><td>0.061</td></tr>
+<tr><td>tfidf</td><td>heading-600</td><td>49</td><td>241.0</td><td>100.0%</td><td>90.0%</td><td>97.5%</td><td>100.0%</td><td>0.9437</td><td>85.7%</td><td>1.061</td><td>0.042</td><td>0.061</td></tr>
 </tbody></table></div>
 <p><code>fixed-300</code> is the weak floor: 92.5% span integrity, 80.0% BM25 Recall@1, 77.5% TF-IDF Recall@1, and 50.0% heading-dependent Recall@1 on both retrievers. <code>fixed-600</code> restores 100.0% span integrity. <code>fixed-600-ov120</code> reaches 95.0% Recall@1 and 0.9750 MRR@5 on both retrievers. <code>sentence-500</code> matches <code>recursive-500</code> on TF-IDF (97.5% Recall@1, 0.9875 MRR@5) and trails it on BM25 Recall@1 (95.0% vs 97.5%). <code>heading-600</code> has 49 chunks, a 241.0-char average, and 97.5% Recall@3. Query p99 stays at or under 0.061 ms. BM25 index p50 sits in 0.645–0.878 ms against TF-IDF 0.834–1.113 ms.</p>
+<p>Correction, 1 Jan 2027: the 20 Dec 2026 table listed <code>heading-600</code> Recall@5 as 97.5% for both retrievers. The follow-up run measured 100.0% (40 of 40) for both. Query q10, "What time UTC do monthly invoices lock?", returned its answer at rank 5 with BM25 and rank 4 with TF-IDF. The originally recorded MRR@5 values, 0.9550 and 0.9437, already account for those ranks, so the two Recall@5 cells above are now corrected. Every other original accuracy value matched the follow-up run.</p>
 </div>
 </section>
 
@@ -202,6 +259,92 @@
 </div>
 </section>
 
+<section id="query-analysis">
+<div class="wrap">
+<h2>Which queries did each RAG chunking strategy miss?</h2>
+<p>In the 1 Jan 2027 per-query analysis, 25 of the 40 queries returned the correct answer at rank 1 in all 14 original configurations. <code>recursive-500</code> missed rank 1 on only one query with either retriever: q24, "What auth protocol do remote Streamable HTTP MCP servers require?" The answer, "short-lived OAuth 2.1 bearer tokens", was in the second result. The first result came from the same <code>mcp-server-security</code> document and ended at the "Streamable HTTP Authentication" heading, just before the answer.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Strategy</th><th>BM25 facts R@1</th><th>BM25 heading R@1</th><th>TF-IDF facts R@1</th><th>TF-IDF heading R@1</th><th>Answer spans split across chunks</th></tr></thead>
+<tbody>
+<tr><td><code>fixed-300</code></td><td>23/24</td><td>7/14</td><td>22/24</td><td>7/14</td><td><code>q06</code>, <code>q11</code>, <code>q23</code></td></tr>
+<tr><td><code>fixed-300-ov60</code></td><td>22/24</td><td>8/14</td><td>22/24</td><td>7/14</td><td><code>q34</code></td></tr>
+<tr><td><code>fixed-600</code></td><td>21/24</td><td>12/14</td><td>22/24</td><td>12/14</td><td>None</td></tr>
+<tr><td><code>fixed-600-ov120</code></td><td>23/24</td><td>13/14</td><td>23/24</td><td>13/14</td><td>None</td></tr>
+<tr><td><code>sentence-500</code></td><td>23/24</td><td>13/14</td><td>24/24</td><td>13/14</td><td>None</td></tr>
+<tr><td><code>recursive-500</code></td><td>24/24</td><td>13/14</td><td>24/24</td><td>13/14</td><td>None</td></tr>
+<tr><td><code>heading-600</code></td><td>22/24</td><td>13/14</td><td>22/24</td><td>12/14</td><td>None</td></tr>
+</tbody></table></div>
+
+<p>The heading-dependent questions are where <code>fixed-300</code> lost the most: BM25 placed 23 of 24 fact questions first, but only 7 of 14 heading-dependent questions. Its three split answers were q06 (annual refund window), q11 (webhook retry schedule), and q23 (where stdio MCP servers send diagnostic logs).</p>
+<p>Adding 60 characters of overlap repaired those three answers and moved each to rank 2, but it split a different one: q34, the two-part agent evaluation release gate. On BM25, moving from <code>fixed-300</code> to <code>fixed-300-ov60</code> gained 3 rank-1 answers (<code>q03</code>, <code>q07</code>, <code>q28</code>) and lost 4 (<code>q04</code>, <code>q18</code>, <code>q27</code>, <code>q34</code>), a net change from 32 to 31 of 40. Both multi-sentence queries were found at rank 1 by every original configuration except this overlap case with q34.</p>
+</div>
+</section>
+
+<section id="context-size">
+<div class="wrap">
+<h2>How much text does each strategy return in the top three chunks?</h2>
+<p>With BM25, the top three <code>heading-600</code> chunks contained 723.3 characters on average, compared with 1,177.7 for <code>recursive-500</code>, which is 38.6% less. The original 37% figure compares average chunk sizes across the whole index; this measurement averages the characters actually returned for each of the 40 queries.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Strategy</th><th>Chunks</th><th>Chunk length range (chars)</th><th>Total indexed characters</th><th>BM25 avg top-3 chars</th><th>TF-IDF avg top-3 chars</th></tr></thead>
+<tbody>
+<tr><td><code>fixed-300</code></td><td>40</td><td>60–300</td><td>10,557</td><td>828.6</td><td>821.1</td></tr>
+<tr><td><code>fixed-300-ov60</code></td><td>48</td><td>68–300</td><td>12,832</td><td>836.8</td><td>830.5</td></tr>
+<tr><td><code>fixed-600</code></td><td>21</td><td>68–600</td><td>10,563</td><td>1,543.7</td><td>1,504.0</td></tr>
+<tr><td><code>fixed-600-ov120</code></td><td>23</td><td>144–600</td><td>12,122</td><td>1,648.6</td><td>1,634.9</td></tr>
+<tr><td><code>sentence-500</code></td><td>29</td><td>168–499</td><td>11,371</td><td>1,232.2</td><td>1,216.5</td></tr>
+<tr><td><code>recursive-500</code></td><td>32</td><td>247–498</td><td>12,300</td><td>1,177.7</td><td>1,168.5</td></tr>
+<tr><td><code>heading-600</code></td><td>49</td><td>145–336</td><td>11,811</td><td>723.3</td><td>715.3</td></tr>
+</tbody></table></div>
+
+<p><code>heading-600</code> starts a separate chunk at each Markdown heading and does not merge neighboring sections. That is why its longest chunk was 336 characters even though its limit is 600. The shorter retrieved context still comes with lower Recall@1 than <code>recursive-500</code>: 92.5% versus 97.5% on BM25. Total indexed characters count every chunk, so overlap and repeated heading prefixes increase them. These are character counts, not LLM token counts.</p>
+</div>
+</section>
+
+<section id="extra-configurations">
+<div class="wrap">
+<h2>Does a larger chunk size improve RAG retrieval?</h2>
+<p>Not consistently. On 1 Jan 2027 I ran seven additional configurations on the same 40 queries, and none beat <code>recursive-500</code> on either retriever. <code>recursive-800</code> tied it on TF-IDF but scored 92.5% Recall@1 on BM25.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Strategy</th><th>Configuration</th><th>Chunks</th><th>Avg chars</th><th>Span integrity</th><th>BM25 R@1</th><th>TF-IDF R@1</th><th>R@3 (both)</th><th>Heading R@1 (both)</th></tr></thead>
+<tbody>
+<tr><td><code>recursive-500</code> (reference)</td><td>Recursive 500-char target, 80-char overlap</td><td>32</td><td>384.4</td><td>100.0%</td><td>97.5%</td><td>97.5%</td><td>100.0%</td><td>92.9%</td></tr>
+<tr><td><code>fixed-400</code></td><td>Fixed 400 chars, no overlap</td><td>31</td><td>340.6</td><td>92.5%</td><td>87.5%</td><td>85.0%</td><td>92.5%</td><td>85.7%</td></tr>
+<tr><td><code>fixed-800</code></td><td>Fixed 800 chars, no overlap</td><td>20</td><td>528.0</td><td>97.5%</td><td>92.5%</td><td>92.5%</td><td>97.5%</td><td>92.9%</td></tr>
+<tr><td><code>fixed-1000</code></td><td>Fixed 1,000 chars, no overlap</td><td>17</td><td>621.4</td><td>97.5%</td><td>95.0%</td><td>92.5%</td><td>95.0%</td><td>92.9%</td></tr>
+<tr><td><code>recursive-300</code></td><td>Recursive 300-char target, 80-char overlap</td><td>58</td><td>247.4</td><td>100.0%</td><td>90.0%</td><td>90.0%</td><td>100.0%</td><td>78.6%</td></tr>
+<tr><td><code>recursive-500-ov0</code></td><td>Recursive 500-char target, no overlap</td><td>29</td><td>363.0</td><td>100.0%</td><td>90.0%</td><td>92.5%</td><td>100.0%</td><td>85.7%</td></tr>
+<tr><td><code>recursive-800</code></td><td>Recursive 800-char target, 80-char overlap</td><td>20</td><td>567.6</td><td>100.0%</td><td>92.5%</td><td>97.5%</td><td>100.0%</td><td>92.9%</td></tr>
+<tr><td><code>sentence-500-ov0</code></td><td>Sentence 500-char target, no overlap</td><td>29</td><td>360.6</td><td>100.0%</td><td>92.5%</td><td>95.0%</td><td>100.0%</td><td>85.7%</td></tr>
+</tbody></table></div>
+
+<ul>
+<li>Increasing fixed chunks from 600 to 800 and 1,000 characters raised BM25 Recall@1 from 87.5% to 92.5% and 95.0%. However, <code>fixed-800</code> and <code>fixed-1000</code> each had 97.5% span integrity, below the 100.0% of <code>fixed-600</code>. Where a boundary falls can matter more than the nominal size.</li>
+<li><code>fixed-400</code> produced 31 chunks, almost as many as <code>recursive-500</code> (32), but reached only 87.5% BM25 and 85.0% TF-IDF Recall@1, with 92.5% span integrity.</li>
+<li>Removing the 80-character overlap from recursive-500 reduced the index from 32 to 29 chunks and BM25 Recall@1 from 97.5% to 90.0%. This differs from the small fixed chunks, where adding overlap reduced Recall@1.</li>
+<li>Removing the one-sentence overlap from sentence-500 kept 29 chunks and lowered both Recall@1 scores by 2.5 percentage points (one query).</li>
+</ul>
+</div>
+</section>
+
+<section id="query-percentiles">
+<div class="wrap">
+<h2>What were the query latency percentiles in the January rerun?</h2>
+<p>The JSON output records query p95 as well as p50 and p99. These timings are from the separate 1 Jan 2027 rerun and do not replace the 20 Dec 2026 timings above.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Strategy</th><th>BM25 p50 (ms)</th><th>BM25 p95 (ms)</th><th>BM25 p99 (ms)</th><th>TF-IDF p50 (ms)</th><th>TF-IDF p95 (ms)</th><th>TF-IDF p99 (ms)</th></tr></thead>
+<tbody>
+<tr><td><code>fixed-300</code></td><td>0.028</td><td>0.038</td><td>0.045</td><td>0.036</td><td>0.046</td><td>0.051</td></tr>
+<tr><td><code>fixed-300-ov60</code></td><td>0.032</td><td>0.044</td><td>0.052</td><td>0.042</td><td>0.055</td><td>0.060</td></tr>
+<tr><td><code>fixed-600</code></td><td>0.017</td><td>0.022</td><td>0.027</td><td>0.022</td><td>0.028</td><td>0.031</td></tr>
+<tr><td><code>fixed-600-ov120</code></td><td>0.018</td><td>0.025</td><td>0.030</td><td>0.024</td><td>0.031</td><td>0.036</td></tr>
+<tr><td><code>sentence-500</code></td><td>0.021</td><td>0.029</td><td>0.034</td><td>0.027</td><td>0.036</td><td>0.040</td></tr>
+<tr><td><code>recursive-500</code></td><td>0.026</td><td>0.040</td><td>0.046</td><td>0.030</td><td>0.040</td><td>0.043</td></tr>
+<tr><td><code>heading-600</code></td><td>0.032</td><td>0.044</td><td>0.054</td><td>0.041</td><td>0.054</td><td>0.059</td></tr>
+</tbody></table></div>
+
+</div>
+</section>
+
 <section>
 <div class="wrap">
 <h2>How should engineering teams in Pakistan and global SaaS teams choose a chunker?</h2>
@@ -218,19 +361,79 @@
 </div>
 </section>
 
+<section id="reproduce">
+<div class="wrap">
+<h2>How can you reproduce this RAG chunking benchmark?</h2>
+<p>Clone the MIT-licensed repository and run the following with Python 3. No package installation or API key is needed for the benchmark. All five unit tests passed in the 1 Jan 2027 run.</p>
+<pre><code class="language-bash">git clone https://github.com/usmamalik345/rag-chunk-bench.git
+cd rag-chunk-bench
+git checkout 692427a
+python3 -m unittest -v test_bench.py
+python3 rag_chunk_bench.py --retriever all --runs 10 --json &gt; results.json</code></pre>
+<p>Omit <code>--json</code> to print a Markdown table. To run the seven additional configurations from the same directory:</p>
+<pre><code class="language-bash">python3 - &lt;&lt;&#x27;PY&#x27;
+import rag_chunk_bench as rb
+from corpus import DOCUMENTS, QUERIES
+
+rb.STRATEGIES = {
+    &quot;fixed-400&quot;: lambda d: rb.chunk_fixed(d, 400, 0),
+    &quot;fixed-800&quot;: lambda d: rb.chunk_fixed(d, 800, 0),
+    &quot;fixed-1000&quot;: lambda d: rb.chunk_fixed(d, 1000, 0),
+    &quot;recursive-300&quot;: lambda d: rb.chunk_recursive(d, 300, 80),
+    &quot;recursive-500-ov0&quot;: lambda d: rb.chunk_recursive(d, 500, 0),
+    &quot;recursive-800&quot;: lambda d: rb.chunk_recursive(d, 800, 80),
+    &quot;sentence-500-ov0&quot;: lambda d: rb.chunk_sentence(d, 500, 0),
+}
+for retriever in (&quot;bm25&quot;, &quot;tfidf&quot;):
+    print(rb.format_markdown(rb.evaluate(DOCUMENTS, QUERIES, retriever, runs=10)))
+PY</code></pre>
+<p>For your own documents, put <code>.md</code> files directly in one directory; the loader does not search subdirectories. A custom <code>queries.json</code> is a JSON array with entries such as:</p>
+<pre><code class="language-json">[
+  {
+    &quot;id&quot;: &quot;q01&quot;,
+    &quot;query&quot;: &quot;What is the Starter plan rate limit per minute?&quot;,
+    &quot;doc_id&quot;: &quot;api-rate-limits&quot;,
+    &quot;answer_span&quot;: &quot;60 requests per minute&quot;,
+    &quot;category&quot;: &quot;heading_dependent&quot;
+  }
+]</code></pre>
+<p><code>doc_id</code> must match the filename without <code>.md</code>. The <code>category</code> field is optional and affects only the heading-dependent subset. Pass <code>--corpus-dir</code> and <code>--queries</code> together.</p>
+</div>
+</section>
+
+<section id="limitations">
+<div class="wrap">
+<h2>What are the limitations of this RAG chunking benchmark?</h2>
+<ul>
+<li>The corpus is ten short English Markdown documents bundled with the benchmark. Long PDFs, HTML pages, tables, code-heavy files, and Urdu or other non-Latin text were not tested; the tokenizer matches only lowercase ASCII letters, digits, and a few punctuation characters within tokens.</li>
+<li>Forty queries make one answer worth 2.5 percentage points. Among the original strategies, <code>recursive-500</code> led <code>sentence-500</code> by a single query on BM25 and tied it on TF-IDF. The additional configurations were chosen after seeing the original results, so they are exploratory rather than a held-out test.</li>
+<li>Chunk sizes are characters, not model tokens. The benchmark uses lexical BM25 and TF-IDF only. It does not test vector embeddings, hybrid search, reranking, or a vector database such as PostgreSQL with pgvector.</li>
+<li>Scoring is case-insensitive exact substring matching against one labeled answer span in one document. Another chunk that expresses the same fact in different words does not count.</li>
+<li>No large language model generated or judged answers, and timings come from a shared box, so latency can vary between runs.</li>
+</ul>
+<p>To test the later stages of an agent, see my <a href="/blog/llm-tool-calling-benchmark-groq.html">LLM tool calling benchmark on Groq</a>, which measured three models on 30 tasks, and my <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a>, which measured local stdio round trips. I build retrieval pipelines as a <a href="/hire/rag-developer/">RAG developer</a>, and an <a href="/hire/mcp-server-developer/">MCP server</a> can expose a retrieval function to an agent as a tool.</p>
+</div>
+</section>
+
 <section id="faq">
 <div class="wrap">
 <h2>Frequently asked questions</h2>
-<h3>Which RAG chunking strategy won this benchmark?</h3>
+<h2>Which RAG chunking strategy won this benchmark?</h2>
 <p>recursive-500 won overall accuracy: 97.5% Recall@1, 100.0% Recall@3, and 0.9875 MRR@5 on both BM25 and TF-IDF, with 100.0% span integrity and 92.9% heading-dependent Recall@1. heading-600 cut average chunk size by 37% (241.0 vs 384.4 chars).</p>
-<h3>How do I run rag-chunk-bench on my own Markdown docs?</h3>
+<h2>How do I run rag-chunk-bench on my own Markdown docs?</h2>
 <p>Run python3 rag_chunk_bench.py --corpus-dir ./docs --queries ./queries.json --retriever all. Each queries.json entry needs id, query, doc_id, and answer_span. The bundled run is python3 rag_chunk_bench.py --retriever all --runs 10. MIT, zero-dependency Python 3: https://github.com/usmamalik345/rag-chunk-bench.</p>
-<h3>Why does overlap on 300-character chunks hurt Recall@1?</h3>
+<h2>Why does overlap on 300-character chunks hurt Recall@1?</h2>
 <p>fixed-300-ov60 lifted Recall@3 from 92.5% to 97.5%, yet Recall@1 fell from 80.0% to 77.5% on BM25 and from 77.5% to 75.0% on TF-IDF, because overlapping neighbor chunks compete for rank 1.</p>
-<h3>What does heading-600 change?</h3>
+<h2>What does heading-600 change?</h2>
 <p>heading-600 prepends [Doc Title &gt; Section Heading] to each chunk. Average chunk size is 241.0 chars versus 384.4 for recursive-500, a 37% cut, with 100.0% span integrity. BM25 heading-dependent Recall@1 is 92.9%.</p>
-<h3>Who ran the benchmark?</h3>
+<h2>Who ran the benchmark?</h2>
 <p>Osama Malik, an AI Agent Engineer in Islamabad, Pakistan. The published run used Python 3.13.5, stdlib only, on an Intel Xeon with 8 vCPUs and Linux, command python3 rag_chunk_bench.py --retriever all --runs 10. Results dated 20 Dec 2026; this write-up is 22 Dec 2026.</p>
+<h2>What chunk size should I start with for Markdown RAG?</h2>
+<p>On this corpus, recursive-500 is the starting point for accuracy: a 500-character target with up to 80 characters of overlap. Its actual chunks ranged from 247 to 498 characters. Measure on your own documents before settling on a size, because the carry-over text means recursive chunks are not strictly capped at 500 characters.</p>
+<h2>Which strategy returns the least text to the LLM?</h2>
+<p>heading-600 returned the smallest top-three results on average: 723.3 characters with BM25 and 715.3 with TF-IDF. Check the answers on your own documents before trading Recall@1 for shorter context.</p>
+<h2>Does rag-chunk-bench need an API key?</h2>
+<p>No. It runs locally with the Python 3 standard library and uses BM25 and TF-IDF. The five included unit tests run with python3 -m unittest -v test_bench.py.</p>
 <aside class="card author-box">
 <h2>About the author</h2>
 <p>Osama Malik (also written Usama Malik) is an AI Agent Engineer in Islamabad, Pakistan. This note is first hand from rag-chunk-bench. <a href="/">Home</a> · <a href="/open-source.html">Open source</a> · <a href="/blog/mcp-tool-latency-benchmark.html">MCP tool latency benchmark</a> · <a href="/hire/rag-developer/">RAG developer</a> · <a href="/hire/ai-agent-engineer-islamabad/">AI Agent Engineer, Islamabad</a> · <a href="/blog/">Blog</a>.</p>

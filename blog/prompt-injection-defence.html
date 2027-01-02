@@ -41,7 +41,7 @@
       "url": "https://osamamalik.me/blog/prompt-injection-defence.html",
       "mainEntityOfPage": "https://osamamalik.me/blog/prompt-injection-defence.html",
       "datePublished": "2026-11-17T12:00:00+05:00",
-      "dateModified": "2026-12-11T12:00:00+05:00",
+      "dateModified": "2027-01-02",
       "author": { "@id": "https://osamamalik.me/#person" },
       "about": { "@id": "https://osamamalik.me/bleedstop.html#code" },
       "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
@@ -81,6 +81,14 @@
             "@type": "Answer",
             "text": "The phrase list's 96.4% is the dev set it was tuned on. The 77.5% figure is the classifier on the held out set of 80, at a 5% false positive rate. On the public deepset prompt injection set the phrase-list check scores 2 of 60. The poisoning scan missed 5 of 25 tool definitions that were subtle and polite, with no trigger phrase."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Can prompt injection be fully prevented?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by a detector alone. The phrase list missed most of the public deepset set (2 of 60 caught), and the poisoning scan missed 5 of 25 subtle tool definitions. Layers, narrow permissions and confirmation before writes limit the damage when a check misses."
+          }
         }
       ]
     },
@@ -119,7 +127,7 @@
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Prompt injection</div>
 <p class="lead">Prompt injection is an instruction planted in text the model reads as context. Osama Malik, an AI Agent Engineer in Islamabad, puts a stack of checks in front of the agent in BleedStop: a phrase list by default, an optional DeBERTa classifier, then a rules decision of ALLOW, LIMIT, CHALLENGE or DENY. On the held out set the classifier caught 77.5% of injections at a 5% false positive rate.</p>
-<p class="post-meta"><time datetime="2026-11-17">17 Nov 2026</time> · Updated <time datetime="2026-12-11">11 Dec 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
+<p class="post-meta"><time datetime="2026-11-17">17 Nov 2026</time> · Updated <time datetime="2027-01-02">2 Jan 2027</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>The prompt injection defense layers I put in front of agents</h1>
 <div id="facts">
 <span class="eyebrow">In short</span>
@@ -237,6 +245,19 @@
 </div>
 </section>
 
+<section>
+<div class="wrap">
+<h2>What should I check before trusting a prompt injection defence?</h2>
+<ul class="clean">
+<li><strong>Ask which dataset a score comes from.</strong> The same phrase list scored 96.4% on the dev set it was tuned on, 22.5% on a held out set of 80, and 2 of 60 on the public deepset prompt injection set.</li>
+<li><strong>Check what runs by default.</strong> In BleedStop the classifier is off until <code>BLEEDSTOP_DETECTOR</code> is set, so the default protection is the phrase list.</li>
+<li><strong>Treat tool output as untrusted.</strong> Instructions can arrive in a tool description or a tool result, not only in the user message. The <a href="/projects/bleedstop-mcp-security-gateway/">MCP security gateway</a> checks those paths.</li>
+<li><strong>Keep the final decision in rules.</strong> A detector score should not be the only thing that allows a spend or a write. In BleedStop, POST /decide returns ALLOW, LIMIT, CHALLENGE or DENY from rules.</li>
+<li><strong>Limit what a successful injection can do.</strong> Narrow tool permissions, confirmation before writes, and spend caps reduce the damage if an injection gets through. Agent Receptionist writes a booking only after the caller says yes.</li>
+</ul>
+</div>
+</section>
+
 <section id="faq">
 <div class="wrap">
 <h2>What are the short answers?</h2>
@@ -248,6 +269,8 @@
 <p>The phrase list is the default detector. The ONNX sidecar runs only when BLEEDSTOP_DETECTOR is classifier or both. Until that flag is set, the live demo's server check is the phrase list. The model that runs in the browser on the demo page is a demo only. It does not protect the API.</p>
 <h3>What will these layers not catch?</h3>
 <p>The phrase list's 96.4% is the dev set it was tuned on. The 77.5% figure is the classifier on the held out set of 80, at a 5% false positive rate. On the public deepset prompt injection set the phrase-list check scores 2 of 60. The poisoning scan missed 5 of 25 tool definitions that were subtle and polite, with no trigger phrase.</p>
+<h3>Can prompt injection be fully prevented?</h3>
+<p>Not by a detector alone. The phrase list missed most of the public deepset set (2 of 60 caught), and the poisoning scan missed 5 of 25 subtle tool definitions. Layers, narrow permissions and confirmation before writes limit the damage when a check misses.</p>
 <aside class="card author-box">
 <h2>About the author</h2>
 <p>Osama Malik (also written Usama Malik) is an AI agent engineer at Onlinx Solutions. This note is first hand from BleedStop. <a href="/">Home</a> · <a href="/open-source.html">Open source</a> · <a href="/portfolio-agent/case-study.html">Agent Receptionist</a> · <a href="/hire/">Hire</a>.</p>

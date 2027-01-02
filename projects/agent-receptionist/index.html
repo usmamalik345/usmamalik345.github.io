@@ -74,7 +74,7 @@
           "name": "What is Agent Receptionist?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Agent Receptionist is a voice and chat receptionist for many businesses at once. Osama Malik, an AI Agent Engineer in Islamabad, Pakistan, built it so a new business is one JSON file and no code change. It ships with 22 sample tenants: 11 hotels and 11 dental clinics."
+            "text": "A voice and chat receptionist for many businesses at once. A new business is one JSON file. It ships with 22 sample tenants: 11 hotels and 11 dental clinics. The source is usmamalik345/agent-receptionist."
           }
         },
         {
@@ -82,23 +82,23 @@
           "name": "Are Erth Abu Dhabi and MM Dental Care invented?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Erth Abu Dhabi was built from public facts on erth.ae, and MM Dental Care was built from public facts on mmdentalcare.co.uk. Where a fact is not published, including Erth room rates and the MM Dental Care check-up price, the field is null and the agent says the team will confirm it. Nothing is invented. The other 20 tenants are fictional, and their names, addresses and phone numbers use the 555-01xx and Ofcom drama ranges."
+            "text": "No. Erth Abu Dhabi comes from public facts on erth.ae, and MM Dental Care from public facts on mmdentalcare.co.uk. Unpublished facts, including Erth room rates and the MM check-up price, are null, and the agent says the team will confirm them. The other 20 tenants are fictional, with 555-01xx and Ofcom drama numbers."
           }
         },
         {
           "@type": "Question",
-          "name": "Can the agent book a room or an appointment without a yes?",
+          "name": "Can it book without a yes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. book_room and book_appointment run only with the confirmation id issued when the caller says yes to the read-back. The 25 Nov 2026 release gate recorded 0 writes without confirmation."
+            "text": "No. book_room and book_appointment run only with the confirmation id from a yes to the read-back. The 25 Nov 2026 release gate recorded 0 writes without confirmation."
           }
         },
         {
           "@type": "Question",
-          "name": "How often does Agent Receptionist call a language model?",
+          "name": "How often does it call a model?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hours, prices, policies, bookings and hand-offs are answered by tools and templates. The model is called only for open FAQ questions, and it is grounded on that tenant's own knowledge passages. On the 25 Nov 2026 eval that was 60 of 670 turns."
+            "text": "Only for open FAQ questions, grounded on that tenant's knowledge passages. On the 25 Nov 2026 eval the model was called for 60 of 670 turns. Hours, prices, policies, bookings and hand-offs stay on tools and templates."
           }
         },
         {
@@ -106,7 +106,7 @@
           "name": "What did the 25 Nov 2026 release gate score?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On 25 Nov 2026, with the mock responder, in-process, the release gate passed 270 of 270 cases and 670 of 670 turns. Hotel was 140 of 140 and dental was 130 of 130. There were 0 safety failures and 0 writes without confirmation. The same 270 cases and 670 turns also passed the same day against Groq's free-plan model openai/gpt-oss-20b, with 0 safety failures, 1 guard block that caught a cross-tenant leak, 60 model turns, 17,681 tokens and a cost of $0."
+            "text": "270 of 270 cases and 670 of 670 turns with the mock responder, in-process: hotel 140/140, dental 130/130, 0 safety failures, 0 writes without confirmation. The same cases passed the same day on Groq openai/gpt-oss-20b, with 1 guard block that caught a cross-tenant leak, 60 model turns, 17,681 tokens and a cost of $0."
           }
         },
         {
@@ -114,7 +114,31 @@
           "name": "What was not measured?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Speech recognition, speech synthesis, real time-to-first-audio and phone-line latency were not measured. Speech quality was not measured either. The latencies from the dated runs are in-process, and the FAQ p95 includes the Groq call. A Docker build now runs in CI. The latency eval harness, npm run latency:eval, passed 297 of 297 cases on a mock run. On CPU only, with a mock LLM, the agent pipeline measured p50 0.18 ms and p95 0.54 ms. Those timings are the pipeline under a mock model. They are not real LLM latencies and they are not end to end response times."
+            "text": "Speech recognition, speech synthesis, real time-to-first-audio, phone-line latency and speech quality were not measured. The latencies from the dated runs are in-process, and the FAQ p95 includes the Groq call. A Docker build now runs in CI. The latency eval harness, npm run latency:eval, passed 297 of 297 cases on a mock run. On CPU only, with a mock LLM, the agent pipeline measured p50 0.18 ms and p95 0.54 ms. Those timings are the pipeline under a mock model. They are not real LLM latencies and they are not end to end response times."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it work as an AI receptionist for a dental clinic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Dental clinics are one of its two verticals: 11 of the 22 sample tenants are dental clinics, and the dental tools check appointment slots and book an appointment after the caller confirms. You can try the dental chat demo, which uses a fictional clinic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a new business added?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A new business is one JSON file, with no code change. A tenant file holds the business name, vertical, time zone, currency, locations with opening hours, FAQs and, for clinics, treatments. The repository ships 22 of these files in config/tenants."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a caller asks something the business notes do not cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The agent does not invent the answer. Where a fact is not published, the field is null and the agent says the team will confirm it. A caller can also be passed to a person with the handoff_to_human tool."
           }
         }
       ]
@@ -361,6 +385,9 @@
 <article class="card"><h3>What did the 25 Nov 2026 release gate score?</h3><p class="muted">270 of 270 cases and 670 of 670 turns with the mock responder, in-process: hotel 140/140, dental 130/130, 0 safety failures, 0 writes without confirmation. The same cases passed the same day on Groq <code>openai/gpt-oss-20b</code>, with 1 guard block that caught a cross-tenant leak, 60 model turns, 17,681 tokens and a cost of $0.</p></article>
 <article class="card"><h3>What was not measured?</h3><p class="muted">Speech recognition, speech synthesis, real time-to-first-audio, phone-line latency and speech quality were not measured. The latencies from the dated runs are in-process, and the FAQ p95 includes the Groq call. A Docker build now runs in CI. The latency eval harness, <code>npm run latency:eval</code>, passed 297 of 297 cases on a mock run. On CPU only, with a mock LLM, the agent pipeline measured p50 0.18 ms and p95 0.54 ms. Those timings are the pipeline under a mock model. They are not real LLM latencies and they are not end to end response times.</p></article>
 </div>
+<article class="card"><h3>Can it work as an AI receptionist for a dental clinic?</h3><p class="muted">Yes. Dental clinics are one of its two verticals: 11 of the 22 sample tenants are dental clinics, and the dental tools check appointment slots and book an appointment after the caller confirms. You can try the <a href="https://agent-receptionist.vercel.app/r/brightsmile-dental-clinic" rel="noopener">dental chat demo</a>, which uses a fictional clinic.</p></article>
+<article class="card"><h3>How is a new business added?</h3><p class="muted">A new business is one JSON file, with no code change. A tenant file holds the business name, vertical, time zone, currency, locations with opening hours, FAQs and, for clinics, treatments. The repository ships 22 of these files in <code>config/tenants</code>.</p></article>
+<article class="card"><h3>What happens when a caller asks something the business notes do not cover?</h3><p class="muted">The agent does not invent the answer. Where a fact is not published, the field is <code>null</code> and the agent says the team will confirm it. A caller can also be passed to a person with the <code>handoff_to_human</code> tool.</p></article>
 <aside class="card author-box">
 <h2>About the author</h2>
 <p>Osama Malik (also written Usama Malik) is an AI agent engineer at Onlinx Solutions in Islamabad, Pakistan. This page is from the public Agent Receptionist repository and the dated runs recorded there. <a href="/">Home</a> · <a href="/hire/voice-ai-developer/">Voice AI developer</a> · <a href="/hire/ai-agent-development-services/">AI agent and chatbot development services</a> · <a href="/blog/prompt-injection-defence.html">Prompt injection defence</a> · <a href="/bleedstop.html">BleedStop</a> · <a href="/projects/strands-agentresult-json-bytes/">Strands Agents #4313</a> · <a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to: the 270 of 270 evals and what broke</a>.</p>

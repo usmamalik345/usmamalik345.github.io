@@ -41,7 +41,7 @@
       "url": "https://osamamalik.me/blog/mcp-tool-latency-benchmark.html",
       "mainEntityOfPage": "https://osamamalik.me/blog/mcp-tool-latency-benchmark.html",
       "datePublished": "2026-12-18T11:00:00+05:00",
-      "dateModified": "2026-12-18T11:00:00+05:00",
+      "dateModified": "2027-01-02",
       "author": { "@id": "https://osamamalik.me/#person" },
       "image": "https://osamamalik.me/assets/osama-malik-ai-agent-engineer.png"
     },
@@ -91,6 +91,22 @@
         },
         {
           "@type": "Question",
+          "name": "Does the benchmark give the same numbers on a rerun?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The pattern, yes; the exact milliseconds, not always. On 2 Jan 2027 three buffered reruns on the same kind of machine gave p50 values of about 0.0249 ms at 32 bytes, 0.0326 ms at 1 KB and 0.1427 ms at 16 KB, about 25% to 27% above the 13 Dec 2026 figures. The unbuffered slowdown was still large: 2.73x, 13.78x and 43.18x."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is stdio MCP latency the same as MCP latency over HTTP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This benchmark times local pipes between two processes on one machine. A remote MCP server over HTTP or SSE adds network round trips, which this benchmark does not measure."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Who ran the benchmark?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -134,7 +150,7 @@
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / MCP tool latency</div>
 <p class="lead">A buffered stdio echo in mcp-tool-latency-bench took 0.0196 ms at p50 for 32 bytes, 0.0257 ms for 1,024 bytes, and 0.1138 ms for 16,384 bytes. p99 on those sizes was 0.0387 ms, 0.0477 ms and 0.3514 ms. An earlier client opened stdout with bufsize=0, so readline() issued one read() per byte, and the 16 KB p50 became 4.4924 ms, a 39.48x slowdown. I measured this once per configuration on 13 Dec 2026 (PKT). It is indicative, not definitive.</p>
-<p class="post-meta"><time datetime="2026-12-18">18 Dec 2026</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
+<p class="post-meta"><time datetime="2026-12-18">18 Dec 2026</time> · Updated <time datetime="2027-01-02">2 Jan 2027</time> · <a href="https://osamamalik.me/">Osama Malik, AI Agent Engineer</a></p>
 <h1>The per-call latency of a stdio MCP echo</h1>
 <div id="facts">
 <span class="eyebrow">In short</span>
@@ -174,7 +190,23 @@
 <section>
 <div class="wrap">
 <h2>How was mcp-tool-latency-bench built and measured?</h2>
-<p><a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a> is MIT licensed, dependency-free, version 0.1.0, and it requires Python &gt;= 3.9. The CLI entry point is <code>mcp-latency-bench</code>. This run used Python 3.13.5 and <code>python3 -m mcp_latency_bench.cli -n 5000</code>. Payloads are 32, 1024 and 16384 bytes, or <code>--payloads 32,1024,16384</code>. I list the project on the <a href="/open-source.html">open source</a> page.</p>
+<h3>Setup and method</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Setup item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Measured</td><td>13 Dec 2026 (PKT), one run per configuration</td></tr>
+<tr><td>Follow-up rerun</td><td>2 Jan 2027 (PKT), same code at commit b74110b, same kind of machine (see <a href="#rerun">the rerun below</a>)</td></tr>
+<tr><td>Hardware and OS</td><td>Intel(R) Xeon(R) Processor, 8 logical cores, shared cloud Linux box (Linux 6.12.115+), other processes running</td></tr>
+<tr><td>Software</td><td>Python 3.13.5, standard library only, mcp-tool-latency-bench 0.1.0</td></tr>
+<tr><td>Server</td><td>Built-in echo server: <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code> for <code>echo</code>, newline-delimited JSON-RPC 2.0 over stdio</td></tr>
+<tr><td>Transport</td><td>Local OS pipes between the client process and the child server process; no network</td></tr>
+<tr><td>Payloads</td><td>32, 1,024 and 16,384 bytes of text in the <code>echo</code> arguments</td></tr>
+<tr><td>Sample size</td><td>200 warmup calls, then 5,000 measured calls per payload</td></tr>
+<tr><td>Timer</td><td><code>time.perf_counter()</code> around one request write, the response <code>readline()</code>, JSON parsing and the id and echo checks</td></tr>
+<tr><td>Percentiles</td><td>Nearest rank: <code>k = max(1, math.ceil(q / 100 * len(sorted_vals)))</code></td></tr>
+<tr><td>Configurations</td><td>Buffered stdout (default <code>subprocess.Popen</code> pipes) and unbuffered stdout (<code>bufsize=0</code>, early client)</td></tr>
+</tbody></table></div>
+<p><a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a> is MIT licensed, dependency-free, version 0.1.0, and it requires Python &gt;= 3.9. The CLI entry point is <code>mcp-latency-bench</code>. This run used Python 3.13.5 and <code>python3 -m mcp_latency_bench.cli -n 5000</code>. Payloads are 32, 1024 and 16384 bytes, or <code>--payloads 32,1024,16384</code>. I list the project on the <a href="/open-source.html">open source</a> page. For a retrieval benchmark measured the same way, with a setup table and a rerun, see my <a href="/blog/rag-chunking-strategy-benchmark.html">RAG chunking strategy benchmark</a>.</p>
 <p>The built-in server speaks newline-delimited JSON-RPC 2.0 on stdio and implements <code>initialize</code> with protocolVersion 2024-11-05, <code>tools/list</code>, and <code>tools/call</code> for echo. The timed call asserts the response id and the echoed text, so the sample is <code>tools/call</code>.</p>
 <p>One measured call writes a JSON line, flushes stdin, reads one stdout line with <code>readline()</code>, parses JSON, and checks the id and the echo. <code>time.perf_counter()</code> starts before the write and stops after the check. Warmup is 200 calls per payload. The summary is the next 5,000. Nearest rank is <code>k = max(1, math.ceil(q / 100 * len(sorted_vals)))</code>: the percentile is an observed sample.</p>
 <p>Four pytest tests pass: nearest-rank percentile, summarize ordering, a built-in server run, and markdown table formatting. They do not re-run the 13 Dec 2026 sample. <code>--server "node my_server.js"</code> times another process when it answers <code>tools/call</code> echo, and that tool's own work stays inside the number. Re-run on the machine that will host the agent before you quote the table as yours.</p>
@@ -202,6 +234,11 @@
 <div class="wrap">
 <h2>How can you benchmark your own MCP stdio server?</h2>
 <p>From a checkout of <a href="https://github.com/usmamalik345/mcp-tool-latency-bench" rel="noopener">mcp-tool-latency-bench</a> (MIT, dependency-free, Python &gt;= 3.9, version 0.1.0), the run that matches this page is:</p>
+<pre><code>git clone https://github.com/usmamalik345/mcp-tool-latency-bench
+cd mcp-tool-latency-bench
+python3 -m mcp_latency_bench.cli -n 5000 --payloads 32,1024,16384
+pip install pytest &amp;&amp; pytest    # 4 tests</code></pre>
+<p>The same run without the payload flag:</p>
 <pre><code>python3 -m mcp_latency_bench.cli -n 5000</code></pre>
 <p>Name the payloads, or point the same client at your process. The console script is <code>mcp-latency-bench</code>.</p>
 <pre><code>python3 -m mcp_latency_bench.cli -n 5000 --payloads 32,1024,16384
@@ -214,6 +251,23 @@ python3 -m mcp_latency_bench.cli -n 5000 --server "node my_server.js"</code></pr
 <a class="btn" href="/hire/mcp-server-developer/">MCP server developer</a>
 <a class="btn" href="/hire/">Hire me</a>
 </div>
+</div>
+</section>
+
+<section id="rerun">
+<div class="wrap">
+<h2>Did a rerun on 2 Jan 2027 agree?</h2>
+<p>On 2 Jan 2027 (PKT) I cloned the public repository at commit b74110b and ran the same command, <code>python3 -m mcp_latency_bench.cli -n 5000 --payloads 32,1024,16384</code>, three times on a box with the same CPU model, core count, kernel and Python version as the 13 Dec 2026 run. The four pytest tests passed (4 of 4). To check the unbuffered case, I made a local copy and added <code>bufsize=0</code> to the client's <code>subprocess.Popen</code> call, then ran it once. That change is not in the repository.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Payload</th><th>13 Dec buffered p50</th><th>2 Jan buffered p50, run 1</th><th>Run 2</th><th>Run 3</th><th>2 Jan buffered p99, runs 1 to 3</th><th>2 Jan unbuffered p50</th><th>2 Jan p50 slowdown</th></tr></thead>
+<tbody>
+<tr><td>32 B (32 bytes)</td><td>0.0196</td><td>0.0249</td><td>0.0249</td><td>0.0246</td><td>0.0401, 0.0392, 0.0414</td><td>0.0681</td><td>2.73x</td></tr>
+<tr><td>1 KB (1,024 bytes)</td><td>0.0257</td><td>0.0326</td><td>0.0326</td><td>0.0324</td><td>0.0718, 0.0494, 0.0536</td><td>0.4493</td><td>13.78x</td></tr>
+<tr><td>16 KB (16,384 bytes)</td><td>0.1138</td><td>0.1422</td><td>0.1436</td><td>0.1427</td><td>0.1969, 0.2241, 0.2127</td><td>6.1405</td><td>43.18x</td></tr>
+</tbody></table></div>
+<p>Milliseconds. The slowdown column divides the 2 Jan unbuffered p50 by the 2 Jan buffered p50 from run 1.</p>
+<p>What held: the three buffered runs agree closely with each other, latency still grows with payload size, and unbuffered reads are still much slower, with the gap widening as the payload grows (about 2.7x, 13.8x and 43x, against 2.56x, 12.60x and 39.48x on 13 Dec). What changed: the buffered p50 on 2 Jan was about 25% to 27% higher than on 13 Dec at every payload size. The box is shared, so other work on the machine is the likely cause, but I did not measure that. This is why the page calls the 13 Dec figures indicative: compare the pattern and the ratios, not a single absolute number.</p>
+<p>No published 13 Dec figure needed a correction. The buffered table matches the repository README, and the unbuffered p50 values match the README's rounded first run (0.050, 0.324 and 4.49 ms).</p>
 </div>
 </section>
 
@@ -230,6 +284,10 @@ python3 -m mcp_latency_bench.cli -n 5000 --server "node my_server.js"</code></pr
 <p>HTTP and SSE transport, LLM inference time, real database or external API work inside a tool, and full MCP spec conformance. The figures are one run per configuration on a shared cloud Linux box, so they are indicative.</p>
 <h3>How do I benchmark my own stdio server?</h3>
 <p>Run python3 -m mcp_latency_bench.cli -n 5000, or pass --payloads 32,1024,16384. Use --server "node my_server.js" when the process answers tools/call echo. MIT, dependency-free, Python &gt;= 3.9, version 0.1.0, CLI entry point mcp-latency-bench: https://github.com/usmamalik345/mcp-tool-latency-bench.</p>
+<h3>Does the benchmark give the same numbers on a rerun?</h3>
+<p>The pattern, yes; the exact milliseconds, not always. On 2 Jan 2027 three buffered reruns on the same kind of machine gave p50 values of about 0.0249 ms at 32 bytes, 0.0326 ms at 1 KB and 0.1427 ms at 16 KB, about 25% to 27% above the 13 Dec 2026 figures. The unbuffered slowdown was still large: 2.73x, 13.78x and 43.18x.</p>
+<h3>Is stdio MCP latency the same as MCP latency over HTTP?</h3>
+<p>No. This benchmark times local pipes between two processes on one machine. A remote MCP server over HTTP or SSE adds network round trips, which this benchmark does not measure.</p>
 <h3>Who ran the benchmark?</h3>
 <p>Osama Malik (also written Usama Malik), an AI Agent Engineer at Onlinx Solutions in Islamabad, Pakistan. Measured 13 Dec 2026 (PKT) with mcp-tool-latency-bench 0.1.0 and written up on 18 Dec 2026.</p>
 <aside class="card author-box">

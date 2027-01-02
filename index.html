@@ -290,6 +290,17 @@
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https:\/\/osamamalik.me\/#firmops-video",
+      "name": "FirmOps Agent demo: role-based access on synthetic firm data",
+      "description": "An 89-second screen recording of the FirmOps Agent live demo, a synthetic demo for the fictional firm Northwharf Ledger LLP. Staff accountant A asks for the director loan balance of Harbor & Pine Ltd and gets an answer with its source document. Staff accountant B asks the same question and is refused because that client is outside their assignments. Staff accountant A then drafts a reminder, which is queued for approval and not sent. The Partner sees the pending draft in Approvals, and Trace & evals shows the measured suite, recent runs and audit log. The video has captions and no sound.",
+      "thumbnailUrl": "https:\/\/osamamalik.me\/assets\/firmops-demo-poster.jpg",
+      "uploadDate": "2027-01-02",
+      "contentUrl": "https:\/\/osamamalik.me\/assets\/firmops-demo.mp4",
+      "duration": "PT1M29S",
+      "isFamilyFriendly": true
     }
   ]
 }
@@ -623,6 +634,8 @@ section.proof { padding-top: 8px; padding-bottom: 8px; }
 }
 
 .proof-grid, .work-grid { perspective: 1200px; }
+#work .item.featured.firmops-card { grid-column: 1 / -1; }
+#work .item.firmops-card > p { max-width: 900px; }
 .pcard, #work .item {
   position: relative;
   background-image: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 42%);
@@ -896,7 +909,7 @@ main :is(p, figcaption, li) a:where(:not(.btn, .button, article *, aside *, .car
 
   <div class="work-grid" id="work-grid" role="tabpanel" aria-labelledby="filter-all">
   <article class="item reveal featured" data-cat="agents">
-    <a class="thumb" href="/projects/agent-receptionist/" tabindex="-1" aria-hidden="true"><img src="/assets/agent-receptionist-demo-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a>
+    <a class="thumb" href="/projects/agent-receptionist/" tabindex="-1" aria-hidden="true"><img src="/assets/receptionist-demo-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a>
     <p class="tag">AI agent · Voice and chat</p>
     <h3>Agent Receptionist</h3>
     <p>A production multi tenant AI receptionist for voice and chat, built with TypeScript, Node.js, LiveKit, Postgres and Amazon Transcribe, and used by businesses in Dubai and dental clinics. It is an LLM agent for appointment businesses with cited RAG answers, rule-based handling of emergencies and opening hours at zero tokens, and a per-sentence guard. Deterministic eval 44/44, live Groq eval 43/44, live 20-question test 19/20, on fictional hotel and dental businesses. This earlier version's source is private, available on request. The platform version is a public repository with 22 sample tenants, where each business is one JSON config. It has a containerized Docker build that runs in CI, and a latency eval harness (<code>npm run latency:eval</code>) with regression tests. A mock run passed 297 of 297 cases, at p50 0.18 ms and p95 0.54 ms for the agent pipeline on CPU only with a mock LLM. Those timings are pipeline measurements under a mock model. The platform release gate on 25 Nov 2026 passed 270 of 270 cases. Read the <a href="https://dev.to/osamamalik/i-shipped-a-production-reception-agent-that-scored-270270-in-evals-what-actually-broke-52e0" rel="noopener">dev.to article on the 270 of 270 evals</a>.</p>
@@ -922,11 +935,12 @@ main :is(p, figcaption, li) a:where(:not(.btn, .button, article *, aside *, .car
       <a href="https://bleedstop-demo.vercel.app" rel="noopener">Live showcase</a>
     </div>
   </article>
-  <article class="item reveal featured" data-cat="agents">
+  <article class="item reveal featured firmops-card" data-cat="agents">
     <div class="thumb"><img src="/assets/firmops-agent-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="FirmOps Agent multi role practice management interface"></div>
     <p class="tag">Python · FastAPI · LangGraph · pgvector · MCP</p>
     <h3>FirmOps Agent</h3>
     <p>A multi role practice management AI agent for a synthetic 12 person accounting and tax firm, Northwharf Ledger LLP. It is a synthetic demo with no real client. Four roles use signed bearer tokens and role based access control, backed by Postgres row level security. It offers scoped hybrid RAG document search (dense and sparse, fused with RRF), a read only SQL analytics specialist and consultation booking. Sensitive actions wait in a human approval queue that sends signed HMAC webhooks to n8n. It also has PII redaction, a prompt injection check, a groundedness check, an append only audit trace, OpenTelemetry tracing, and MCP over HTTP and stdio. Built with Python 3.12, FastAPI, LangGraph, SQLAlchemy, PostgreSQL 16 and pgvector, packaged with Docker and tested with pytest and evals.</p>
+    <figure class="vidbox" style="margin:12px 0;border:1px solid var(--line,#222839);border-radius:var(--r,14px);background:var(--card,var(--panel,#141824));overflow:hidden;max-width:860px"><video controls preload="none" playsinline poster="/assets/firmops-demo-poster.jpg" width="1280" height="720" aria-label="FirmOps Agent demo video: role-based answers, a queued reminder and the audit trace" style="display:block;width:100%;height:auto;aspect-ratio:16/9"><source src="/assets/firmops-demo.mp4" type="video/mp4">Your browser can't play this video. <a href="/assets/firmops-demo.mp4">Download the MP4</a>.</video><figcaption style="padding:10px 14px;font-size:14px;color:var(--muted,var(--dim,#9aa3b8));border-top:1px solid var(--line,#222839)">An 89-second screen recording of the FirmOps Agent live demo, a synthetic demo for the fictional firm Northwharf Ledger LLP. Staff accountant A asks for the director loan balance of Harbor &amp; Pine Ltd and gets an answer with its source document. Staff accountant B asks the same question and is refused because that client is outside their assignments. Staff accountant A then drafts a reminder, which is queued for approval and not sent. The Partner sees the pending draft in Approvals, and Trace &amp; evals shows the measured suite, recent runs and audit log. The video has captions and no sound.</figcaption></figure>
     <div class="links"><a href="https://github.com/usmamalik345/firmops-agent" rel="noopener">Source (synthetic demo)</a><a href="https://firmops-agent.vercel.app" rel="noopener">Live demo</a></div>
   </article>
   <article class="item reveal featured" data-cat="infra">

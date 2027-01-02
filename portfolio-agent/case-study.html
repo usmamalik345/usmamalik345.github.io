@@ -381,6 +381,7 @@ html[data-theme] .top .nav{grid-column:1 / -1;grid-row:2}
 [data-theme="light"] .btn.pri:hover{border-color:#0a665d}
 [data-theme="light"] .node.zero small{color:#0a665d}
 </style>
+<link rel="stylesheet" href="/assets/video.css?v=20270102b">
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="spot" id="spot"></div></div>
@@ -422,14 +423,14 @@ html[data-theme] .top .nav{grid-column:1 / -1;grid-row:2}
 
     <section class="wrap" id="video">
 
-  <div class="vid rv" style="margin-top:0" id="demo-video">
-    <div class="bar"><i></i><i></i><i></i><span>agent-receptionist: demo video · 69 s · captions, no sound</span></div>
-    <video controls preload="metadata" playsinline poster="/assets/receptionist-demo-poster.jpg" aria-label="Screen recording of the Agent Receptionist chat demo for the fictional BrightSmile Dental Clinic: cited answers, a booking request saved for the team, and an out-of-scope request declined">
-      <source src="/assets/receptionist-demo.mp4" type="video/mp4">
-      <img src="/assets/receptionist-demo-poster.jpg" alt="Agent Receptionist chat demo for the fictional BrightSmile Dental Clinic, with a cited price answer" width="1280" height="720">
-      Your browser can't play this video. <a href="/assets/receptionist-demo.mp4">Download the MP4</a>.
-    </video>
-    <div class="cap"><b>Watch the demo.</b> A 69 second screen recording with captions and no sound: the chat demo for the fictional BrightSmile Dental Clinic answers a price and opening hours question with the source shown, saves a booking request for the clinic team to confirm, and declines a request outside the clinic.</div>
+  <div class="vid rv omv" data-video="receptionist" data-name="Agent Receptionist" data-duration="69.440" style="margin-top:0" id="demo-video">
+
+    <div class="omv-titlebar" aria-hidden="true"><span class="omv-dots"><i></i><i></i><i></i></span><span class="omv-name">Agent Receptionist</span><span class="omv-meta">Screen recording</span></div><div class="omv-stage"><video playsinline preload="none" width="1280" height="832" controls poster="/assets/receptionist-demo-poster.jpg?v=20270102b" aria-label="Screen recording of the Agent Receptionist chat demo for the fictional BrightSmile Dental Clinic: cited answers, a booking request saved for the team, and an out-of-scope request declined">
+      <source src="/assets/receptionist-demo.mp4?v=20270102b" type="video/mp4">
+      <img src="/assets/receptionist-demo-poster.jpg?v=20270102b" alt="Agent Receptionist chat demo for the fictional BrightSmile Dental Clinic, with a cited price answer" width="1280" height="720">
+      Your browser can't play this video. <a href="/assets/receptionist-demo.mp4?v=20270102b">Download the MP4</a>.
+    </video></div><ol class="omv-chapters" aria-label="Agent Receptionist demo chapters" hidden><li><button type="button" data-time="11.60" aria-label="Play Agent Receptionist: Price question, from 0:11"><time datetime="PT11.6S">0:11</time><span>Price question</span></button></li><li><button type="button" data-time="20.50" aria-label="Play Agent Receptionist: Opening hours, from 0:20"><time datetime="PT20.5S">0:20</time><span>Opening hours</span></button></li><li><button type="button" data-time="25.30" aria-label="Play Agent Receptionist: Booking request, from 0:25"><time datetime="PT25.3S">0:25</time><span>Booking request</span></button></li><li><button type="button" data-time="58.60" aria-label="Play Agent Receptionist: Off-topic refusal, from 0:58"><time datetime="PT58.6S">0:58</time><span>Off-topic refusal</span></button></li></ol>
+    <div class="cap omv-description"><b>Watch the demo.</b> A 69 second screen recording with captions and no sound: the chat demo for the fictional BrightSmile Dental Clinic answers a price and opening hours question with the source shown, saves a booking request for the clinic team to confirm, and declines a request outside the clinic.</div>
   </div>
     </section>
 
@@ -598,5 +599,6 @@ html[data-theme] .top .nav{grid-column:1 / -1;grid-row:2}
   document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
   var t=document.getElementById("tiles");if(t)t.classList.add("in");
 })();</script>
+<script src="/assets/video.js?v=20270102b" defer></script>
 </body>
 </html>

@@ -167,6 +167,17 @@
           "item": "https://osamamalik.me/projects/bleedstop-mcp-security-gateway/"
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://osamamalik.me/projects/bleedstop-mcp-security-gateway/#video",
+      "name": "BleedStop demo: MCP tool poisoning and rug pull blocked",
+      "description": "A 60-second screen recording of the BleedStop live demo, which uses synthetic scenarios. Two prompt injection examples are blocked: a paraphrased override and a request to read ~/.ssh/id_rsa. In the MCP gateway section, a clean MCP tool call is allowed, a poisoned MCP tool whose description hides instructions is denied, an MCP rug pull where the server changes a tool definition after it was pinned is denied, and a benign agent tool call is allowed. The last decision panel shows the result and the rule that fired. The video has captions and no sound.",
+      "thumbnailUrl": "https://osamamalik.me/assets/bleedstop-mcp-gateway-demo-poster.jpg",
+      "uploadDate": "2027-01-02",
+      "contentUrl": "https://osamamalik.me/assets/bleedstop-demo.mp4",
+      "duration": "PT1M0S",
+      "isFamilyFriendly": true
     }
   ]
 }
@@ -210,6 +221,7 @@
 <section style="padding:40px 0">
 <div class="wrap">
 <h2>See the MCP gateway</h2>
+<figure class="vidbox" style="margin:20px 0;border:1px solid var(--line,#222839);border-radius:var(--r,14px);background:var(--card,var(--panel,#141824));overflow:hidden;max-width:860px"><video controls preload="none" playsinline poster="/assets/bleedstop-mcp-gateway-demo-poster.jpg" width="1280" height="720" aria-label="BleedStop demo video: poisoned MCP tool and rug pull denied, clean tool call allowed" style="display:block;width:100%;height:auto;aspect-ratio:16/9"><source src="/assets/bleedstop-demo.mp4" type="video/mp4">Your browser can't play this video. <a href="/assets/bleedstop-demo.mp4">Download the MP4</a>.</video><figcaption style="padding:10px 14px;font-size:14px;color:var(--muted,var(--dim,#9aa3b8));border-top:1px solid var(--line,#222839)">A 60-second screen recording of the BleedStop live demo, which uses synthetic scenarios. Two prompt injection examples are blocked: a paraphrased override and a request to read ~/.ssh/id_rsa. In the MCP gateway section, a clean MCP tool call is allowed, a poisoned MCP tool whose description hides instructions is denied, an MCP rug pull where the server changes a tool definition after it was pinned is denied, and a benign agent tool call is allowed. The last decision panel shows the result and the rule that fired. The video has captions and no sound.</figcaption></figure>
 <div style="max-width:780px"><figure style="margin:20px 0;border:1px solid var(--line,#222839);border-radius:var(--r,14px);background:var(--card,var(--panel,#141824));overflow:hidden"><img src="/assets/bleedstop-mcp-demo-denied-poisoned-tool.webp" alt="BleedStop MCP gateway denying a poisoned tool call because of hidden instructions and other detected threats" width="780" height="183" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption style="padding:10px 14px;font-size:14px;color:var(--muted,var(--dim,#9aa3b8));border-top:1px solid var(--line,#222839)">Poisoned MCP tool call denied in the BleedStop demo with synthetic data.</figcaption></figure></div>
 </div>
 </section>
